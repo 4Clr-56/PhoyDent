@@ -582,6 +582,11 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 .qprog{min-width:80px}
 @media (max-width:460px){#soundBtn{display:none}.qtb-in .iconbtn{width:40px}}
 .drawer .tools [data-theme-toggle],.drawer .tools #soundBtn2{font-weight:700}
+
+.bankh{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.qcard .opts.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line,rgba(127,127,127,.35));border-radius:16px}
+.qcard .opts.bank .opt{padding:10px 12px;min-height:44px;font-size:15px;border-radius:12px}
+.qcard .opts.bank .opt .ok{width:26px;height:26px;font-size:13px;flex:0 0 26px}
 </style>
 <section id="sum" hidden><div class="wrap">
 <div class="file" id="sFile"></div>
@@ -606,8 +611,11 @@ let DATA=null,tab=store.get("tab")||"recall",subj=null;
 let set=null,st=null,cur=0,filter=null,filterName="",sample=null,aiBusy=false;
 
 function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function fresh(s){return{ans:{},order:s.qs.map(q=>q.t==="m"?shuffle(q.o.length):null),cur:0,grp:null}}
-function load(s){let x=store.get(s.id);if(!x||!x.order||x.order.length!==s.qs.length)x=fresh(s);return x}
+const LET="กขคงจฉชซฌญฎฏฐฑฒณ";
+function ordFor(q){return q.bank?[...q.o.keys()]:shuffle(q.o.length)}
+function fresh(s){return{ans:{},order:s.qs.map(q=>q.t==="m"?ordFor(q):null),cur:0,grp:null}}
+function load(s){let x=store.get(s.id);if(!x||!x.order||x.order.length!==s.qs.length)return fresh(s);
+  s.qs.forEach((q,i)=>{if(q.t==="m"){const o=x.order[i];if(!o||o.length!==q.o.length||(q.bank&&o.some((v,k)=>v!==k))){x.order[i]=ordFor(q);const r=x.ans[i];if(r&&r.pick==null)delete x.ans[i]}}else if(x.order[i]){x.order[i]=null}});return x}
 function save(){store.set(set.id,st)}
 function scoreOf(r){if(!r)return null;if(r.self!=null)return r.self;if(r.ai)return r.ai.score/r.ai.max;if(r.kw!=null)return r.kw;if(r.pick!=null)return r.correct?1:0;return null}
 function cls(v){return v==null?"":v>=0.7?"ok":v>=0.4?"mid":"bad"}
@@ -687,12 +695,12 @@ function render(){
   $("soundBtn").setAttribute("aria-pressed",soundOn);$("soundBtn").classList.toggle("off",!soundOn);$("soundBtn2").setAttribute("aria-pressed",soundOn);$("soundBtn2").textContent="เสียงเอฟเฟกต์: "+(soundOn?"เปิด":"ปิด");
   if(!$("navDrawer").hidden)renderNav();
   const q=set.qs[cur],r=st.ans[cur]||{},done=answered(q,r);
-  let h=`<article class="qcard"><div class="qtop"><span class="kind">${q.t==="m"?"ปรนัย":"ข้อเขียน"}</span>${q.part?`<span class="chip part">${esc(q.part)}</span>`:""}${q.tag?`<span class="chip">${esc(q.tag)}</span>`:""}${q.ai?`<span class="chip ai">AI gen เอง</span>`:""}${q.src&&!set.lecture?`<span class="chip src">${esc(q.src)}</span>`:""}</div><h2 class="qtext">${esc(fmtQ(q.q))}</h2>`;
+  let h=`<article class="qcard"><div class="qtop"><span class="kind">${q.bank?"จับคู่":q.t==="m"?"ปรนัย":"ข้อเขียน"}</span>${q.part?`<span class="chip part">${esc(q.part)}</span>`:""}${q.tag?`<span class="chip">${esc(q.tag)}</span>`:""}${q.ai?`<span class="chip ai">AI gen เอง</span>`:""}${q.src&&!set.lecture?`<span class="chip src">${esc(q.src)}</span>`:""}</div><h2 class="qtext">${esc(fmtQ(q.q))}</h2>`;
   if(q.img)h+=`<button class="qimgbtn" data-qimg="1" aria-label="ขยายรูปประกอบโจทย์"><img class="qimg" src="${esc(q.img)}" alt="รูปประกอบคำถามข้อ ${cur+1}" loading="lazy"></button>`;
   if(q.t==="m"){
     const ord=st.order[cur];
-    h+=`<div class="opts" role="radiogroup" aria-label="ตัวเลือก">`+ord.map((oi,k)=>{let c="";if(done){if(oi===q.a)c="right";else if(oi===r.pick)c="wrong";else c="dim"}else if(pending===oi)c="sel";
-      return `<button class="opt ${c}" data-o="${oi}" role="radio" aria-checked="${done?oi===r.pick:pending===oi}" ${done?"disabled":""}><span class="ok">${"กขคงจ"[k]}</span><div>${esc(q.o[oi])}</div></button>`}).join("")+`</div>`;
+    h+=(q.bank?`<div class="bankh">กรอบคำตอบ</div>`:"")+`<div class="opts${q.bank?" bank":""}" role="radiogroup" aria-label="ตัวเลือก">`+ord.map((oi,k)=>{let c="";if(done){if(oi===q.a)c="right";else if(oi===r.pick)c="wrong";else c="dim"}else if(pending===oi)c="sel";
+      return `<button class="opt ${c}" data-o="${oi}" role="radio" aria-checked="${done?oi===r.pick:pending===oi}" ${done?"disabled":""}><span class="ok">${LET[k]}</span><div>${esc(q.o[oi])}</div></button>`}).join("")+`</div>`;
   }else{
     h+=`<label class="sr" for="txt">คำตอบของคุณ</label><textarea id="txt" placeholder="พิมพ์คำตอบที่นี่ (ไทย/อังกฤษปนกันได้)" ${done?"readonly":""}>${esc(r.text||"")}</textarea>`;
     if(!done)h+=`<button class="linkbtn" id="peek">ดูเฉลยเลย</button>`;
@@ -762,7 +770,7 @@ function qClick(e){
   const q=set.qs[cur];const o=e.target.closest("[data-o]");
   if(o&&!o.disabled){pending=+o.dataset.o;render();return}
   if(e.target.closest("[data-qimg]")){openLB([{src:q.img}],0);return}
-  if(e.target.closest("#redo")){delete st.ans[cur];st.order[cur]=shuffle(q.o.length);sheetOpen=false;render();return}
+  if(e.target.closest("#redo")){delete st.ans[cur];st.order[cur]=ordFor(q);sheetOpen=false;render();return}
   if(e.target.closest("#redoW")){const r=st.ans[cur]||{};st.ans[cur]={text:r.text};sheetOpen=false;render();setTimeout(()=>$("txt")&&$("txt").focus(),50);return}
   if(e.target.closest("#peek")){st.ans[cur]={...(st.ans[cur]||{}),text:$("txt").value,peek:true};sheetOpen=true;render();return}
   if(e.target.closest("#aiBtn")){aiGrade();return}
@@ -821,7 +829,7 @@ function backToQuiz(){$("sum").hidden=true;$("quiz").hidden=false;document.body.
 $("sRows").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){filter=null;cur=+b.dataset.g;backToQuiz()}});
 $("sBack").onclick=backToQuiz;
 function retryWeak(){const weak=set.qs.map((q,i)=>i).filter(i=>{const v=scoreOf(st.ans[i]);return v!=null&&v<0.7});if(!weak.length){toast("ยังไม่มีข้อที่ผิดในชุดนี้");return}
-  weak.forEach(i=>{const q=set.qs[i];if(q.t==="m"){delete st.ans[i];st.order[i]=shuffle(q.o.length)}else{const r=st.ans[i]||{};st.ans[i]={text:r.text}}});filter=weak;filterName="ทวนข้อที่ผิด";cur=weak[0];backToQuiz()}
+  weak.forEach(i=>{const q=set.qs[i];if(q.t==="m"){delete st.ans[i];st.order[i]=ordFor(q)}else{const r=st.ans[i]||{};st.ans[i]={text:r.text}}});filter=weak;filterName="ทวนข้อที่ผิด";cur=weak[0];backToQuiz()}
 $("sRetry").onclick=retryWeak;$("wrongBtn").onclick=()=>{if(filter){filter=null;filterName="";closeNav();render();return}retryWeak()};
 $("sumBtn").onclick=()=>{closeNav();summary()};
 function askReset(){$("dlgText").textContent=`ล้างคำตอบทั้งหมดของชุด “${set.title}” แล้วเริ่มใหม่?`;$("dlg").hidden=false;$("dlgYes").focus()}
@@ -846,7 +854,7 @@ const TONES={explain:["อธิบายเพิ่ม",q=>"ช่วยอธ
  compare:["เทียบกับชีท/สไลด์",q=>"ช่วยเทียบเนื้อหาข้อนี้กับชีท/สไลด์และตำรามาตรฐานทันตกรรมประดิษฐ์ (เช่น Glossary of Prosthodontic Terms, Zarb) ว่าเฉลยตรงกับตำราไหม มีจุดที่โพยอาจคลาดเคลื่อนหรือควรระวังตรงไหน"]};
 function buildPrompt(q,r){
   const lines=[`วิชา: ${subjName()}`,`ไฟล์โพย/ชุด: ${set.file} · ${set.title}`+(q.part?` · พาร์ท ${q.part}`:"")+(q.tag?` · หัวข้อ ${q.tag}`:""),"",`คำถาม: ${q.q}`];
-  if(q.t==="m"){const ord=st.order[cur]||q.o.map((_,i)=>i);lines.push("ตัวเลือก:",...ord.map((oi,k)=>`${"กขคงจ"[k]}. ${q.o[oi]}`));lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,`เฉลย: ${q.o[q.a]}`,`คำอธิบายสั้น: ${q.e}`)}
+  if(q.t==="m"){const ord=st.order[cur]||q.o.map((_,i)=>i);lines.push("ตัวเลือก:",...ord.map((oi,k)=>`${LET[k]}. ${q.o[oi]}`));lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,`เฉลย: ${q.o[q.a]}`,`คำอธิบายสั้น: ${q.e}`)}
   else{lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,"จุดสำคัญในเฉลย:",...q.k.map((p,i)=>`${i+1}. ${p[0]}`),`ตัวอย่างคำตอบ: ${q.m}`)}
   if(q.n)lines.push(`หมายเหตุ: ${q.n}`);
   lines.push("",TONES[tone][1](q),"ตอบเป็นภาษาไทย (ศัพท์เทคนิคเป็นภาษาอังกฤษได้)");
