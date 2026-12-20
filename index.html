@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โพยDent43</title>
+<meta name="claude:search" content="แบบทดสอบออนไลน์เตรียมสอบวิชาทันตกรรมประดิษฐ์ (665-213 Complete Denture และ 665-212 Fundamentals Of Prosthodontics) จากโพยข้อสอบ แยกชุดตามไฟล์โพย มีทั้งข้อปรนัยที่ตรวจทันทีและข้อเขียนที่ตรวจตามคีย์เวิร์ดหรือให้ Claude ช่วยตรวจ หน้าตาเป็นแอปทบทวนบทเรียนแบบ flashcard/quiz มีแถบเลขข้อ สรุปคะแนน และปุ่มรีเซ็ต">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1c1e);--page:light-dark(#f2f2f7,#000000);--soft:light-dark(#eef1f4,#2c2c2e);--line:light-dark(#e3e6ea,#38383a);--edge:light-dark(#c9ced6,#4a4a4f);--ink:light-dark(#1c1c1e,#f2f2f7);--mute:light-dark(#5f6368,#a1a1a8);--main:light-dark(#13836f,#4fd1b8);--mainlip:light-dark(#0c5e50,#2a9a85);--onmain:light-dark(#ffffff,#00201a);--band:light-dark(#13836f,#0d2a25);--acc:light-dark(#c23d22,#ff8a6b);--ok:light-dark(#2e7d32,#7ee08a);--okbg:light-dark(#e3f9d4,#123322);--oklip:light-dark(#1b5e20,#3a9a4a);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#ffe1e2,#3a1517);--badlip:light-dark(#8e1b14,#c2554c);--mid:light-dark(#8a5a00,#ffc94d);--midbg:light-dark(#fff3c4,#33280c);--gold:#ffc800;--shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Sukhumvit Set","IBM Plex Sans Thai","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-height:44px;padding:8px 16px}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem("cdquiz-v2-theme"))}catch(e){}if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;font-weight:600;flex:1}
+header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.hero{background:var(--band);color:#fff;padding:8px 0 36px}
+.hero h2{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:6px 0 10px;font-weight:700}
+.hero p{margin:0;max-width:62ch;opacity:.88}
+.subjcard h3{font-size:26px}.subjcard .code{font-size:14px;font-weight:600;color:var(--main);letter-spacing:.04em}
+.subjs{display:flex;flex-wrap:wrap;gap:8px;max-width:760px}
+.subjs button{display:grid;text-align:left;gap:2px;padding:10px 16px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-weight:600;cursor:pointer;min-height:56px;line-height:1.25}
+.subjs button small{font-weight:400;font-size:13px;opacity:.85}
+.subjs button[aria-selected=true]{background:#fff;color:#0d5a5c;border-color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.chip.ai{background:#fde7c8;color:#8a4b00}
+.tabs.one{grid-template-columns:minmax(0,1fr);max-width:280px}
+.tablabel{margin:20px 0 8px;font-size:14px;font-weight:600;opacity:.9}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;border-radius:16px;background:rgba(0,0,0,.22);max-width:560px}
+.tabs button{display:flex;align-items:center;gap:10px;text-align:left;min-height:60px;padding:10px 14px;border:2px solid transparent;border-radius:12px;background:transparent;color:#fff;font-weight:600;line-height:1.3;cursor:pointer;transition:background .15s}
+.tabs button:hover{background:rgba(255,255,255,.12)}
+.tabs button small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.tabs button i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font-style:normal;font-size:13px}
+.tabs button[aria-selected=true]{background:#fff;color:#0d5a5c;border-color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tabs button[aria-selected=true] i{background:#d9482b;border-color:#d9482b;color:#fff}
+.tabs button[aria-selected=true] i::after{content:"✓"}
+.sets{display:grid;gap:14px;margin:-22px 0 28px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px;box-shadow:0 6px 22px rgba(0,0,0,.06)}
+.card h3{margin:0;font-size:21px;line-height:1.3}
+.file{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--main)}
+.go{background:var(--main);color:var(--bg);border:0;font-weight:600;justify-self:start}
+.info{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:15px}
+.info h4{color:var(--ink);margin:0 0 6px;font-size:16px}
+.info ul{margin:6px 0 16px;padding-left:20px}
+</style>
+<header><div class="wrap"><h1 id="topTitle">Prosthodontics · Quiz</h1><button class="iconbtn themebtn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด"><svg class="i-sun" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="i-moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button><button id="homeBtn" hidden>← หน้าหลัก</button></div></header>
+
+<main id="home">
+<section class="hero"><div class="wrap">
+<h2 id="heroH">ฝึกทำโพยทีละชุด จนตอบได้ทุกข้อ</h2>
+<p id="heroP">เลือกชุดตามไฟล์โพย หรือทำ quiz ที่แต่งจากสไลด์ lecture ข้อปรนัยตรวจทันทีที่กด ส่วนข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนถูกบันทึกไว้ในเบราว์เซอร์นี้</p>
+<div id="tabWrap"><div class="tablabel" id="tabLabel">เลือกชุดที่จะทำ — แตะเพื่อสลับ</div>
+<div class="tabs" id="tabs" role="tablist" aria-label="เลือกประเภทแบบทดสอบ"><button id="tabRecall" role="tab" aria-selected="true"><i></i><span>โพยข้อสอบ<small id="tabRecallSub">แยกตามไฟล์โพย</small></span></button><button id="tabLec" role="tab" aria-selected="false"><i></i><span>Quiz จาก lecture<small id="tabLecSub">แต่งจากสไลด์</small></span></button></div></div>
+</div></section>
+<div class="wrap">
+<p id="loading" class="stat" style="margin:-10px 0 20px">กำลังโหลดคำถาม…</p><div class="sets" id="sets"></div>
+<div class="info">
+<h4>ระบบตรวจข้อเขียน</h4>
+<ul>
+<li><b>ตรวจเร็ว (ทันที)</b>: เทียบคำตอบกับจุดสำคัญ (key points) ด้วยคีย์เวิร์ด ไม่ต้องสะกดตรงเป๊ะ ได้คะแนนตามจำนวนจุดที่ตอบครบ</li>
+<li><b>ให้ Claude ตรวจ</b>: กดปุ่มหลังตรวจเร็ว Claude จะอ่านตามความหมาย ให้คะแนนเต็ม 10 และบอกจุดที่ขาด ครั้งแรกระบบจะขออนุญาตก่อน (กดอนุญาตครั้งเดียว) ถ้าปุ่มไม่ขึ้น แปลว่ามุมมองนี้ใช้ Claude ไม่ได้ ใช้ตรวจเร็วหรือให้คะแนนตัวเองแทน</li>
+<li><b>ให้คะแนนตัวเอง</b>: หลังอ่านเฉลย กด ถูก / บางส่วน / ผิด เพื่อแก้คะแนนเองได้ทุกเมื่อ</li>
+</ul>
+<h4>รูปสไลด์ที่แนบเอง</h4>
+<p id="attCount">ยังไม่มีรูปที่แนบเอง</p>
+<p>หลังตอบแต่ละข้อ กด <b>More Detail</b> แล้วกด “แนบรูปสไลด์ให้ข้อนี้” เพื่อเลือกรูปจากเครื่องหรือวางลิงก์รูป รูปเก็บในเบราว์เซอร์นี้ ส่งออกเป็น JSON (มีรูปฝังอยู่ในไฟล์) ไว้สำรองหรือส่งให้เพื่อนนำเข้าได้</p>
+<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px"><button id="attExport">ส่งออก JSON</button><label class="filebtn btnlike">นำเข้า JSON<input type="file" id="attImport" accept="application/json,.json" hidden></label></div>
+<h4>หมายเหตุเนื้อหา</h4>
+<ul>
+<li>ข้อที่ปรับคำถามจากต้นฉบับ จะมีโน้ต “ปรับจากโพย” บอกไว้ใต้เฉลย</li>
+<li>ข้ามเฉพาะข้อที่ต้นฉบับไม่ครบจนตั้งคำถามไม่ได้ หรือต้องใช้รูปที่ไม่มีในไฟล์ และไม่รวมรูปข้อสอบเก่าท้ายไฟล์ “เซ็ตกินเอาตาย” ข้อที่ซ้ำกันคำต่อคำในไฟล์เดียวกันจะเหลือข้อเดียว</li><li>ข้อที่มีรูปจากโพย นำรูปมาใส่ไว้ในข้อ (บังคำเฉลยที่เขียนบนรูปแล้ว)</li>
+<li>ข้อที่มีป้าย “AI gen เอง” คือข้อที่โพยต้นฉบับไม่มีโจทย์/ตัวเลือก/เฉลยครบ จึงแต่งหรือเลือกคำตอบจากสไลด์ ควรเทียบกับอาจารย์</li>
+<li>วิชา 665-212 กับ 665-213 แยกข้อมูลกันคนละวิชา ไม่ปนกัน</li>
+<li>ชุด Final CD (665-213) ใช้หัวข้อที่ไม่มีสไลด์ในชุดที่ส่งมา เฉลยจึงอิงหลักการมาตรฐาน ควรเทียบกับสไลด์อาจารย์อีกครั้ง</li><li>ในแต่ละชุดกดเลือกจัดกลุ่มเลขข้อตามอาจารย์ แหล่งโพย (พิมพ์สด ตาราง เฟสบุ๊ค ลายมือ) หรือหัวข้อ และกด “ทำเฉพาะกลุ่มนี้” ได้</li><li>Quiz จาก lecture: อ.นิกูล เป็นปรนัยล้วน, อ.ปณิตา ปรนัยกับข้อเขียนปนกัน, อ.เบญจภรณ์ ข้อเขียนทั้งหมด</li>
+</ul>
+</div>
+</div>
+</main>
+
+<style>
+#quiz{padding:18px 0 60px}
+.qhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qhead h2{margin:0;font-size:clamp(24px,4.5vw,34px);line-height:1.12}
+.stat{font-size:14px;color:var(--mute)}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 4px;font-size:14px;color:var(--mute)}
+.grp button{min-height:36px;padding:2px 12px;font-size:14px}
+.grp button[aria-pressed=true]{background:var(--main);color:var(--bg);border-color:var(--main)}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;font-weight:600;font-size:15px}
+.gh small{font-weight:400;color:var(--mute)}
+.gh button{min-height:34px;padding:2px 10px;font-size:13px}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.grid button{min-width:44px;min-height:40px;padding:4px 0;font-size:14px;font-weight:600;background:var(--soft);border-color:transparent;color:var(--mute)}
+.grid button.ok{background:var(--okbg);color:var(--ok)}
+.grid button.bad{background:var(--badbg);color:var(--bad)}
+.grid button.mid{background:var(--midbg);color:var(--mid)}
+.grid button.cur{outline:2px solid var(--main);outline-offset:1px;color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:16px}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.qcard{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.qtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.qtop .chip{border:1px solid var(--line);padding:0 8px;border-radius:99px}
+.qtop .part{border-color:var(--acc);color:var(--acc)}
+.qimg{display:block;max-width:min(100%,520px);border-radius:10px;border:1px solid var(--line)}
+.qtop .kind{background:var(--main);color:var(--bg);padding:1px 10px;border-radius:99px;font-weight:600}
+.qtext{font-size:19px;font-weight:600;line-height:1.5;margin:0;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;line-height:1.5}
+.opt span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--main)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:var(--bg);resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pri{background:var(--main);color:var(--bg);border:0;font-weight:600}
+.ghost{background:transparent}
+.after{display:grid;gap:12px;margin-top:4px}
+.morebtn{justify-self:start;font-weight:600}.morebtn .cnt{font-weight:400;font-size:13px;color:var(--mute)}
+.more{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:14px;background:var(--bg)}
+.more h5{margin:0 0 6px;font-size:15px}.more p{margin:0}.more ol,.olist{margin:0;padding-left:20px}
+.olist li.y{font-weight:600;color:var(--ok)}.olist li.n{color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.thumbs figure{margin:0;display:grid;gap:4px}
+.th{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);cursor:zoom-in;min-height:0}
+.th img{display:block;width:100%;height:96px;object-fit:cover}
+.hint{font-size:13px;color:var(--mute)}
+.mini{font-size:13px;padding:6px 12px;min-height:36px;justify-self:start}
+.attbox{display:grid;gap:8px;margin-top:8px}.urlrow{display:flex;gap:6px}.urlrow input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.filebtn{display:inline-flex;align-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--bg);justify-self:start}
+.btnlike{padding:10px 16px;font-weight:600}
+.askai{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
+.askhead{font-weight:600}.askhead small{font-weight:400;color:var(--mute);margin-left:6px}
+.tones,.aibtns{display:flex;flex-wrap:wrap;gap:6px}
+.tone{font-size:13px;padding:6px 12px;min-height:36px;border-radius:99px}
+.tone[aria-pressed=true]{background:var(--main);color:var(--bg);border-color:var(--main)}
+.aib{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:10px;font-weight:600;text-decoration:none;color:#fff}
+.aib.gpt{background:#10a37f}.aib.gem{background:#3c6fd8}.aib.cla{background:#c15f3c}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.97);display:grid;grid-template-rows:auto 1fr;padding:10px}
+.lbbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;color:#fff}.lbbar span{margin-right:auto}
+.lbbar button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;align-self:center;justify-self:center;min-height:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:90vw;box-shadow:0 6px 22px rgba(0,0,0,.25);font-size:14px}
+.fb{border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.mid{background:var(--midbg)}.fb.plain{background:var(--soft)}
+.fb h4{margin:0;font-size:16px}
+.fb p{margin:0;white-space:pre-line}
+.kp{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.kp li{padding-left:24px;position:relative}
+.kp li::before{position:absolute;left:0;font-weight:700}
+.kp li.y::before{content:"✓";color:var(--ok)}.kp li.n::before{content:"✗";color:var(--bad)}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--acc);padding-left:10px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.self{font-size:14px;color:var(--mute)}
+.self button{min-height:38px;padding:4px 12px;font-size:14px}
+.ai{white-space:pre-line}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+<section id="quiz" hidden>
+<div class="qtopbar"><div class="qtb-in">
+<button id="qClose" class="iconbtn" aria-label="ออกไปหน้าวิชา"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="qprog" role="progressbar" aria-label="ความคืบหน้า" id="qProg" aria-valuemin="0" aria-valuemax="100"><i id="qBar"></i></div>
+<span class="qcount" id="qCount">1/1</span>
+<span class="streak" id="streak" title="ถูกติดกันในชุดนี้"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22a7 7 0 0 1-7-7c0-3.4 2-5.5 3.8-7.2.3 1.5 1 2.4 1 2.4C11.6 7.6 13 4.8 13.5 2c3.6 2.8 5.5 7.1 5.5 11a7 7 0 0 1-7 9z"/></svg><b id="streakN">0</b><span class="sr">ข้อถูกติดกัน</span></span>
+<button id="soundBtn" class="iconbtn" aria-pressed="true" aria-label="เสียงเอฟเฟกต์"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<button id="navOpen" class="iconbtn" aria-label="เปิดแผงเลือกข้อ" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button><button class="iconbtn themebtn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด"><svg class="i-sun" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="i-moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+</div></div>
+<div class="wrap qmain">
+<div class="qmeta"><span id="qTitle"></span><span id="qFilter"></span></div>
+<div id="qBox"></div>
+</div>
+<div class="actbar" id="actBar"><div class="ab-in">
+<button id="prevBtn" class="iconbtn sec" aria-label="ข้อก่อนหน้า"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="skipBtn" class="sec">ข้าม</button>
+<button id="checkBtn" class="cta">ตรวจคำตอบ</button>
+</div></div>
+<div class="sheet" id="sheet" hidden role="region" aria-label="ผลการตรวจคำตอบ"><div class="sh-in">
+<button class="handle" id="sheetHandle" aria-expanded="true" aria-label="ย่อหรือขยายแผงผลลัพธ์"><i></i></button>
+<div class="sh-head" id="shHead" aria-live="polite"></div>
+<div class="sh-body" id="shBody"></div>
+<div class="sh-foot"><button id="prevBtn2" class="iconbtn sec" aria-label="ข้อก่อนหน้า"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button id="nextBtn" class="cta">ไปต่อ</button></div>
+</div></div>
+<div class="scrim" id="navScrim" hidden></div>
+<div class="drawer" id="navDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="navTitle"><div class="dr-in">
+<div class="dr-head"><div><div class="file" id="qFile"></div><h2 id="navTitle">เลือกข้อ</h2></div><button id="navClose" class="iconbtn" aria-label="ปิดแผงเลือกข้อ"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="stat" id="qStat"></div>
+<div class="grp" id="grpBar"></div>
+<div id="qGrid"></div>
+<div class="legend"><span><b class="lg0"></b>ยังไม่ทำ</span><span><b class="lg1"></b>ถูก</span><span><b class="lg2"></b>บางส่วน</span><span><b class="lg3"></b>ผิด</span></div>
+<div class="tools"><button id="sumBtn">ดูสรุปคะแนน</button><button id="wrongBtn">ทวนข้อที่ผิด</button><button id="soundBtn2" aria-pressed="true">เสียงเอฟเฟกต์: เปิด</button><button class="iconlike" data-theme-toggle>สลับโหมดสว่าง/มืด</button><button id="resetBtn" class="danger">รีเซ็ตชุดนี้</button></div>
+</div></div>
+</section>
+
+<style>
+#sum{padding:22px 0 60px}
+.big{display:flex;gap:28px;align-items:end;flex-wrap:wrap;margin:8px 0 18px}
+.big strong{font-size:clamp(44px,10vw,64px);line-height:1;color:var(--main)}
+.big div{color:var(--mute)}
+.rows{display:grid;gap:6px;margin:16px 0}
+.rows button{display:flex;gap:12px;text-align:left;align-items:center;justify-content:flex-start}
+.rows em{font-style:normal;font-weight:700;flex:none;width:58px}
+[hidden]{display:none!important}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.dlg div{background:var(--bg);border-radius:16px;padding:22px;max-width:420px;display:grid;gap:14px}
+
+/* ---- UI polish (ui-ux-pro-max pass): touch targets, pressed feedback, non-color status, sticky mobile nav ---- */
+button,.aib,.filebtn{transition:background-color .15s ease-out,border-color .15s ease-out,box-shadow .15s ease-out,transform .1s ease-out}
+button:active:not(:disabled),.aib:active,.filebtn:active{transform:scale(.97)}
+@media (hover:hover){button:hover:not(:disabled):not(.pri):not([aria-pressed=true]):not([aria-selected=true]){border-color:var(--main)}.pri:hover,.go:hover{filter:brightness(1.08)}.aib:hover{filter:brightness(1.1)}}
+:where(button,a,textarea,input):focus-visible{scroll-margin:90px 0}
+.card,.qcard{box-shadow:var(--shadow)}
+.qcard{border-radius:18px}
+.opt{border-color:var(--edge);border-radius:12px;min-height:52px;align-items:center;position:relative}
+.opt div{flex:1}
+.opt.right::after,.opt.wrong::after{flex:none;font-weight:700;font-size:15px;margin-left:4px}
+.opt.right::after{content:"✓ ถูก";color:var(--ok)}.opt.wrong::after{content:"✗ ที่เลือก";color:var(--bad)}
+textarea,.urlrow input{border-color:var(--edge)}
+.grid button{min-height:44px;min-width:46px;border-radius:10px;position:relative}
+.grid button.ok::after,.grid button.bad::after,.grid button.mid::after{position:absolute;top:1px;right:4px;font-size:10px;line-height:1;font-weight:700}
+.grid button.ok::after{content:"✓"}.grid button.bad::after{content:"✗"}.grid button.mid::after{content:"~"}
+.grp button,.gh button,.mini,.tone,.self button{min-height:44px}
+.tone{padding:8px 14px}
+.aib{min-height:44px}.aib.gpt{background:#0b7a5e}.aib.cla{background:#a84f2f}
+.chev{vertical-align:-3px;transition:transform .2s ease-out}.chev.up{transform:rotate(180deg)}
+.morebtn{display:inline-flex;align-items:center;gap:6px}
+.fb{border:1px solid transparent}.fb.ok{border-color:color-mix(in srgb,var(--ok) 35%,transparent)}.fb.bad{border-color:color-mix(in srgb,var(--bad) 35%,transparent)}.fb.mid{border-color:color-mix(in srgb,var(--mid) 35%,transparent)}
+@media (max-width:700px){
+ .nav{position:sticky;bottom:0;z-index:5;background:var(--bg);margin:16px -18px 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(0,0,0,.06)}
+ .nav button{flex:1}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .qcard{padding:16px}
+}
+
+/* ===== Theme: Apple-style calm layout + Duolingo-style tactile game feedback ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);color:var(--ink);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;font-weight:600;letter-spacing:-.01em}
+header button{color:var(--main);border:0;background:transparent;font-weight:600;padding:8px 4px}
+.hero{background:transparent;color:var(--ink);padding:18px 0 28px}
+.hero h2{font-size:clamp(32px,8vw,44px);letter-spacing:-.02em;font-weight:800}
+.hero p{color:var(--mute);opacity:1}
+.tablabel{color:var(--mute);text-transform:none;font-weight:600;font-size:13px;letter-spacing:.02em;opacity:1}
+.sets{margin:0 0 28px}
+.card{border:0;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.card h3{letter-spacing:-.01em}
+.pill{background:var(--soft);color:var(--mute);font-weight:600}
+.bar{height:10px;background:var(--soft)}.bar i{border-radius:99px;background:var(--main);transition:width .35s ease-out}
+.bar.big3{height:16px;flex:1}.bar.big3 i{background:linear-gradient(var(--main),var(--main)) padding-box;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.25)}
+.qprog{display:flex;align-items:center;gap:12px;margin:4px 0 6px}
+.streak{display:inline-flex;align-items:center;gap:4px;color:#ff9600;font-weight:800;font-size:17px}
+.streak.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+/* tactile buttons */
+button,.go,.aib,.filebtn{border-radius:14px;font-weight:600}
+.pri,.go{background:var(--main);color:var(--onmain);border:0;box-shadow:0 4px 0 var(--mainlip);font-weight:800;letter-spacing:.01em}
+.pri:active:not(:disabled),.go:active{transform:translateY(4px);box-shadow:0 0 0 var(--mainlip)}
+button:not(.pri):not(.go):not(.opt):not(.th):not([data-q]):not(.tone):not(.ghost):not(header button):not(.lbbar button){background:var(--bg);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+button:not(.pri):not(.go):not(.opt):not(.th):not([data-q]):not(.tone):not(.ghost):not(header button):active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--line)}
+.ghost{border:0;color:var(--main);box-shadow:none}
+.tabs{background:var(--soft);border-radius:14px;padding:4px}
+.tabs button{color:var(--ink);border:0!important;box-shadow:none!important;min-height:52px;border-radius:11px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+.tabs button i{border-color:var(--edge)}.tabs button[aria-selected=true] i{background:var(--main);border-color:var(--main)}
+.grp{background:var(--soft);border-radius:12px;padding:4px;display:inline-flex;gap:2px}
+.grp button{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:9px}
+.grp button[aria-pressed=true]{background:var(--bg)!important;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+/* question grid as chunky bubbles */
+.grid button{border-radius:12px;background:var(--bg);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);color:var(--mute)}
+.grid button.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 3px 0 var(--oklip);color:var(--ok)}
+.grid button.bad{background:var(--badbg);border-color:var(--bad);box-shadow:0 3px 0 var(--badlip);color:var(--bad)}
+.grid button.mid{background:var(--midbg);border-color:var(--mid);box-shadow:0 3px 0 var(--mid);color:var(--mid)}
+.grid button.cur{outline:3px solid var(--main);outline-offset:2px;color:var(--ink)}
+.grid button:active{transform:translateY(3px);box-shadow:none}
+/* question card */
+.qcard{background:var(--bg);border:0;border-radius:24px;box-shadow:var(--shadow);padding:22px}
+.qtop .kind{background:var(--soft);color:var(--main);font-weight:800}
+.qtop .chip{border:0;background:var(--soft);font-weight:600}
+.qtop .part{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.qtext{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.opt{background:var(--bg);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:16px;padding:14px 16px;font-weight:600}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+.opt span{background:transparent;border:2px solid var(--line);color:var(--mute);border-radius:10px;width:30px;height:30px}
+.opt.right{background:var(--okbg);border-color:var(--ok);box-shadow:0 4px 0 var(--oklip)}
+.opt.right span{border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);box-shadow:0 4px 0 var(--badlip)}
+.opt.wrong span{border-color:var(--bad);color:var(--bad)}
+.opt.right{animation:bump .35s ease-out}.opt.wrong{animation:shake .35s ease-out}
+@keyframes bump{40%{transform:scale(1.02)}}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+textarea{border:2px solid var(--line);border-radius:16px;background:var(--soft)}
+textarea:focus{border-color:var(--main);background:var(--bg)}
+.fb{border-radius:18px}
+.more{border:0;background:var(--soft);border-radius:18px}
+.qimg,.th{border-radius:14px}
+.tone{border:2px solid var(--line);background:var(--bg)}
+/* bottom feedback sheet (Duolingo-style) */
+.nav{display:grid;gap:8px}
+.navbtns{display:flex;gap:10px;justify-content:space-between}
+.navmsg{display:none;font-weight:800;font-size:19px;align-items:center;gap:10px}
+.navmsg svg{flex:none}
+.nav.fb-ok,.nav.fb-bad,.nav.fb-mid{border-radius:20px 20px 0 0}
+.nav.fb-ok{background:var(--okbg)!important;border-top-color:transparent!important}.nav.fb-ok .navmsg{display:flex;color:var(--ok)}
+.nav.fb-bad{background:var(--badbg)!important;border-top-color:transparent!important}.nav.fb-bad .navmsg{display:flex;color:var(--bad)}
+.nav.fb-mid{background:var(--midbg)!important;border-top-color:transparent!important}.nav.fb-mid .navmsg{display:flex;color:var(--mid)}
+.nav.fb-ok #nextBtn{background:var(--ok);box-shadow:0 4px 0 var(--oklip);color:#fff}
+.nav.fb-bad #nextBtn{background:#d93a3f;box-shadow:0 4px 0 var(--badlip);color:#fff}
+@media (min-width:701px){.nav.fb-ok,.nav.fb-bad,.nav.fb-mid{border-radius:20px;padding:14px 18px}}
+/* summary */
+.big strong{font-size:64px;font-weight:800;letter-spacing:-.03em;color:var(--main)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+.info{color:var(--mute)}
+.dlg>div{border-radius:22px}
+@media (prefers-reduced-motion:reduce){#confetti{display:none}}
+.navbtns button{flex:1 1 0;white-space:nowrap}.navbtns #nextBtn{flex:2 1 0}
+header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navbtns{display:flex;gap:10px}.navbtns #prevBtn{flex:0 0 auto;padding:0 18px;white-space:nowrap}.navbtns #nextBtn{flex:1 1 auto}
+.aib{gap:8px;padding:6px 14px 6px 6px}.ailogo{width:30px;height:30px;border-radius:9px;background:#fff;padding:3px;flex:none;object-fit:contain}
+.nav{justify-content:stretch}.navbtns{width:100%}
+/* readability pass */
+.qtext{white-space:pre-line;line-height:1.55}
+.grp{background:color-mix(in srgb,var(--main) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--main) 22%,transparent)}
+.grp button[aria-pressed=true]{background:var(--main)!important;color:var(--onmain)!important}
+.fb{padding:16px 18px;gap:10px}
+.fb h4{display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:.01em}
+.fb.kpbox.plain{background:color-mix(in srgb,var(--main) 11%,var(--bg));border:1px solid color-mix(in srgb,var(--main) 30%,transparent)}
+.fb.kpbox h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--main)}
+.fb.model{background:color-mix(in srgb,#5b7cfa 10%,var(--bg));border:1px solid color-mix(in srgb,#5b7cfa 30%,transparent);border-left:5px solid #5b7cfa}
+.fb.model h4{color:light-dark(#3346a8,#a9b8ff)}
+.kp{gap:8px}.kp li{line-height:1.5}
+.more{background:color-mix(in srgb,var(--main) 7%,var(--soft));border:1px solid var(--line);padding:18px;gap:14px;border-radius:20px}
+.more .blk{background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.more .blk h5{margin:0;font-size:14px;font-weight:800;color:var(--main);letter-spacing:.02em}
+.more .blk.note{border-left:4px solid var(--acc);color:var(--mute)}
+.more ol,.more .olist{display:grid;gap:6px}
+.more .thumbs{margin-top:4px}
+.after{gap:16px;margin-top:8px}
+
+/* ================= v3: Apple layout + Duolingo pacing (light) ================= */
+:root{--page:#f5f5f7;--bg:#ffffff;--soft:#f0f0f3;--line:#e5e5ea;--edge:#d1d1d6;--ink:#1d1d1f;--mute:#6e6e73;
+ --main:#13836f;--mainlip:#0c5e50;--onmain:#fff;--tint:#e6f4f1;
+ --ok:#146c2e;--okbg:#dcf5e1;--oklip:#198038;--okbtn:#198038;--bad:#b93a07;--badbg:#ffe8de;--badlip:#9a3006;--badbtn:#c4410c;--mid:#8a5a00;--midbg:#fff4d6;
+ --r-lg:24px;--r-md:16px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);--ease:cubic-bezier(.2,.8,.2,1)}
+body{background:var(--page)}
+body.inquiz header{display:none}
+/* top frosted bar */
+.qtopbar{position:sticky;top:0;z-index:30;background:rgba(245,245,247,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.qtb-in{max-width:900px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.iconbtn{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0!important;border-radius:12px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--mute)}
+.iconbtn:hover{background:var(--soft)!important;color:var(--ink)}
+.iconbtn.sec{background:var(--soft)!important;color:var(--ink)}
+.iconbtn:disabled{opacity:.35}
+#soundBtn .mute{display:none}#soundBtn.off .mute{display:block}#soundBtn.off .w1,#soundBtn.off .w2{display:none}
+.qprog{flex:1;height:16px;border-radius:99px;background:#e5e5ea;overflow:hidden;position:relative}
+.qprog i{display:block;height:100%;width:0;border-radius:99px;background:var(--main);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14);transition:width .5s var(--ease);position:relative}
+.qprog i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:99px;background:rgba(255,255,255,.35)}
+.qcount{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;color:var(--mute);min-width:52px;text-align:center}
+.streak{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:16px;color:#c7c7cc}
+.streak.on{color:#ff9600}
+.streak.pop{animation:pop .45s var(--ease)}
+/* main */
+.qmain{padding-top:14px;padding-bottom:160px}
+.qmeta{font-size:13px;color:var(--mute);margin:0 4px 10px;font-weight:600}
+.qcard{background:var(--bg);border:0;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(20px,3.5vw,32px);display:grid;gap:18px}
+.qtop{gap:6px}
+.qtop .kind{background:var(--tint);color:var(--main);font-weight:800;padding:2px 10px;border-radius:99px}
+.qtop .chip{background:var(--soft);color:var(--mute);border:0;padding:2px 10px;border-radius:99px;font-weight:600}
+.qtop .part{background:#fdeee9;color:#b23b1e}
+.qtop .chip.ai{background:#fff1d6;color:#8a4b00}
+.qtop .src{display:none}
+@media (min-width:700px){.qtop .src{display:inline}}
+.qtext{font-size:clamp(20px,2.6vw,24px);font-weight:700;letter-spacing:-.015em;line-height:1.5;margin:0;white-space:pre-line}
+.qimgbtn{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;justify-self:start;cursor:zoom-in;min-height:0}
+.qimg{max-width:min(100%,560px);border-radius:var(--r-md);border:1px solid var(--line)}
+/* MCQ cards (Duolingo tactile) */
+.opts{display:grid;gap:12px}
+@media (min-width:820px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;min-height:64px;padding:14px 16px;border-radius:var(--r-md)!important;background:var(--bg)!important;border:2px solid var(--line)!important;box-shadow:0 4px 0 var(--line)!important;font-weight:600;font-size:17px;line-height:1.45;transition:transform .12s var(--ease),border-color .15s,background-color .15s,box-shadow .12s}
+.opt span.ok{flex:none;width:32px;height:32px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--mute);background:transparent}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--line)!important}
+.opt.sel{border-color:var(--main)!important;background:var(--tint)!important;box-shadow:0 4px 0 var(--mainlip)!important;animation:tap .22s var(--ease)}
+.opt.sel span.ok{border-color:var(--main);color:var(--main)}
+.opt.right{border-color:#58b368!important;background:var(--okbg)!important;box-shadow:0 4px 0 #58b368!important;animation:bump .4s var(--ease)}
+.opt.right span.ok{border-color:var(--oklip);background:var(--oklip);color:#fff}
+.opt.wrong{border-color:#f08a5d!important;background:var(--badbg)!important;box-shadow:0 4px 0 #f08a5d!important;animation:shake .35s ease-out}
+.opt.wrong span.ok{border-color:var(--badbtn);background:var(--badbtn);color:#fff}
+.opt.dim{opacity:.55}
+.opt::after{display:none!important}
+@keyframes tap{50%{transform:scale(.98)}}
+textarea{min-height:180px;border:2px solid var(--line)!important;border-radius:var(--r-md);background:var(--soft);font-size:17px;padding:14px 16px;transition:border-color .15s,background-color .15s}
+textarea:focus{background:var(--bg);border-color:var(--main)!important;outline:0}
+textarea[readonly]{background:var(--bg);color:var(--mute)}
+.linkbtn{justify-self:start;border:0!important;background:none!important;box-shadow:none!important;color:var(--main);font-weight:700;padding:8px 2px!important}
+/* bottom action bar */
+.actbar,.sheet{position:fixed;left:0;right:0;bottom:0;z-index:25}
+.actbar{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.06)}
+.ab-in{max-width:900px;margin:0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.cta{flex:1;min-height:52px!important;border:0!important;border-radius:16px!important;background:var(--main)!important;color:#fff!important;font-weight:800;font-size:17px;letter-spacing:.02em;box-shadow:0 4px 0 var(--mainlip)!important;transition:transform .1s,box-shadow .1s,filter .15s}
+.cta:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--mainlip)!important}
+.cta:disabled{background:#e5e5ea!important;color:#a1a1a6!important;box-shadow:0 4px 0 #d1d1d6!important;cursor:not-allowed}
+.sec:not(.iconbtn){min-height:52px!important;padding:0 20px!important;border-radius:16px!important;border:2px solid var(--line)!important;background:var(--bg)!important;box-shadow:0 4px 0 var(--line)!important;font-weight:700;color:var(--mute)}
+.sec:not(.iconbtn):active{transform:translateY(4px);box-shadow:none!important}
+/* result bottom sheet */
+.sheet{transform:translateY(0);animation:sheetUp .38s var(--ease)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sh-in{max-width:900px;margin:0 auto;border-radius:24px 24px 0 0;padding:6px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;box-shadow:0 -10px 30px rgba(0,0,0,.08)}
+.s-ok .sh-in{background:var(--okbg)}.s-bad .sh-in{background:var(--badbg)}.s-mid .sh-in{background:var(--midbg)}.s-info .sh-in{background:#eef2ff}
+.handle{justify-self:center;width:64px;min-height:22px!important;height:22px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.handle i{display:block;width:40px;height:5px;border-radius:99px;background:rgba(0,0,0,.2);margin:auto}
+.sh-head{display:flex;align-items:center;gap:12px}
+.s-ok .sh-head{color:var(--ok)}.s-bad .sh-head{color:var(--bad)}.s-mid .sh-head{color:var(--mid)}.s-info .sh-head{color:#3346a8}
+.sh-head>div{flex:1;min-width:0}
+.sh-title{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.sh-sub{font-size:15px;font-weight:600;line-height:1.45;opacity:.95}
+.sh-toggle{min-height:40px!important;padding:0 14px!important;border-radius:99px!important;border:0!important;background:rgba(255,255,255,.7)!important;box-shadow:none!important;color:inherit;font-size:14px;font-weight:700}
+.sh-body{display:none;gap:12px;max-height:min(52vh,560px);overflow:auto;overscroll-behavior:contain;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.sheet.open .sh-body{display:grid}
+.sh-foot{display:flex;gap:10px}
+.s-ok .cta{background:var(--okbtn)!important;box-shadow:0 4px 0 #0f5c26!important}
+.s-bad .cta{background:var(--badbtn)!important;box-shadow:0 4px 0 var(--badlip)!important}
+.s-mid .cta{background:#a86b00!important;box-shadow:0 4px 0 #7a4e00!important}
+.sh-foot .iconbtn.sec{background:rgba(255,255,255,.75)!important;width:52px;height:52px}
+.sbox{background:var(--bg);border-radius:var(--r-md);padding:16px 18px;display:grid;gap:8px}
+.sbox h4{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.sbox p{margin:0;white-space:pre-line;line-height:1.6}
+.sbox.model{border-left:5px solid #5b7cfa}.sbox.model h4{color:#3346a8}
+.sbox.kp-ok{border-left:5px solid #58b368}.sbox.kp-mid{border-left:5px solid #e0a100}.sbox.kp-bad{border-left:5px solid #f08a5d}.sbox.kp-plain{border-left:5px solid var(--main)}
+.kp{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kp li{position:relative;padding-left:28px;line-height:1.5}
+.kp li::before{position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.kp li.y::before{content:"✓";background:#2e9a4a}.kp li.n::before{content:"✕";background:#c4410c}.kp li.d::before{content:"";background:var(--main);width:8px;height:8px;top:8px;left:6px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid #e0a100;padding-left:10px;margin:0}
+.selfrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--bg);border-radius:var(--r-md);padding:10px 12px 10px 16px;font-weight:700;font-size:15px}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px;gap:2px}
+.seg button{min-height:40px!important;padding:0 14px!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:9px!important;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg)!important;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+.srow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{min-height:44px!important;border-radius:99px!important;border:0!important;background:var(--bg)!important;box-shadow:none!important;padding:0 16px!important;font-weight:700;color:var(--main)}
+/* secondary bar: More Detail + Ask AI */
+.after{display:grid;gap:12px;margin:0}
+.secbar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.secbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px!important;border-radius:14px!important;border:0!important;background:rgba(255,255,255,.8)!important;box-shadow:none!important;font-weight:700;color:var(--ink)}
+.secbtn[aria-expanded=true]{background:var(--ink)!important;color:#fff}
+.secbtn em{font-style:normal;font-size:12px;background:var(--main);color:#fff;border-radius:99px;padding:0 7px;line-height:20px}
+.more{background:var(--bg)!important;border:0!important;border-radius:var(--r-md)!important;padding:16px!important;gap:12px!important}
+.more .blk{background:var(--soft)!important}
+.askai{background:var(--bg);border:0;border-radius:var(--r-md);padding:16px;display:grid;gap:10px}
+.askhead{font-size:13px;color:var(--mute)}.askhead small{display:block;margin:2px 0 0}
+.tone{min-height:40px!important;border-radius:99px!important;border:1.5px solid var(--line)!important;background:var(--bg)!important;box-shadow:none!important;font-size:14px;padding:0 14px!important;color:var(--mute)}
+.tone[aria-pressed=true]{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+.aibtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.aib{justify-content:center;min-height:50px;border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.aib:active{transform:translateY(3px);box-shadow:none}
+#copyOnly{grid-column:1/-1;justify-self:center;border:0!important;background:none!important;box-shadow:none!important;color:var(--main);font-weight:700}
+@media (max-width:420px){.aibtns{grid-template-columns:1fr}}
+/* navigator drawer */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.28);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.drawer{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--page);box-shadow:-10px 0 40px rgba(0,0,0,.15);transform:translateX(100%);transition:transform .32s var(--ease);overflow:auto;overscroll-behavior:contain}
+.drawer.in{transform:none}
+.dr-in{padding:16px 18px calc(24px + env(safe-area-inset-bottom));display:grid;gap:14px}
+.dr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dr-head h2{margin:2px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.drawer .stat{font-size:14px;color:var(--mute);line-height:1.6}.fmode{color:#b23b1e;font-weight:700}
+.drawer .grp{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:var(--tint)!important;border:0!important;border-radius:14px;padding:6px}
+.drawer .grp .gl{font-size:13px;font-weight:700;color:var(--main);padding:0 8px}
+.drawer .grp button{min-height:38px!important;border-radius:10px!important;font-size:14px;padding:0 12px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--main);font-weight:700}
+.drawer .grp button[aria-pressed=true]{background:var(--bg)!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+.drawer .grp .clr{color:#b23b1e}
+.drawer .gh{display:flex;justify-content:space-between;align-items:center;margin:6px 0 2px;font-weight:800;font-size:15px}
+.drawer .gh small{color:var(--mute);font-weight:600}
+.drawer .gh button{min-height:36px!important;border-radius:99px!important;border:0!important;background:var(--bg)!important;box-shadow:none!important;font-size:13px;color:var(--main);font-weight:700;padding:0 12px!important}
+.drawer .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.drawer .grid button{min-height:48px!important;border-radius:14px!important;font-weight:800;font-size:15px;background:var(--bg)!important;border:2px solid var(--line)!important;box-shadow:0 3px 0 var(--line)!important;color:var(--mute)}
+.drawer .grid button.ok{background:var(--okbg)!important;border-color:#58b368!important;box-shadow:0 3px 0 #58b368!important;color:var(--ok)}
+.drawer .grid button.bad{background:var(--badbg)!important;border-color:#f08a5d!important;box-shadow:0 3px 0 #f08a5d!important;color:var(--bad)}
+.drawer .grid button.mid{background:var(--midbg)!important;border-color:#e0a100!important;box-shadow:0 3px 0 #e0a100!important;color:var(--mid)}
+.drawer .grid button.cur{outline:3px solid var(--main);outline-offset:2px;color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:6px;vertical-align:-2px;border:2px solid var(--line);background:var(--bg)}
+.legend .lg1{background:var(--okbg);border-color:#58b368}.legend .lg2{background:var(--midbg);border-color:#e0a100}.legend .lg3{background:var(--badbg);border-color:#f08a5d}
+.drawer .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;margin:0;padding:0}
+.drawer .tools button{min-height:48px!important;border-radius:14px!important;border:0!important;background:var(--bg)!important;box-shadow:none!important;font-weight:700}
+.drawer .tools .danger{grid-column:1/-1;color:#b23b1e;background:transparent!important}
+/* summary ring */
+#sum{padding:22px 0 60px}
+.big{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:16px 0}
+.ring{--p:0;width:148px;height:148px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--main) calc(var(--p)*1%),#e5e5ea 0);position:relative}
+.ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--page)}
+.ring strong{position:relative;font-size:40px!important;font-weight:800;color:var(--ink)!important}
+#sum .row{display:flex;gap:10px;flex-wrap:wrap}#sum .row .cta{flex:1 1 220px}
+#sum .rows button{background:var(--bg)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+/* home cards: Apple calm */
+.card{border-radius:var(--r-lg);box-shadow:var(--shadow);border:0}
+.go{border-radius:14px}
+.dlg>div{border-radius:22px;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}.drawer{transition:none}.qprog i{transition:none}}
+.secbtn{white-space:nowrap;font-size:15px;padding:0 10px!important}
+body.sheetup .qmain{padding-bottom:62vh}
+
+/* ================= Dark mode (Apple dark elevated, not pure black) ================= */
+.themebtn .i-moon{display:none}
+:root[data-theme=dark] .themebtn .i-sun{display:none}:root[data-theme=dark] .themebtn .i-moon{display:block}
+header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
+:root[data-theme=dark]{color-scheme:dark;
+ --page:#161618;--bg:#232326;--soft:#2c2c2e;--line:#3a3a3c;--edge:#48484a;--ink:#f5f5f7;--mute:#a1a1a6;
+ --main:#3ccfb4;--mainlip:#1f8f7b;--onmain:#00241e;--tint:rgba(60,207,180,.15);
+ --ok:#86e29a;--okbg:#163020;--oklip:#2f8f45;--okbtn:#4cc46a;--bad:#ffa27a;--badbg:#3a1d14;--badlip:#b8471e;--badbtn:#ff7a45;--mid:#ffcf5c;--midbg:#33280c;
+ --shadow:0 0 0 1px rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.45)}
+:root[data-theme=dark] body{background:var(--page);color:var(--ink)}
+:root[data-theme=dark] .qtopbar{background:rgba(22,22,24,.72);border-bottom-color:rgba(255,255,255,.08)}
+:root[data-theme=dark] header{background:rgba(22,22,24,.72);border-bottom-color:rgba(255,255,255,.08)}
+:root[data-theme=dark] .actbar{background:rgba(35,35,38,.78);border-top-color:rgba(255,255,255,.08)}
+:root[data-theme=dark] .qprog{background:#3a3a3c}
+:root[data-theme=dark] .qprog i{box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+:root[data-theme=dark] .cta{color:var(--onmain)!important}
+:root[data-theme=dark] .cta:disabled{background:#3a3a3c!important;color:#8e8e93!important;box-shadow:0 4px 0 #2c2c2e!important}
+:root[data-theme=dark] .qtop .part{background:rgba(255,122,69,.16);color:#ff9a73}
+:root[data-theme=dark] .qtop .chip.ai{background:rgba(255,200,0,.14);color:#ffd25e}
+:root[data-theme=dark] .opt{box-shadow:0 4px 0 #1a1a1c!important;border-color:var(--line)!important}
+:root[data-theme=dark] .opt.sel{box-shadow:0 4px 0 var(--mainlip)!important}
+:root[data-theme=dark] .opt.right{border-color:#4cc46a!important;box-shadow:0 4px 0 #2f8f45!important}
+:root[data-theme=dark] .opt.right span.ok{background:#4cc46a;border-color:#4cc46a;color:#072a12}
+:root[data-theme=dark] .opt.wrong{border-color:#ff7a45!important;box-shadow:0 4px 0 #b8471e!important}
+:root[data-theme=dark] .opt.wrong span.ok{background:#ff7a45;border-color:#ff7a45;color:#2a0d00}
+:root[data-theme=dark] .opt.dim{opacity:.45}
+:root[data-theme=dark] .sec:not(.iconbtn){box-shadow:0 4px 0 #1a1a1c!important}
+:root[data-theme=dark] .sh-in{box-shadow:0 -10px 30px rgba(0,0,0,.5),0 -1px 0 rgba(255,255,255,.06)}
+:root[data-theme=dark] .s-info .sh-in{background:#1e2440}:root[data-theme=dark] .s-info .sh-head{color:#aab8ff}
+:root[data-theme=dark] .s-ok .cta{background:var(--okbtn)!important;color:#072a12!important;box-shadow:0 4px 0 #2f8f45!important}
+:root[data-theme=dark] .s-bad .cta{background:var(--badbtn)!important;color:#2a0d00!important;box-shadow:0 4px 0 #b8471e!important}
+:root[data-theme=dark] .s-mid .cta{background:#e0a100!important;color:#231700!important;box-shadow:0 4px 0 #9a6e00!important}
+:root[data-theme=dark] .sh-toggle,:root[data-theme=dark] .sh-foot .iconbtn.sec{background:rgba(255,255,255,.1)!important;color:var(--ink)}
+:root[data-theme=dark] .handle i{background:rgba(255,255,255,.28)}
+:root[data-theme=dark] .sbox.model h4{color:#aab8ff}
+:root[data-theme=dark] .kp li.y::before{background:#4cc46a;color:#072a12}:root[data-theme=dark] .kp li.n::before{background:#ff7a45;color:#2a0d00}
+:root[data-theme=dark] .secbtn{background:rgba(255,255,255,.08)!important;color:var(--ink)}
+:root[data-theme=dark] .secbtn[aria-expanded=true]{background:#f5f5f7!important;color:#1c1c1e}
+:root[data-theme=dark] .tone[aria-pressed=true]{background:#f5f5f7!important;border-color:#f5f5f7!important;color:#1c1c1e!important}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:#48484a!important;color:#fff}
+:root[data-theme=dark] .drawer{box-shadow:-10px 0 40px rgba(0,0,0,.6)}
+:root[data-theme=dark] .drawer .grid button{box-shadow:0 3px 0 #1a1a1c!important}
+:root[data-theme=dark] .drawer .grid button.ok{border-color:#4cc46a!important;box-shadow:0 3px 0 #2f8f45!important}
+:root[data-theme=dark] .drawer .grid button.bad{border-color:#ff7a45!important;box-shadow:0 3px 0 #b8471e!important}
+:root[data-theme=dark] .drawer .grid button.mid{border-color:#e0a100!important;box-shadow:0 3px 0 #9a6e00!important}
+:root[data-theme=dark] .drawer .grp button[aria-pressed=true]{background:#48484a!important;color:#fff!important}
+:root[data-theme=dark] .fmode,:root[data-theme=dark] .drawer .tools .danger,:root[data-theme=dark] .drawer .grp .clr{color:#ff9a73}
+:root[data-theme=dark] .scrim{background:rgba(0,0,0,.55)}
+:root[data-theme=dark] .ring{background:conic-gradient(var(--main) calc(var(--p)*1%),#3a3a3c 0)}
+:root[data-theme=dark] .legend .lg1{border-color:#4cc46a}:root[data-theme=dark] .legend .lg3{border-color:#ff7a45}
+:root[data-theme=dark] .aib{box-shadow:0 3px 0 rgba(0,0,0,.45)}
+:root[data-theme=dark] .ailogo{box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+:root[data-theme=dark] .note{color:var(--mute)}
+:root[data-theme=dark] .card,:root[data-theme=dark] .qcard,:root[data-theme=dark] .sbox,:root[data-theme=dark] .askai,:root[data-theme=dark] .more{border:1px solid rgba(255,255,255,.06)!important}
+:root[data-theme=dark] .pill{background:var(--soft);color:var(--mute)}
+:root[data-theme=dark] .go{color:var(--onmain)}
+:root[data-theme=dark] .toast{background:#f5f5f7;color:#1c1c1e}
+/* slide images: neutral matte so slides stay crisp in both themes */
+.th{background:#fff!important}
+:root[data-theme=dark] .th{background:#0f0f10!important;border-color:#3a3a3c!important}
+:root[data-theme=dark] .qimg{border-color:#3a3a3c;background:#0f0f10}
+.lb img{box-shadow:0 10px 40px rgba(0,0,0,.6);border-radius:6px;background:#fff}
+:root[data-theme=dark] .lb img{background:#0f0f10}
+.qtb-in{gap:6px;padding:6px 10px}.qcount{min-width:0;font-size:14px}
+.qprog{min-width:80px}
+@media (max-width:460px){#soundBtn{display:none}.qtb-in .iconbtn{width:40px}}
+.drawer .tools [data-theme-toggle],.drawer .tools #soundBtn2{font-weight:700}
+</style>
+<section id="sum" hidden><div class="wrap">
+<div class="file" id="sFile"></div>
+<h2 id="sTitle" style="margin:0;font-size:clamp(26px,5vw,36px);line-height:1.1">สรุปคะแนน</h2>
+<div class="big"><div class="ring" id="sRing"><strong id="sPct"></strong></div><div id="sDetail"></div></div>
+<div class="bar"><i id="sBar"></i></div>
+<h3 style="margin:24px 0 0;font-size:18px">ข้อที่ควรทบทวน</h3>
+<div class="rows" id="sRows"></div>
+<div class="row"><button id="sBack">กลับไปทำต่อ</button><button id="sRetry" class="cta">ทวนข้อที่ผิด</button><button class="ghost" id="sReset">รีเซ็ตแล้วเริ่มใหม่</button></div>
+</div></section>
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูปสไลด์เต็มจอ"><div class="lbbar"><span id="lbCount"></span><button id="lbPrev" aria-label="รูปก่อนหน้า">‹</button><button id="lbNext" aria-label="รูปถัดไป">›</button><button id="lbClose">ปิด ✕</button></div><img id="lbImg" alt=""></div>
+<div id="confetti" aria-hidden="true"></div>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<div id="dlg" class="dlg" hidden><div><b id="dlgText"></b><div class="row" style="display:flex"><button class="pri" id="dlgYes">รีเซ็ต</button><button id="dlgNo">ยกเลิก</button></div></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="cdquiz-v2-";
+const store={get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch(e){return null}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(KEY+k)}catch(e){}}};
+let DATA=null,tab=store.get("tab")||"recall",subj=null;
+let set=null,st=null,cur=0,filter=null,filterName="",sample=null,aiBusy=false;
+
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh(s){return{ans:{},order:s.qs.map(q=>q.t==="m"?shuffle(q.o.length):null),cur:0,grp:null}}
+function load(s){let x=store.get(s.id);if(!x||!x.order||x.order.length!==s.qs.length)x=fresh(s);return x}
+function save(){store.set(set.id,st)}
+function scoreOf(r){if(!r)return null;if(r.self!=null)return r.self;if(r.ai)return r.ai.score/r.ai.max;if(r.kw!=null)return r.kw;if(r.pick!=null)return r.correct?1:0;return null}
+function cls(v){return v==null?"":v>=0.7?"ok":v>=0.4?"mid":"bad"}
+function totals(s,x){let done=0,sum=0;s.qs.forEach((q,i)=>{const v=scoreOf(x.ans[i]);if(v!=null){done++;sum+=v}});return{done,sum,n:s.qs.length}}
+function allSets(){return DATA?DATA.subjects.flatMap(s=>[...s.recall,...s.lectures]):[]}
+function curSubj(){return DATA?(DATA.subjects.find(s=>s.id===subj)||DATA.subjects[0]):null}
+function subjOf(st){return DATA?DATA.subjects.find(s=>s.recall.includes(st)||s.lectures.includes(st)):null}
+
+// ---------- theme
+function curTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"}
+function applyTheme(t,save){document.documentElement.setAttribute("data-theme",t);if(save)store.set("theme",t);document.querySelectorAll("[data-theme-toggle]").forEach(b=>{b.setAttribute("aria-label",t==="dark"?"เปลี่ยนเป็นโหมดสว่าง":"เปลี่ยนเป็นโหมดมืด");b.setAttribute("aria-pressed",t==="dark")})}
+document.addEventListener("click",e=>{if(e.target.closest("[data-theme-toggle]"))applyTheme(curTheme()==="dark"?"light":"dark",true)});
+try{const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener("change",ev=>{if(store.get("theme")==null)applyTheme(ev.matches?"dark":"light",false)})}catch(e){}
+applyTheme(curTheme(),false);
+// ---------- home
+function home(){
+  try{leaveQuiz()}catch(e){}
+  try{attInfo()}catch(e){}
+  set=null;$("home").hidden=false;$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("topTitle").textContent="Prosthodontics · Quiz";
+  if(!DATA)return;
+  if(!subj){
+    $("tabWrap").hidden=true;$("heroH").textContent="เลือกวิชาที่จะทบทวน";$("heroP").textContent="แต่ละวิชามีชุดโพยข้อสอบแยกตามไฟล์ (บางวิชามี quiz ที่แต่งจากสไลด์ lecture ด้วย) ข้อปรนัยตรวจทันที ข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนบันทึกไว้ในเบราว์เซอร์นี้";
+    $("sets").innerHTML=DATA.subjects.map(S=>{const all=[...S.recall,...S.lectures];let n=0,d=0;all.forEach(s=>{const t=totals(s,load(s));n+=t.n;d+=t.done});
+      return `<article class="card subjcard"><div class="code">${esc(S.code)}</div><h3>${esc(S.name)}</h3><div class="meta"><span class="pill">โพย ${S.recall.length} ชุด</span>${S.lectures.length?`<span class="pill">lecture ${S.lectures.length} บท</span>`:""}<span class="pill">${n} ข้อ</span><span class="pill">ทำแล้ว ${d}/${n}</span></div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><button class="go" data-subj="${esc(S.id)}">เข้าวิชานี้ →</button></article>`}).join("");
+    window.scrollTo(0,0);return;
+  }
+  const S=curSubj();$("topTitle").textContent=S.code+" "+S.name+" · Quiz";
+  $("homeBtn").hidden=false;$("homeBtn").textContent="← เลือกวิชา";$("tabWrap").hidden=false;
+  $("heroH").textContent=S.code+" "+S.name;$("heroP").textContent=S.lectures.length?"เลือกชุดตามไฟล์โพย หรือทำ quiz ที่แต่งจากสไลด์ lecture ข้อปรนัยตรวจทันทีที่กด ส่วนข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนถูกบันทึกไว้ในเบราว์เซอร์นี้":"เลือกชุดตามไฟล์โพย ข้อปรนัยตรวจทันทีที่กด ส่วนข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนถูกบันทึกไว้ในเบราว์เซอร์นี้";
+  const hasLec=S.lectures.length>0;if(!hasLec)tab="recall";
+  $("tabLec").hidden=!hasLec;$("tabs").classList.toggle("one",!hasLec);$("tabLabel").textContent=hasLec?"เลือกชุดที่จะทำ — แตะเพื่อสลับ":"ชุดข้อสอบของวิชานี้";
+  $("tabRecallSub").textContent=`แยกตามไฟล์โพย ${S.recall.length} ชุด`;$("tabLecSub").textContent=`แต่งจากสไลด์ ${S.lectures.length} บท`;
+  $("tabRecall").setAttribute("aria-selected",tab==="recall");$("tabLec").setAttribute("aria-selected",tab==="lec");
+  const list=tab==="recall"?S.recall:S.lectures;
+  $("sets").innerHTML=list.map(s=>{const x=load(s),t=totals(s,x),m=s.qs.filter(q=>q.t==="m").length,w=s.qs.length-m;
+    return `<article class="card"><h3>${esc(s.title)}</h3><div class="file">${s.lecture?"Lecture":"ไฟล์โพย"}: ${esc(s.file)}${s.part?" · "+esc(s.part):""}</div><div>${esc(s.desc)}</div>
+    <div class="meta"><span class="pill">${s.qs.length} ข้อ</span><span class="pill">ปรนัย ${m}</span><span class="pill">ข้อเขียน ${w}</span><span class="pill">ทำแล้ว ${t.done}/${t.n}</span>${t.done?`<span class="pill">คะแนน ${t.sum.toFixed(1)}</span>`:""}</div>
+    <div class="bar"><i style="width:${t.done/t.n*100}%"></i></div>
+    <button class="go" data-id="${esc(s.id)}">${t.done?"ทำต่อ":"เริ่มทำชุดนี้"} →</button></article>`}).join("");
+  window.scrollTo(0,0);
+}
+$("tabRecall").onclick=()=>{tab="recall";store.set("tab",tab);home()};
+$("tabLec").onclick=()=>{tab="lec";store.set("tab",tab);home()};
+$("sets").addEventListener("click",e=>{const sb=e.target.closest("[data-subj]");if(sb){subj=sb.dataset.subj;home();return}const b=e.target.closest("[data-id]");if(b)open(allSets().find(s=>s.id===b.dataset.id))});
+$("homeBtn").onclick=()=>{if(!set&&$("quiz").hidden&&$("sum").hidden)subj=null;home()};
+
+// ---------- grouping
+function grpModes(s){if(s.lecture)return[["tag","หัวข้อ"]];if(s.final)return[["tag","หัวข้อ"]];return[["part","อาจารย์"],["src","แหล่งโพย"],["tag","หัวข้อ"]]}
+function groups(){
+  const mode=st.grp||grpModes(set)[0][0];const map=new Map();
+  idxList().forEach(i=>{const q=set.qs[i];const k=(mode==="part"?q.part:mode==="src"?q.src:q.tag)||"อื่น ๆ";if(!map.has(k))map.set(k,[]);map.get(k).push(i)});
+  return{mode,list:[...map.entries()]};
+}
+
+// ---------- quiz
+let pending=null,sheetOpen=false,askOpen=false,soundOn=store.get("sound")!==false,actx=null;
+function open(s){if(!s)return;set=s;st=load(s);cur=st.cur||0;filter=null;filterName="";pending=null;sheetOpen=false;combo=st.streak||0;
+  $("home").hidden=true;$("sum").hidden=true;$("quiz").hidden=false;document.body.classList.add("inquiz");
+  const SS=subjOf(s);$("topTitle").textContent=(SS?SS.code+" · ":"")+s.title;$("qTitle").textContent=(SS?SS.code+" · ":"")+s.title;$("qFile").textContent=(s.lecture?"Lecture: ":"ไฟล์โพย: ")+s.file;render();window.scrollTo(0,0)}
+function leaveQuiz(){document.body.classList.remove("inquiz");closeNav();$("sheet").hidden=true}
+function idxList(){return filter||set.qs.map((_,i)=>i)}
+function answered(q,r){return q.t==="m"?r.pick!=null:(r.kw!=null||!!r.peek)}
+function renderNav(){
+  const t=totals(set,st);
+  $("qStat").innerHTML=`ทำแล้ว <b>${t.done}</b>/${t.n} ข้อ · คะแนน <b>${t.sum.toFixed(1)}</b> · ถูกติดกันสูงสุด <b>${st.best||0}</b>${filter?`<br><span class="fmode">โหมด${esc(filterName)} ${filter.length} ข้อ</span>`:""}`;
+  const G=groups(),modes=grpModes(set);
+  $("grpBar").innerHTML=(modes.length>1?`<span class="gl">จัดกลุ่มตาม</span>`+modes.map(([k,l])=>`<button data-gm="${k}" aria-pressed="${G.mode===k}">${l}</button>`).join(""):"")+(filter?`<button data-clear="1" class="clr">แสดงทุกข้อ</button>`:"");
+  $("grpBar").hidden=modes.length<2&&!filter;
+  $("qGrid").innerHTML=G.list.map(([name,ids])=>{const d=ids.filter(i=>scoreOf(st.ans[i])!=null).length;
+    return `<div class="gh"><span>${esc(name)} <small>${d}/${ids.length}</small></span>${ids.length<idxList().length?`<button data-only="${esc(name)}">ทำเฉพาะกลุ่มนี้</button>`:""}</div><div class="grid">`+ids.map(i=>`<button data-q="${i}" class="${cls(scoreOf(st.ans[i]))}${i===cur?" cur":""}" aria-label="ข้อ ${i+1}${(v=>v==null?" ยังไม่ได้ทำ":v>=0.7?" ถูก":v>=0.4?" ถูกบางส่วน":" ผิด")(scoreOf(st.ans[i]))}"${i===cur?' aria-current="true"':""}>${i+1}</button>`).join("")+`</div>`}).join("");
+}
+function render(){
+  const t=totals(set,st),L=idxList(),p=L.indexOf(cur);
+  const pct=t.done/t.n*100;$("qBar").style.width=pct+"%";$("qProg").setAttribute("aria-valuenow",Math.round(pct));
+  $("qCount").textContent=`${p+1}/${L.length}`;$("qFilter").textContent=filter?` · ${filterName}`:"";
+  $("streakN").textContent=combo;$("streak").classList.toggle("on",combo>0);
+  $("soundBtn").setAttribute("aria-pressed",soundOn);$("soundBtn").classList.toggle("off",!soundOn);$("soundBtn2").setAttribute("aria-pressed",soundOn);$("soundBtn2").textContent="เสียงเอฟเฟกต์: "+(soundOn?"เปิด":"ปิด");
+  if(!$("navDrawer").hidden)renderNav();
+  const q=set.qs[cur],r=st.ans[cur]||{},done=answered(q,r);
+  let h=`<article class="qcard"><div class="qtop"><span class="kind">${q.t==="m"?"ปรนัย":"ข้อเขียน"}</span>${q.part?`<span class="chip part">${esc(q.part)}</span>`:""}${q.tag?`<span class="chip">${esc(q.tag)}</span>`:""}${q.ai?`<span class="chip ai">AI gen เอง</span>`:""}${q.src&&!set.lecture?`<span class="chip src">${esc(q.src)}</span>`:""}</div><h2 class="qtext">${esc(fmtQ(q.q))}</h2>`;
+  if(q.img)h+=`<button class="qimgbtn" data-qimg="1" aria-label="ขยายรูปประกอบโจทย์"><img class="qimg" src="${esc(q.img)}" alt="รูปประกอบคำถามข้อ ${cur+1}" loading="lazy"></button>`;
+  if(q.t==="m"){
+    const ord=st.order[cur];
+    h+=`<div class="opts" role="radiogroup" aria-label="ตัวเลือก">`+ord.map((oi,k)=>{let c="";if(done){if(oi===q.a)c="right";else if(oi===r.pick)c="wrong";else c="dim"}else if(pending===oi)c="sel";
+      return `<button class="opt ${c}" data-o="${oi}" role="radio" aria-checked="${done?oi===r.pick:pending===oi}" ${done?"disabled":""}><span class="ok">${"กขคงจ"[k]}</span><div>${esc(q.o[oi])}</div></button>`}).join("")+`</div>`;
+  }else{
+    h+=`<label class="sr" for="txt">คำตอบของคุณ</label><textarea id="txt" placeholder="พิมพ์คำตอบที่นี่ (ไทย/อังกฤษปนกันได้)" ${done?"readonly":""}>${esc(r.text||"")}</textarea>`;
+    if(!done)h+=`<button class="linkbtn" id="peek">ดูเฉลยเลย</button>`;
+  }
+  h+=`</article>`;$("qBox").innerHTML=h;
+  // bottom: action bar or result sheet
+  $("actBar").hidden=done;$("sheet").hidden=!done;
+  $("checkBtn").disabled=q.t==="m"?pending==null:false;$("prevBtn").disabled=p<=0;$("prevBtn2").disabled=p<=0;
+  $("skipBtn").textContent=p>=L.length-1?"สรุปคะแนน":"ข้าม";
+  if(done)renderSheet(q,r);
+  document.body.classList.toggle("sheetup",done);
+  st.cur=cur;save();
+}
+const ICON_OK='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_BAD='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const ICON_MID='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12h10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
+const PRAISE=["เยี่ยมมาก!","ถูกต้อง!","เก่งมาก!","แม่นมาก!","สุดยอด!"];
+function renderSheet(q,r){
+  const sh=$("sheet"),v=scoreOf(Object.keys(r).length?r:null);let kind="info",title="",sub="";
+  if(q.t==="m"){if(r.correct){kind="ok";title=PRAISE[cur%PRAISE.length];sub=combo>=2?`ถูกติดกัน ${combo} ข้อ`:""}else{kind="bad";title="ยังไม่ถูก";sub="คำตอบที่ถูก: "+q.o[q.a]}}
+  else if(v==null){kind="info";title="เฉลยข้อนี้";sub="เทียบกับคำตอบของคุณ แล้วให้คะแนนตัวเองด้านล่าง"}
+  else if(v>=0.7){kind="ok";title="ครบประเด็นสำคัญ!";sub=combo>=2?`ถูกติดกัน ${combo} ข้อ`:""}
+  else if(v>=0.4){kind="mid";title="ได้บางส่วน";sub="ดูจุดที่ยังขาดด้านล่าง"}else{kind="bad";title="ยังขาดหลายจุด";sub="ดูเฉลยด้านล่าง"}
+  sh.className="sheet s-"+kind+(sheetOpen?" open":"");
+  $("sheetHandle").setAttribute("aria-expanded",sheetOpen);
+  $("shHead").innerHTML=`${kind==="ok"?ICON_OK:kind==="mid"?ICON_MID:kind==="bad"?ICON_BAD:ICON_MID}<div><div class="sh-title">${esc(title)}</div>${sub?`<div class="sh-sub">${esc(sub)}</div>`:""}</div><button class="sh-toggle" id="shToggle">${sheetOpen?"ย่อ":"ดูคำอธิบาย"}</button>`;
+  let b="";
+  if(q.t==="m"){b+=`<section class="sbox"><h4>คำอธิบาย</h4><p>${esc(q.e)}</p>${q.n?`<p class="note">หมายเหตุ: ${esc(q.n)}</p>`:""}</section><button class="linkbtn" id="redo">ลองตอบข้อนี้ใหม่</button>`}
+  else{const hit=r.hits||[];
+    b+=`<section class="sbox kp-${r.kw!=null?cls(r.kw):"plain"}"><h4>${r.kw!=null?`ตรวจเร็ว · ครบ ${hit.filter(Boolean).length}/${q.k.length} จุดสำคัญ`:"จุดสำคัญที่ควรมี"}</h4><ul class="kp">${q.k.map((p,i)=>`<li class="${r.kw!=null?(hit[i]?"y":"n"):"d"}">${esc(p[0])}</li>`).join("")}</ul></section>`;
+    if(r.ai)b+=`<section class="sbox ai-res"><h4>Claude ให้ ${r.ai.score}/${r.ai.max} · ${esc(r.ai.verdict||"")}</h4><p>${esc(r.ai.feedback||"")}</p>${r.ai.missed&&r.ai.missed.length?`<p><b>ที่ยังขาด:</b> ${esc(r.ai.missed.join(" · "))}</p>`:""}</section>`;
+    if(r.aiErr)b+=`<p class="note">${esc(r.aiErr)}</p>`;
+    b+=`<section class="sbox model"><h4>ตัวอย่างคำตอบที่ดี</h4><p>${esc(q.m)}</p>${q.n?`<p class="note">หมายเหตุ: ${esc(q.n)}</p>`:""}</section>`;
+    b+=`<div class="selfrow"><span>ให้คะแนนตัวเอง</span><div class="seg">${[[1,"ถูก"],[0.5,"บางส่วน"],[0,"ผิด"]].map(([s,l])=>`<button data-s="${s}" aria-pressed="${r.self===s}">${l}</button>`).join("")}</div></div>`;
+    b+=`<div class="srow">${sample&&r.text?`<button id="aiBtn" class="pill">${aiBusy?"Claude กำลังตรวจ…":"ให้ Claude ตรวจตามความหมาย"}</button>`:""}<button class="linkbtn" id="redoW">แก้คำตอบ</button></div>`}
+  b+=afterBlock(q,r);
+  $("shBody").innerHTML=b;
+}
+function sfx(ok){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t0=actx.currentTime;
+  const seq=ok?[[660,0],[990,0.09]]:[[220,0],[175,0.12]];seq.forEach(([f,dt])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0+dt);g.gain.exponentialRampToValueAtTime(ok?0.12:0.09,t0+dt+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dt+(ok?0.16:0.22));o.connect(g).connect(actx.destination);o.start(t0+dt);o.stop(t0+dt+0.25)})}catch(e){}}
+function haptic(ok){try{if(navigator.vibrate)navigator.vibrate(ok?18:[30,40,30])}catch(e){}}
+function bumpCombo(ok){combo=ok?combo+1:0;st.streak=combo;st.best=Math.max(st.best||0,combo);sfx(ok);haptic(ok);
+  if(ok&&combo>=2){requestAnimationFrame(()=>{const s=$("streak");s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop")})}}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("confetti");c.innerHTML="";const cols=["#13836f","#ffc800","#ff9600","#1c7ed6","#e5484d","#58c472"];
+  for(let i=0;i<60;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"vw";e.style.background=cols[i%cols.length];e.style.animationDelay=(Math.random()*0.6)+"s";e.style.animationDuration=(1.6+Math.random()*1.4)+"s";c.appendChild(e)}
+  setTimeout(()=>c.innerHTML="",3600)}
+function fmtQ(s){s=String(s);const n=(s.match(/(^|\s)\(\d+\)\s/g)||[]).length;if(n>=2)s=s.replace(/:?\s+\((\d+)\)\s/g,(m,d)=>(m.trim().startsWith(":")?":":"")+"\n("+d+") ");
+  s=s.replace(/\s+(ตัวเลือก:)/g,"\n$1").replace(/\s+—\s+(เหมาะ|ควร|จง|มี|บอก)/g,"\n$1");s=s.replace(/:\s+([^:\n()]{0,200},[^:\n]*,[^:\n]*)$/,":\n$1");return s.replace(/\n{2,}/g,"\n").trim()}
+function norm(s){return s.toLowerCase().replace(/[–—]/g,"-").replace(/\s+/g," ")}
+function kwHit(text,kws){const t=norm(text);return kws.some(k=>{k=norm(k);if(k[0]==="~"){const w=k.slice(1).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return new RegExp("(?<![a-z0-9])(?<!non[- ]?)"+w+"(?![a-z0-9])").test(t)}if(/^[a-z0-9]{1,2}$/.test(k))return new RegExp("(^|[^a-z0-9])"+k+"([^a-z0-9]|$)").test(t);return t.includes(k)||t.replace(/ /g,"").includes(k.replace(/ /g,""))})}
+// navigator drawer
+let navReturn=null;
+function openNav(){navReturn=document.activeElement;renderNav();$("navDrawer").hidden=false;$("navScrim").hidden=false;requestAnimationFrame(()=>{$("navDrawer").classList.add("in");const c=$("qGrid").querySelector(".cur");if(c)c.scrollIntoView({block:"center"});$("navClose").focus()})}
+function closeNav(){$("navDrawer").classList.remove("in");$("navDrawer").hidden=true;$("navScrim").hidden=true;if(navReturn&&navReturn.focus)navReturn.focus()}
+$("navOpen").onclick=openNav;$("navClose").onclick=closeNav;$("navScrim").onclick=closeNav;
+$("qClose").onclick=()=>{leaveQuiz();home()};
+$("soundBtn").onclick=$("soundBtn2").onclick=()=>{soundOn=!soundOn;store.set("sound",soundOn);render();if(soundOn)sfx(true)};
+$("grpBar").addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(b){st.grp=b.dataset.gm;save();renderNav();return}if(e.target.closest("[data-clear]")){filter=null;filterName="";render();renderNav()}});
+$("qGrid").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){cur=+b.dataset.q;pending=null;sheetOpen=false;closeNav();render();window.scrollTo(0,0);return}
+  const o=e.target.closest("[data-only]");if(o){const g=groups().list.find(([n])=>n===o.dataset.only);if(g){filter=g[1].slice();filterName="เฉพาะ “"+g[0]+"”";cur=filter[0];pending=null;closeNav();render()}}});
+function doCheck(){const q=set.qs[cur];
+  if(q.t==="m"){if(pending==null)return;st.ans[cur]={pick:pending,correct:pending===q.a};bumpCombo(pending===q.a);pending=null;sheetOpen=true;render();return}
+  const text=$("txt").value.trim();if(!text){$("txt").focus();toast("พิมพ์คำตอบก่อน หรือกด “ดูเฉลยเลย”");return}
+  const hits=q.k.map(p=>kwHit(text,p[1]));const prev=st.ans[cur]||{};st.ans[cur]={text,hits,kw:hits.filter(Boolean).length/q.k.length,peek:true,self:prev.text===text?prev.self:null};bumpCombo(st.ans[cur].kw>=0.7);sheetOpen=true;render()}
+function qClick(e){
+  if(set&&afterClick(e))return;
+  const q=set.qs[cur];const o=e.target.closest("[data-o]");
+  if(o&&!o.disabled){pending=+o.dataset.o;render();return}
+  if(e.target.closest("[data-qimg]")){openLB([{src:q.img}],0);return}
+  if(e.target.closest("#redo")){delete st.ans[cur];st.order[cur]=shuffle(q.o.length);sheetOpen=false;render();return}
+  if(e.target.closest("#redoW")){const r=st.ans[cur]||{};st.ans[cur]={text:r.text};sheetOpen=false;render();setTimeout(()=>$("txt")&&$("txt").focus(),50);return}
+  if(e.target.closest("#peek")){st.ans[cur]={...(st.ans[cur]||{}),text:$("txt").value,peek:true};sheetOpen=true;render();return}
+  if(e.target.closest("#aiBtn")){aiGrade();return}
+  if(e.target.closest("#shToggle")||e.target.closest("#sheetHandle")){sheetOpen=!sheetOpen;render();return}
+  const s=e.target.closest("[data-s]");if(s){const r=st.ans[cur]||{};r.self=+s.dataset.s;r.peek=true;st.ans[cur]=r;render()}
+}
+["qBox","sheet"].forEach(id=>$(id).addEventListener("click",qClick));
+$("qBox").addEventListener("input",e=>{if(e.target.id==="txt"){const r=st.ans[cur]||{};r.text=e.target.value;st.ans[cur]=r;save()}});
+$("checkBtn").onclick=doCheck;
+function step(d){const L=idxList(),p=L.indexOf(cur);if(d>0&&p>=L.length-1){summary();return}const n=L[p+d];if(n!=null){cur=n;pending=null;sheetOpen=false;render();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+$("prevBtn").onclick=()=>step(-1);$("prevBtn2").onclick=()=>step(-1);$("nextBtn").onclick=()=>step(1);$("skipBtn").onclick=()=>step(1);
+document.addEventListener("keydown",e=>{if($("quiz").hidden||e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;
+  if(!$("navDrawer").hidden){if(e.key==="Escape")closeNav();return}
+  if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);
+  if(e.key==="Enter"&&!$("actBar").hidden&&!$("checkBtn").disabled&&!e.target.closest("button")){doCheck()}
+  const q=set&&set.qs[cur];if(q&&q.t==="m"&&$("actBar").hidden===false&&/^[1-5]$/.test(e.key)){const oi=st.order[cur][+e.key-1];if(oi!=null){pending=oi;render()}}});
+
+async function aiGrade(){
+  if(!sample||aiBusy)return;const q=set.qs[cur],r=st.ans[cur];if(!r||!r.text)return;
+  aiBusy=true;r.aiErr=null;render();
+  const prompt=`คุณเป็นอาจารย์ทันตกรรมประดิษฐ์ (วิชา ${(subjOf(set)||{}).code||""} ${(subjOf(set)||{}).name||""}) ตรวจข้อสอบเขียนตอบของนักศึกษาทันตแพทย์ปี 2 ให้คะแนนตามความหมาย ไม่ต้องตรงตัวอักษร ภาษาไทยปนอังกฤษได้ ตัวย่อที่ถูกต้องถือว่าได้
+คำถาม: ${q.q}
+จุดสำคัญที่ควรมี (น้ำหนักเท่ากัน):
+${q.k.map((p,i)=>`${i+1}. ${p[0]}`).join("\n")}
+ตัวอย่างคำตอบที่ดี: ${q.m}
+คำตอบของนักศึกษา: """${r.text}"""
+ให้คะแนนเต็ม 10 ตอบเป็น JSON อย่างเดียว ไม่มีข้อความอื่น รูปแบบ:
+{"score":<0-10 จำนวนเต็ม>,"verdict":"ถูก|ถูกบางส่วน|ผิด","missed":["จุดที่ขาดสั้น ๆ"],"wrong":["สิ่งที่ตอบผิดถ้ามี"],"feedback":"คำอธิบาย 2-3 ประโยคภาษาไทย ว่าดีตรงไหน ควรเพิ่มอะไร"}`;
+  try{
+    const res=await sample(prompt,{modelTier:"default"});
+    const m=(res.text||"").match(/\{[\s\S]*\}/);const j=JSON.parse(m?m[0]:res.text);
+    const score=Math.max(0,Math.min(10,Math.round(+j.score||0)));
+    r.ai={score,max:10,verdict:String(j.verdict||""),missed:[...(j.missed||[]),...(j.wrong||[]).map(w=>"ผิด: "+w)].map(String).slice(0,8),feedback:String(j.feedback||"")};
+    r.self=null;
+  }catch(err){r.aiErr=err&&err.code==="rate_limited"?"เรียก Claude ถี่เกินไป รอสักครู่แล้วลองใหม่":err&&err.code==="not_granted"?"ยังไม่ได้อนุญาตให้หน้านี้ใช้ Claude":"Claude ตรวจไม่สำเร็จ ใช้ผลตรวจเร็วหรือให้คะแนนตัวเองแทน";if(err&&err.code==="not_granted")sample=null}
+  aiBusy=false;st.ans[cur]=r;if(set)render();
+}
+
+// ---------- summary
+function summary(){
+  $("quiz").hidden=true;$("sum").hidden=false;$("homeBtn").hidden=false;$("homeBtn").textContent="← หน้าวิชา";const t=totals(set,st);
+  $("sTitle").textContent="สรุปคะแนน · "+set.title;$("sFile").textContent=(set.lecture?"Lecture: ":"ไฟล์โพย: ")+set.file;
+  const by=key=>{const m=new Map();set.qs.forEach((q,i)=>{const k=q[key]||"อื่น ๆ";if(!m.has(k))m.set(k,[0,0,0]);const v=scoreOf(st.ans[i]);const a=m.get(k);a[2]++;if(v!=null){a[0]+=v;a[1]++}});return[...m.entries()]};
+  const mq=set.qs.map((q,i)=>[q,i]).filter(([q])=>q.t==="m"),wq=set.qs.map((q,i)=>[q,i]).filter(([q])=>q.t!=="m");
+  const part=a=>{let d=0,s=0;a.forEach(([q,i])=>{const v=scoreOf(st.ans[i]);if(v!=null){d++;s+=v}});return`${s.toFixed(1)}/${a.length} (ทำ ${d})`};
+  $("sPct").textContent=Math.round(t.sum/t.n*100)+"%";$("sRing").style.setProperty("--p",Math.round(t.sum/t.n*100));try{leaveQuiz()}catch(e){};$("sum").hidden=false;if(t.done===t.n&&t.sum/t.n>=0.8)confetti();
+  const key=set.lecture||set.final?"tag":"part";
+  $("sDetail").innerHTML=`คะแนน <b>${t.sum.toFixed(1)}</b> จาก ${t.n} ข้อ<br>ปรนัย ${part(mq)} · ข้อเขียน ${part(wq)}<br>ยังไม่ได้ทำ ${t.n-t.done} ข้อ`+
+    `<br>`+by(key).map(([k,[s,d,n]])=>`${esc(k)} ${s.toFixed(1)}/${n}`).join(" · ");
+  $("sBar").style.width=(t.sum/t.n*100)+"%";
+  const weak=set.qs.map((q,i)=>i).filter(i=>{const v=scoreOf(st.ans[i]);return v==null||v<0.7});
+  $("sRows").innerHTML=weak.length?weak.map(i=>{const v=scoreOf(st.ans[i]);return`<button data-g="${i}"><em style="color:var(--${v==null?"mute":cls(v)==="mid"?"mid":"bad"})">ข้อ ${i+1}</em><span>${esc(set.qs[i].q.slice(0,90))}${set.qs[i].q.length>90?"…":""}</span></button>`}).join(""):`<p>ตอบถูกครบทุกข้อแล้ว</p>`;
+  window.scrollTo(0,0);
+}
+function backToQuiz(){$("sum").hidden=true;$("quiz").hidden=false;document.body.classList.add("inquiz");pending=null;sheetOpen=false;closeNav();render();window.scrollTo(0,0)}
+$("sRows").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){filter=null;cur=+b.dataset.g;backToQuiz()}});
+$("sBack").onclick=backToQuiz;
+function retryWeak(){const weak=set.qs.map((q,i)=>i).filter(i=>{const v=scoreOf(st.ans[i]);return v!=null&&v<0.7});if(!weak.length){toast("ยังไม่มีข้อที่ผิดในชุดนี้");return}
+  weak.forEach(i=>{const q=set.qs[i];if(q.t==="m"){delete st.ans[i];st.order[i]=shuffle(q.o.length)}else{const r=st.ans[i]||{};st.ans[i]={text:r.text}}});filter=weak;filterName="ทวนข้อที่ผิด";cur=weak[0];backToQuiz()}
+$("sRetry").onclick=retryWeak;$("wrongBtn").onclick=()=>{if(filter){filter=null;filterName="";closeNav();render();return}retryWeak()};
+$("sumBtn").onclick=()=>{closeNav();summary()};
+function askReset(){$("dlgText").textContent=`ล้างคำตอบทั้งหมดของชุด “${set.title}” แล้วเริ่มใหม่?`;$("dlg").hidden=false;$("dlgYes").focus()}
+$("resetBtn").onclick=()=>{closeNav();askReset()};$("sReset").onclick=askReset;$("dlgNo").onclick=()=>$("dlg").hidden=true;
+$("dlgYes").onclick=()=>{$("dlg").hidden=true;store.del(set.id);st=fresh(set);cur=0;filter=null;combo=0;backToQuiz()};
+
+
+// ---------- More Detail / slide images / Ask AI ----------
+let combo=0;
+let moreOpen={},attOpen=false,tone="explain",deepBusy=false,lbList=[],lbI=0,downloads=null;
+function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
+function qkey(s,q){return s.id+"|"+hsh(q.q)}
+function atts(){return store.get("att")||{}}
+function setAtts(a){try{localStorage.setItem(KEY+"att",JSON.stringify(a));return true}catch(e){return false}}
+function deeps(){return store.get("deep")||{}}
+function safeSrc(u){u=String(u||"");return /^(https:\/\/|data:image\/|img\/|img212\/|\.\/)/.test(u)?u:""}
+function slideList(q){const b=q.slideImage?(Array.isArray(q.slideImage)?q.slideImage:[q.slideImage]):[];const u=(atts()[qkey(set,q)]||[]);return[...b.map(s=>({src:s,own:false})),...u.map((s,i)=>({src:s,own:true,i}))].filter(x=>safeSrc(x.src))}
+function subjName(){const S=subjOf(set);return S?S.code+" "+S.name:""}
+function userAnsText(q,r){if(q.t==="m"){if(r.pick==null)return"(ยังไม่ได้เลือก)";return q.o[r.pick]+(r.correct?" (ถูก)":" (ผิด)")}return(r.text||"").trim()||"(ยังไม่ได้เขียน/ดูเฉลยเลย)"}
+const TONES={explain:["อธิบายเพิ่ม",q=>"ช่วยอธิบายข้อนี้เพิ่มเติมให้เข้าใจลึกขึ้นทีละขั้น สะกดตัวย่อเต็ม และบอกที่มา/บริบทของแต่ละประเด็น"],
+ whywrong:[null,q=>q.t==="m"?"ช่วยอธิบายว่าทำไมตัวเลือกอื่นแต่ละข้อถึงผิด และทำไมเฉลยถึงถูก":"ช่วยบอกว่าคำตอบของฉันขาดหรือผิดตรงไหนเมื่อเทียบกับเฉลย และควรเขียนเพิ่มอะไร"],
+ compare:["เทียบกับชีท/สไลด์",q=>"ช่วยเทียบเนื้อหาข้อนี้กับชีท/สไลด์และตำรามาตรฐานทันตกรรมประดิษฐ์ (เช่น Glossary of Prosthodontic Terms, Zarb) ว่าเฉลยตรงกับตำราไหม มีจุดที่โพยอาจคลาดเคลื่อนหรือควรระวังตรงไหน"]};
+function buildPrompt(q,r){
+  const lines=[`วิชา: ${subjName()}`,`ไฟล์โพย/ชุด: ${set.file} · ${set.title}`+(q.part?` · พาร์ท ${q.part}`:"")+(q.tag?` · หัวข้อ ${q.tag}`:""),"",`คำถาม: ${q.q}`];
+  if(q.t==="m"){const ord=st.order[cur]||q.o.map((_,i)=>i);lines.push("ตัวเลือก:",...ord.map((oi,k)=>`${"กขคงจ"[k]}. ${q.o[oi]}`));lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,`เฉลย: ${q.o[q.a]}`,`คำอธิบายสั้น: ${q.e}`)}
+  else{lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,"จุดสำคัญในเฉลย:",...q.k.map((p,i)=>`${i+1}. ${p[0]}`),`ตัวอย่างคำตอบ: ${q.m}`)}
+  if(q.n)lines.push(`หมายเหตุ: ${q.n}`);
+  lines.push("",TONES[tone][1](q),"ตอบเป็นภาษาไทย (ศัพท์เทคนิคเป็นภาษาอังกฤษได้)");
+  return lines.join("\n");
+}
+function aiLinks(p){const e=encodeURIComponent(p),short=e.length<7000;return{chatgpt:short?"https://chatgpt.com/?q="+e:"https://chatgpt.com/",gemini:"https://gemini.google.com/app",claude:short?"https://claude.ai/new?q="+e:"https://claude.ai/new"}}
+function copyText(t){let ok=false;try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}
+  try{if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{},()=>{})}catch(e){}return ok}
+let toastT=null;function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
+function afterBlock(q,r){
+  const open=!!moreOpen[set.id+":"+cur],sl=slideList(q),dp=deeps()[qkey(set,q)];
+  let h=`<div class="after"><div class="secbar"><button class="secbtn" id="moreBtn" aria-expanded="${open}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg><span>More Detail</span>${sl.length?`<em>${sl.length}</em>`:""}</button><button class="secbtn" id="askBtn" aria-expanded="${askOpen}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.9L12 16l-1.8-4.6L5.5 9.5l4.7-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Ask AI</span></button></div>`;
+  if(open){
+    h+=`<div class="more">`;
+    if(q.d)h+=`<div class="blk"><h5>คำอธิบายเชิงลึก</h5><p>${esc(q.d)}</p></div>`;
+    if(q.t==="m")h+=`<div class="blk"><h5>เฉลยทีละตัวเลือก</h5><ul class="olist">${q.o.map((o,i)=>`<li class="${i===q.a?"y":"n"}">${esc(o)}${i===q.a?" — คำตอบที่ถูก":""}</li>`).join("")}</ul><p>${esc(q.e)}</p></div>`;
+    else h+=`<div class="blk"><h5>จุดสำคัญที่อาจารย์น่าจะให้คะแนน</h5><ol>${q.k.map(p=>`<li>${esc(p[0])}</li>`).join("")}</ol></div>`;
+    if(q.n)h+=`<div class="blk note">หมายเหตุ: ${esc(q.n)}</div>`;
+    if(dp)h+=`<div class="blk ai"><h5>Claude อธิบายเชิงลึก</h5><p class="ai">${esc(dp)}</p></div>`;
+    else if(sample)h+=`<div class="blk"><button id="deepBtn">${deepBusy?"Claude กำลังเขียนคำอธิบาย…":"ให้ Claude อธิบายเชิงลึก"}</button></div>`;
+    h+=`<div class="blk"><h5>รูปจากสไลด์อาจารย์</h5>`+(sl.length?`<div class="thumbs">${sl.map((x,i)=>`<figure><button class="th" data-lb="${i}" aria-label="ขยายรูปสไลด์ ${i+1}"><img src="${esc(safeSrc(x.src))}" alt="สไลด์ประกอบข้อ ${cur+1} รูปที่ ${i+1}" loading="lazy"></button>${x.own?`<button class="mini" data-delatt="${x.i}">ลบรูปนี้</button>`:""}</figure>`).join("")}</div><p class="hint">แตะรูปเพื่อขยายเต็มจอ</p>`:`<p class="hint">ข้อนี้ยังไม่มีรูปสไลด์ผูกไว้</p>`)+
+      `<button class="mini" id="attToggle" aria-expanded="${attOpen}">${attOpen?"ปิดเครื่องมือแนบรูป":"＋ แนบรูปสไลด์ให้ข้อนี้"}</button>`;
+    if(attOpen)h+=`<div class="attbox"><label class="mini filebtn">เลือกรูปจากเครื่อง<input type="file" id="attFile" accept="image/*" multiple hidden></label>
+      <div class="urlrow"><input id="attUrl" type="url" placeholder="หรือวางลิงก์รูป https://… / img212/slides/…" aria-label="ลิงก์รูปสไลด์"><button class="mini" id="attAdd">เพิ่ม</button></div>
+      <p class="hint">รูปที่แนบเก็บในเบราว์เซอร์นี้ (ย่อขนาดอัตโนมัติ) ส่งออก/นำเข้าเป็นไฟล์ JSON ได้ที่หน้าแรกด้านล่าง</p></div>`;
+    h+=`</div></div>`;
+  }
+  const p=buildPrompt(q,r),L=aiLinks(p);
+  if(askOpen)h+=`<div class="askai"><div class="askhead">Ask AI <small>กดแล้วคัดลอกพร้อมท์ + เปิดแท็บใหม่</small></div>
+  <div class="tones" role="group" aria-label="โทนคำถาม">${Object.entries(TONES).map(([k,v])=>`<button class="tone" data-tone="${k}" aria-pressed="${tone===k}">${esc(v[0]||(q.t==="m"?"ทำไมตัวเลือกอื่นผิด":"คำตอบฉันขาดอะไร"))}</button>`).join("")}</div>
+  <div class="aibtns"><a class="aib gpt" data-ai="chatgpt" href="${esc(L.chatgpt)}" target="_blank" rel="noopener"><img class="ailogo" src="img/ai/chatgpt.png" alt="" width="24" height="24"><span>ChatGPT</span></a><a class="aib gem" data-ai="gemini" href="${esc(L.gemini)}" target="_blank" rel="noopener"><img class="ailogo" src="img/ai/gemini.png" alt="" width="24" height="24"><span>Gemini</span></a><a class="aib cla" data-ai="claude" href="${esc(L.claude)}" target="_blank" rel="noopener"><img class="ailogo" src="img/ai/claude.png" alt="" width="24" height="24"><span>Claude</span></a><button class="mini" id="copyOnly">คัดลอกอย่างเดียว</button></div></div></div>`;
+  return h;
+}
+function openLB(list,i){lbList=list;lbI=i;showLB();$("lb").hidden=false;$("lbClose").focus()}
+function showLB(){const x=lbList[lbI];$("lbImg").src=safeSrc(x.src);$("lbImg").alt=`รูปสไลด์ ${lbI+1} จาก ${lbList.length}`;$("lbCount").textContent=`${lbI+1} / ${lbList.length}`;$("lbPrev").disabled=lbI<=0;$("lbNext").disabled=lbI>=lbList.length-1}
+$("lbClose").onclick=()=>{$("lb").hidden=true};$("lbPrev").onclick=()=>{if(lbI>0){lbI--;showLB()}};$("lbNext").onclick=()=>{if(lbI<lbList.length-1){lbI++;showLB()}};
+$("lb").addEventListener("click",e=>{if(e.target.id==="lb")$("lb").hidden=true});
+document.addEventListener("keydown",e=>{if($("lb").hidden)return;if(e.key==="Escape")$("lb").hidden=true;if(e.key==="ArrowRight")$("lbNext").click();if(e.key==="ArrowLeft")$("lbPrev").click();e.stopPropagation()},true);
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=1400,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.78))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function addAtt(srcs){const q=set.qs[cur],k=qkey(set,q),a=atts();a[k]=[...(a[k]||[]),...srcs];if(!setAtts(a)){toast("พื้นที่เก็บในเบราว์เซอร์เต็ม — ส่งออก JSON แล้วลบรูปเก่าบางส่วน หรือใช้ลิงก์รูปแทน");return}toast(`แนบรูปแล้ว ${srcs.length} รูป`);render()}
+$("sheet").addEventListener("change",async e=>{if(e.target.id!=="attFile")return;const fs=[...e.target.files];if(!fs.length)return;try{const out=[];for(const f of fs)out.push(await shrink(f));addAtt(out)}catch(err){toast("อ่านไฟล์รูปไม่สำเร็จ")}});
+async function deepExplain(){if(!sample||deepBusy)return;const q=set.qs[cur],r=st.ans[cur]||{};deepBusy=true;render();
+  const prompt=buildPrompt(q,r).replace(TONES[tone][1](q),"")+"\nเขียนคำอธิบายเชิงลึกของข้อนี้ 2–4 ย่อหน้าสั้น: แนวคิดหลัก, ที่มา/เหตุผลทางคลินิก, จุดที่มักสับสน และวิธีจำ เขียนเป็นข้อความธรรมดา ไม่ใช้ markdown";
+  try{const res=await sample(prompt,{modelTier:"default"});const t=String(res.text||"").trim();if(t){const d=deeps();d[qkey(set,q)]=t.slice(0,4000);store.set("deep",d)}}catch(err){toast(err&&err.code==="rate_limited"?"เรียก Claude ถี่เกินไป รอสักครู่":"Claude อธิบายไม่สำเร็จ ลองปุ่ม Ask AI แทน");if(err&&err.code==="not_granted")sample=null}
+  deepBusy=false;if(set)render()}
+function afterClick(e){
+  const q=set.qs[cur],r=st.ans[cur]||{};
+  if(e.target.closest("#moreBtn")){const k=set.id+":"+cur;moreOpen[k]=!moreOpen[k];render();return true}
+  if(e.target.closest("#askBtn")){askOpen=!askOpen;render();return true}
+  if(e.target.id==="deepBtn"){deepExplain();return true}
+  const th=e.target.closest("[data-lb]");if(th){openLB(slideList(q),+th.dataset.lb);return true}
+  const da=e.target.closest("[data-delatt]");if(da){const a=atts(),k=qkey(set,q);(a[k]||[]).splice(+da.dataset.delatt,1);if(a[k]&&!a[k].length)delete a[k];setAtts(a);render();return true}
+  if(e.target.id==="attToggle"){attOpen=!attOpen;render();return true}
+  if(e.target.id==="attAdd"){const u=$("attUrl").value.trim();if(!safeSrc(u)||/^data:/.test(u)){toast("ใช้ลิงก์ที่ขึ้นต้นด้วย https:// หรือ path รูปในโปรเจกต์ (img/…, img212/…)");return true}addAtt([u]);return true}
+  const tb=e.target.closest("[data-tone]");if(tb){tone=tb.dataset.tone;render();return true}
+  const ai=e.target.closest("[data-ai]");if(ai){const p=buildPrompt(q,r);copyText(p);toast(`คัดลอกพร้อมท์แล้ว — วางในช่องแชตของ ${ai.textContent.trim()} ได้เลย`);return true}
+  if(e.target.id==="copyOnly"){copyText(buildPrompt(q,r));toast("คัดลอกพร้อมท์แล้ว");return true}
+  return false
+}
+// ---------- export / import attachments
+(async()=>{try{if(window.claude&&claude.use){downloads=await claude.use("downloads")}}catch(e){downloads=null}})();
+$("attExport").onclick=async()=>{const a=atts();const n=Object.values(a).reduce((s,x)=>s+x.length,0);if(!n){toast("ยังไม่มีรูปที่แนบเอง");return}
+  const data=JSON.stringify({app:"prosth-quiz",version:1,exported:new Date().toISOString(),attachments:a});const name="prosth-quiz-slides.json";
+  try{if(downloads){await downloads.save({filename:name,data});toast("ส่งออกแล้ว");return}}catch(e){if(e&&e.code==="declined"){toast("ยกเลิกการบันทึกไฟล์");return}}
+  try{const u=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a2=document.createElement("a");a2.href=u;a2.download=name;document.body.appendChild(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("ส่งออกแล้ว")}catch(e){toast("ส่งออกไม่สำเร็จในหน้านี้")}};
+$("attImport").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);const inc=j.attachments||{};const a=atts();let n=0;
+  for(const [k,v] of Object.entries(inc)){if(!Array.isArray(v))continue;const ok=v.map(String).filter(s=>safeSrc(s));a[k]=[...new Set([...(a[k]||[]),...ok])];n+=ok.length}
+  if(!setAtts(a)){toast("พื้นที่เก็บในเบราว์เซอร์ไม่พอสำหรับไฟล์นี้");return}toast(`นำเข้ารูปแล้ว ${n} รูป`);attInfo()}catch(err){toast("ไฟล์ JSON ไม่ถูกต้อง")}};fr.readAsText(f);e.target.value=""});
+function attInfo(){const a=atts();const n=Object.values(a).reduce((s,x)=>s+x.length,0);$("attCount").textContent=n?`ตอนนี้มีรูปที่แนบเอง ${n} รูป ใน ${Object.keys(a).length} ข้อ`:"ยังไม่มีรูปที่แนบเอง"}
+attInfo();
+
+home();
+fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DATA=d;$("loading").hidden=true;home()}).catch(()=>{$("loading").textContent="โหลดคำถามไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง"});
+(async()=>{try{if(window.claude&&claude.use){sample=await claude.use("sample");if(sample&&set)render()}}catch(e){sample=null}})();
+}
+
+</script>
+</body></html>
