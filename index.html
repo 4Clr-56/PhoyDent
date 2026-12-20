@@ -600,6 +600,10 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 
 #qBox .xbar .xback{background:#7f5af0!important;color:#fff!important;border:none!important}
 #qBox .xgo{background:transparent!important}
+
+.doubt{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px;font-size:14px;font-weight:600}
+.doubt small{font-weight:400;color:var(--mute)}
+.doubt textarea{width:100%;box-sizing:border-box;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft,transparent);color:inherit;font:inherit;font-size:15px;font-weight:400;resize:vertical}
 </style>
 <section id="sum" hidden><div class="wrap">
 <div class="file" id="sFile"></div>
@@ -864,6 +868,7 @@ $("dlgYes").onclick=()=>{$("dlg").hidden=true;store.del(set.id);st=fresh(set);cu
 
 // ---------- More Detail / slide images / Ask AI ----------
 let combo=0;
+let doubts={};
 let moreOpen={},attOpen=false,tone="explain",deepBusy=false,lbList=[],lbI=0,downloads=null;
 function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
 function qkey(s,q){return s.id+"|"+hsh(q.q)}
@@ -876,12 +881,13 @@ function subjName(){const S=subjOf(set);return S?S.code+" "+S.name:""}
 function userAnsText(q,r){if(q.t==="m"){if(r.pick==null)return"(ยังไม่ได้เลือก)";return q.o[r.pick]+(r.correct?" (ถูก)":" (ผิด)")}return(r.text||"").trim()||"(ยังไม่ได้เขียน/ดูเฉลยเลย)"}
 const TONES={explain:["อธิบายเพิ่ม",q=>"ช่วยอธิบายข้อนี้เพิ่มเติมให้เข้าใจลึกขึ้นทีละขั้น สะกดตัวย่อเต็ม และบอกที่มา/บริบทของแต่ละประเด็น"],
  whywrong:[null,q=>q.t==="m"?"ช่วยอธิบายว่าทำไมตัวเลือกอื่นแต่ละข้อถึงผิด และทำไมเฉลยถึงถูก":"ช่วยบอกว่าคำตอบของฉันขาดหรือผิดตรงไหนเมื่อเทียบกับเฉลย และควรเขียนเพิ่มอะไร"],
- compare:["สงสัยว่าข้อนี้เฉลยผิด?",q=>"ฉันสงสัยว่าเฉลยข้อนี้อาจผิด ช่วยตรวจเฉลยเทียบกับชีท/สไลด์และตำรามาตรฐานของวิชานี้: ถ้าเฉลยถูก อธิบายเหตุผลว่าทำไมถูก · ถ้าเฉลยอาจผิดหรือก้ำกึ่ง บอกว่าคำตอบที่ถูกควรเป็นอะไร พร้อมเหตุผลและแหล่งอ้างอิง และแนะนำว่าถ้าเจอในข้อสอบควรตอบแบบไหน"]};
+ compare:["สงสัยว่าข้อนี้เฉลยผิด?",q=>"ฉันสงสัยว่าเฉลยข้อนี้ในโพยอาจผิดหรือคลาดเคลื่อน ช่วยตรวจสอบเฉลยปัจจุบันเทียบกับหลักฐาน ได้แก่ ชีท/สไลด์ของวิชา และตำรามาตรฐาน (เช่น Glossary of Prosthodontic Terms, ตำราทันตกรรมประดิษฐ์): 1) สรุปว่าเฉลยปัจจุบัน ถูก / ผิด / ก้ำกึ่ง 2) ให้เหตุผลและแหล่งอ้างอิง 3) ถ้าผิดหรือก้ำกึ่ง บอกคำตอบที่ควรเป็น 4) แนะนำว่าถ้าเจอข้อนี้ในข้อสอบควรตอบแบบไหน"]};
 function buildPrompt(q,r){
   const lines=[`วิชา: ${subjName()}`,`ไฟล์โพย/ชุด: ${set.file} · ${set.title}`+(q.part?` · พาร์ท ${q.part}`:"")+(q.tag?` · หัวข้อ ${q.tag}`:""),"",`คำถาม: ${q.q}`];
   if(q.t==="m"){const ord=st.order[cur]||q.o.map((_,i)=>i);lines.push("ตัวเลือก:",...ord.map((oi,k)=>`${LET[k]}. ${q.o[oi]}`));lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,`เฉลย: ${q.o[q.a]}`,`คำอธิบายสั้น: ${q.e}`)}
   else{lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,"จุดสำคัญในเฉลย:",...q.k.map((p,i)=>`${i+1}. ${p[0]}`),`ตัวอย่างคำตอบ: ${q.m}`)}
-  if(q.n)lines.push(`หมายเหตุ: ${q.n}`);
+  if(q.n)lines.push((tone==="compare"?"โน้ต/หมายเหตุในโพย: ":"หมายเหตุ: ")+q.n);
+  if(tone==="compare"){const dn=(doubts[set.id+":"+cur]||"").trim();if(dn)lines.push(`ข้อสงสัยของฉัน: ${dn}`)}
   lines.push("",TONES[tone][1](q),"ตอบเป็นภาษาไทย (ศัพท์เทคนิคเป็นภาษาอังกฤษได้)");
   return lines.join("\n");
 }
@@ -910,9 +916,12 @@ function afterBlock(q,r){
   const p=buildPrompt(q,r),L=aiLinks(p);
   if(askOpen)h+=`<div class="askai"><div class="askhead">Ask AI <small>กดแล้วคัดลอกพร้อมท์ + เปิดแท็บใหม่</small></div>
   <div class="tones" role="group" aria-label="โทนคำถาม">${Object.entries(TONES).map(([k,v])=>`<button class="tone" data-tone="${k}" aria-pressed="${tone===k}">${esc(v[0]||(q.t==="m"?"ทำไมตัวเลือกอื่นผิด":"คำตอบฉันขาดอะไร"))}</button>`).join("")}</div>
+  ${tone==="compare"?`<label class="doubt"><span>ข้อสงสัยของฉัน <small>(ไม่บังคับ — จะแนบไปในพร้อมท์)</small></span><textarea id="doubt" rows="2" placeholder="เช่น สไลด์หน้า … เขียนว่า … / โพยรุ่นอื่นเฉลยต่างกัน">${esc(doubts[set.id+":"+cur]||"")}</textarea></label>`:""}
   <div class="aibtns"><a class="aib gpt" data-ai="chatgpt" href="${esc(L.chatgpt)}" target="_blank" rel="noopener"><img class="ailogo" src="img/ai/chatgpt.png" alt="" width="24" height="24"><span>ChatGPT</span></a><a class="aib gem" data-ai="gemini" href="${esc(L.gemini)}" target="_blank" rel="noopener"><img class="ailogo" src="img/ai/gemini.png" alt="" width="24" height="24"><span>Gemini</span></a><a class="aib cla" data-ai="claude" href="${esc(L.claude)}" target="_blank" rel="noopener"><img class="ailogo" src="img/ai/claude.png" alt="" width="24" height="24"><span>Claude</span></a><button class="mini" id="copyOnly">คัดลอกอย่างเดียว</button></div></div></div>`;
   return h;
 }
+
+document.addEventListener("input",e=>{if(e.target.id!=="doubt"||!set)return;doubts[set.id+":"+cur]=e.target.value;const q=set.qs[cur],r=st.ans[cur]||{};const L=aiLinks(buildPrompt(q,r));document.querySelectorAll("[data-ai]").forEach(a=>{if(L[a.dataset.ai])a.href=L[a.dataset.ai]})});
 function openLB(list,i){lbList=list;lbI=i;showLB();$("lb").hidden=false;$("lbClose").focus()}
 function showLB(){const x=lbList[lbI];$("lbImg").src=safeSrc(x.src);$("lbImg").alt=`รูปสไลด์ ${lbI+1} จาก ${lbList.length}`;$("lbCount").textContent=`${lbI+1} / ${lbList.length}`;$("lbPrev").disabled=lbI<=0;$("lbNext").disabled=lbI>=lbList.length-1}
 $("lbClose").onclick=()=>{$("lb").hidden=true};$("lbPrev").onclick=()=>{if(lbI>0){lbI--;showLB()}};$("lbNext").onclick=()=>{if(lbI<lbList.length-1){lbI++;showLB()}};
