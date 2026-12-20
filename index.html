@@ -584,9 +584,22 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 .drawer .tools [data-theme-toggle],.drawer .tools #soundBtn2{font-weight:700}
 
 .bankh{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
-.qcard .opts.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line,rgba(127,127,127,.35));border-radius:16px}
+.qcard .opts.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line,rgba(127,127,127,.35));border-radius:16px}
 .qcard .opts.bank .opt{padding:10px 12px;min-height:44px;font-size:15px;border-radius:12px}
 .qcard .opts.bank .opt .ok{width:26px;height:26px;font-size:13px;flex:0 0 26px}
+
+.qcard .opts.bank .opt{min-width:0}
+.qcard .opts.bank .opt>div{min-width:0;overflow-wrap:break-word;hyphens:auto}
+@media (max-width:440px){.qcard .opts.bank{grid-template-columns:1fr;gap:6px;padding:8px}.qcard .opts.bank .opt{min-height:44px;padding:8px 12px}}
+.xgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:16px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--main);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.xgo-t{font-weight:700;color:var(--main)}
+.xgo-s{font-size:13px;color:var(--mute)}
+.xbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(127,90,240,.12);border:1px solid rgba(127,90,240,.35)}
+.xbar-t{display:flex;flex-direction:column;gap:2px}.xbar-t b{font-size:15px}.xbar-t span{font-size:12.5px;color:var(--mute)}
+.xback{min-height:44px;padding:8px 14px;border-radius:12px;border:none;background:#7f5af0;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+
+#qBox .xbar .xback{background:#7f5af0!important;color:#fff!important;border:none!important}
+#qBox .xgo{background:transparent!important}
 </style>
 <section id="sum" hidden><div class="wrap">
 <div class="file" id="sFile"></div>
@@ -622,7 +635,7 @@ function cls(v){return v==null?"":v>=0.7?"ok":v>=0.4?"mid":"bad"}
 function totals(s,x){let done=0,sum=0;s.qs.forEach((q,i)=>{const v=scoreOf(x.ans[i]);if(v!=null){done++;sum+=v}});return{done,sum,n:s.qs.length}}
 function allSets(){return DATA?DATA.subjects.flatMap(s=>[...s.recall,...s.lectures]):[]}
 function curSubj(){return DATA?(DATA.subjects.find(s=>s.id===subj)||DATA.subjects[0]):null}
-function subjOf(st){return DATA?DATA.subjects.find(s=>s.recall.includes(st)||s.lectures.includes(st)):null}
+function subjOf(st){if(st&&st.base)st=st.base;return DATA?DATA.subjects.find(s=>s.recall.includes(st)||s.lectures.includes(st)):null}
 
 // ---------- theme
 function curTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"}
@@ -705,11 +718,11 @@ function render(){
     h+=`<label class="sr" for="txt">คำตอบของคุณ</label><textarea id="txt" placeholder="พิมพ์คำตอบที่นี่ (ไทย/อังกฤษปนกันได้)" ${done?"readonly":""}>${esc(r.text||"")}</textarea>`;
     if(!done)h+=`<button class="linkbtn" id="peek">ดูเฉลยเลย</button>`;
   }
-  h+=`</article>`;$("qBox").innerHTML=h;
+  h+=xBtnHtml(q)+`</article>`;$("qBox").innerHTML=(set.isExtra?xBarHtml():"")+h;
   // bottom: action bar or result sheet
   $("actBar").hidden=done;$("sheet").hidden=!done;
   $("checkBtn").disabled=q.t==="m"?pending==null:false;$("prevBtn").disabled=p<=0;$("prevBtn2").disabled=p<=0;
-  $("skipBtn").textContent=p>=L.length-1?"สรุปคะแนน":"ข้าม";
+  $("skipBtn").textContent=p>=L.length-1?(set.isExtra?"กลับโพย":"สรุปคะแนน"):"ข้าม";
   if(done)renderSheet(q,r);
   document.body.classList.toggle("sheetup",done);
   st.cur=cur;save();
@@ -756,7 +769,7 @@ let navReturn=null;
 function openNav(){navReturn=document.activeElement;renderNav();$("navDrawer").hidden=false;$("navScrim").hidden=false;requestAnimationFrame(()=>{$("navDrawer").classList.add("in");const c=$("qGrid").querySelector(".cur");if(c)c.scrollIntoView({block:"center"});$("navClose").focus()})}
 function closeNav(){$("navDrawer").classList.remove("in");$("navDrawer").hidden=true;$("navScrim").hidden=true;if(navReturn&&navReturn.focus)navReturn.focus()}
 $("navOpen").onclick=openNav;$("navClose").onclick=closeNav;$("navScrim").onclick=closeNav;
-$("qClose").onclick=()=>{leaveQuiz();home()};
+$("qClose").onclick=()=>{if(set&&set.isExtra){exitExtra();return}leaveQuiz();home()};
 $("soundBtn").onclick=$("soundBtn2").onclick=()=>{soundOn=!soundOn;store.set("sound",soundOn);render();if(soundOn)sfx(true)};
 $("grpBar").addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(b){st.grp=b.dataset.gm;save();renderNav();return}if(e.target.closest("[data-clear]")){filter=null;filterName="";render();renderNav()}});
 $("qGrid").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){cur=+b.dataset.q;pending=null;sheetOpen=false;closeNav();render();window.scrollTo(0,0);return}
@@ -767,6 +780,8 @@ function doCheck(){const q=set.qs[cur];
   const hits=q.k.map(p=>kwHit(text,p[1]));const prev=st.ans[cur]||{};st.ans[cur]={text,hits,kw:hits.filter(Boolean).length/q.k.length,peek:true,self:prev.text===text?prev.self:null};bumpCombo(st.ans[cur].kw>=0.7);sheetOpen=true;render()}
 function qClick(e){
   if(set&&afterClick(e))return;
+  const xg=e.target.closest("#xGo");if(xg){enterExtra(xg.dataset.xk);return}
+  if(e.target.closest("#xBack")){exitExtra();return}
   const q=set.qs[cur];const o=e.target.closest("[data-o]");
   if(o&&!o.disabled){pending=+o.dataset.o;render();return}
   if(e.target.closest("[data-qimg]")){openLB([{src:q.img}],0);return}
@@ -780,7 +795,17 @@ function qClick(e){
 ["qBox","sheet"].forEach(id=>$(id).addEventListener("click",qClick));
 $("qBox").addEventListener("input",e=>{if(e.target.id==="txt"){const r=st.ans[cur]||{};r.text=e.target.value;st.ans[cur]=r;save()}});
 $("checkBtn").onclick=doCheck;
-function step(d){const L=idxList(),p=L.indexOf(cur);if(d>0&&p>=L.length-1){summary();return}const n=L[p+d];if(n!=null){cur=n;pending=null;sheetOpen=false;render();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+// ---------- คำถามเพิ่มเติมนอกโพย
+let xsave=null;
+const XK_NAME={dx:"วินิจฉัย + การรักษา",arti:"รุ่น articulator"};
+function xBtnHtml(q){if(!q.xk||!set.xq||set.isExtra)return"";const n=set.xq.filter(x=>x.xk===q.xk).length;if(!n)return"";
+  return `<button class="xgo" id="xGo" data-xk="${q.xk}"><span class="xgo-t">อยากทำคำถามเพิ่มเติมนอกโพยไหม?</span><span class="xgo-s">${n} ข้อ · ${q.xk==="dx"?"โรค/ภาวะอื่นที่ไม่อยู่ในโพยแต่มีในสไลด์":"articulator รุ่นอื่นที่ไม่อยู่ในโพยแต่มีในสไลด์"}</span></button>`}
+function xBarHtml(){const back=xsave?`ข้อ ${xsave.cur+1}`:"";
+  return `<div class="xbar"><div class="xbar-t"><b>ข้อเพิ่มเติมนอกโพย</b><span>อ้างอิงเนื้อหาจากสไลด์ · แยกคะแนนจากโพย</span></div><button class="xback" id="xBack">↩ กลับไปข้อหน้าโพยเดิม${back?" ("+back+")":""}</button></div>`}
+function enterExtra(xk){const base=set;xsave={set:base,cur,filter,filterName,combo};save();closeNav();
+  open({id:base.id+"-x-"+xk,title:"เพิ่มเติมนอกโพย · "+XK_NAME[xk],file:base.file,final:true,isExtra:true,base,xk,qs:base.xq.filter(q=>q.xk===xk)})}
+function exitExtra(){if(!xsave){leaveQuiz();home();return}const s=xsave;xsave=null;save();open(s.set);cur=s.cur;filter=s.filter;filterName=s.filterName;combo=s.combo;pending=null;sheetOpen=false;render();window.scrollTo(0,0)}
+function step(d){const L=idxList(),p=L.indexOf(cur);if(d>0&&p>=L.length-1){if(set.isExtra){toast("ทำข้อเพิ่มเติมครบแล้ว — กลับไปข้อหน้าโพยเดิม");exitExtra();return}summary();return}const n=L[p+d];if(n!=null){cur=n;pending=null;sheetOpen=false;render();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 $("prevBtn").onclick=()=>step(-1);$("prevBtn2").onclick=()=>step(-1);$("nextBtn").onclick=()=>step(1);$("skipBtn").onclick=()=>step(1);
 document.addEventListener("keydown",e=>{if($("quiz").hidden||e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;
   if(!$("navDrawer").hidden){if(e.key==="Escape")closeNav();return}
