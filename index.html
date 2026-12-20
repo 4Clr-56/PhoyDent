@@ -881,7 +881,7 @@ function subjName(){const S=subjOf(set);return S?S.code+" "+S.name:""}
 function userAnsText(q,r){if(q.t==="m"){if(r.pick==null)return"(ยังไม่ได้เลือก)";return q.o[r.pick]+(r.correct?" (ถูก)":" (ผิด)")}return(r.text||"").trim()||"(ยังไม่ได้เขียน/ดูเฉลยเลย)"}
 const TONES={explain:["อธิบายเพิ่ม",q=>"ช่วยอธิบายข้อนี้เพิ่มเติมให้เข้าใจลึกขึ้นทีละขั้น สะกดตัวย่อเต็ม และบอกที่มา/บริบทของแต่ละประเด็น"],
  whywrong:[null,q=>q.t==="m"?"ช่วยอธิบายว่าทำไมตัวเลือกอื่นแต่ละข้อถึงผิด และทำไมเฉลยถึงถูก":"ช่วยบอกว่าคำตอบของฉันขาดหรือผิดตรงไหนเมื่อเทียบกับเฉลย และควรเขียนเพิ่มอะไร"],
- compare:["สงสัยว่าข้อนี้เฉลยผิด?",q=>"ฉันสงสัยว่าเฉลยข้อนี้อาจผิด/คลาดเคลื่อน ช่วยตรวจเทียบกับชีท/สไลด์และตำรามาตรฐาน: 1) เฉลยปัจจุบัน ถูก/ผิด/ก้ำกึ่ง 2) เหตุผล+แหล่งอ้างอิง 3) ถ้าผิด คำตอบที่ควรเป็น 4) ในข้อสอบควรตอบแบบไหน"]};
+ compare:["สงสัยว่าข้อนี้เฉลยผิด?",q=>"ฉันคาดว่าเฉลยข้อนี้ไม่ถูกต้อง และมั่นใจว่าคำตอบของฉันถูกตามที่อาจารย์สอน (กำลังตรวจเฉลยในเว็บโพยที่ทำเอง) ช่วยเช็คอีกรอบแบบเป็นกลาง ถ้าหลักฐานไม่สนับสนุนฉันก็บอกตรง ๆ: 1) เฉลยในเว็บ ถูก/ผิด/ก้ำกึ่ง 2) คำตอบของฉัน ถูก/ผิด 3) เหตุผล+แหล่งอ้างอิง (ชีท/สไลด์/ตำรา) 4) ถ้าเฉลยผิด ควรแก้เป็นอะไร"]};
 function buildPrompt(q,r){
   const lines=[`วิชา: ${subjName()}`,`ไฟล์โพย/ชุด: ${set.file} · ${set.title}`+(q.part?` · พาร์ท ${q.part}`:"")+(q.tag?` · หัวข้อ ${q.tag}`:""),"",`คำถาม: ${q.q}`];
   if(q.t==="m"){const ord=st.order[cur]||q.o.map((_,i)=>i);lines.push("ตัวเลือก:",...ord.map((oi,k)=>`${LET[k]}. ${q.o[oi]}`));lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,`เฉลย: ${q.o[q.a]}`,`คำอธิบายสั้น: ${q.e}`)}
@@ -891,7 +891,7 @@ function buildPrompt(q,r){
   lines.push("",TONES[tone][1](q),"ตอบเป็นภาษาไทย (ศัพท์เทคนิคเป็นภาษาอังกฤษได้)");
   return lines.join("\n");
 }
-function aiLinks(p){const e=encodeURIComponent(p),short=e.length<14000;return{chatgpt:short?"https://chatgpt.com/?q="+e:"https://chatgpt.com/",gemini:"https://gemini.google.com/app",claude:short?"https://claude.ai/new?q="+e:"https://claude.ai/new"}}
+function aiLinks(p){const e=encodeURIComponent(p),short=e.length<16000;return{chatgpt:short?"https://chatgpt.com/?q="+e:"https://chatgpt.com/",gemini:"https://gemini.google.com/app",claude:short?"https://claude.ai/new?q="+e:"https://claude.ai/new"}}
 function copyText(t){let ok=false;try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>{},()=>{});ok=true}}catch(e){}
   try{const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";ta.contentEditable="true";ta.readOnly=false;document.body.appendChild(ta);const rg=document.createRange();rg.selectNodeContents(ta);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rg);ta.select();ta.setSelectionRange(0,t.length);if(document.execCommand("copy"))ok=true;ta.remove()}catch(e){}return ok}
 let toastT=null;function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
