@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="-apple-system,'Helvetica Neue','Sukhumvit Set','Noto Sans Thai',sans-serif">
+<rect width="900" height="460" fill="#fff"/>
+<text x="450" y="38" text-anchor="middle" font-size="25" font-weight="700" fill="#1f2937">Vertical dimension: RVD − OVD = Freeway space</text>
+<g font-size="16" fill="#1f2937">
+<!-- left: rest -->
+<text x="225" y="80" text-anchor="middle" font-size="19" font-weight="700" fill="#1d4ed8">ตำแหน่งพัก (Rest)</text>
+<rect x="125" y="100" width="200" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/><text x="225" y="141" text-anchor="middle">ฟัน/rim บน</text>
+<rect x="125" y="215" width="200" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/><text x="225" y="256" text-anchor="middle">ฟัน/rim ล่าง</text>
+<line x1="345" y1="170" x2="345" y2="215" stroke="#ea580c" stroke-width="3"/><line x1="337" y1="170" x2="353" y2="170" stroke="#ea580c" stroke-width="3"/><line x1="337" y1="215" x2="353" y2="215" stroke="#ea580c" stroke-width="3"/>
+<text x="360" y="186" fill="#c2410c" font-weight="700">ช่องว่าง</text><text x="360" y="206" fill="#c2410c" font-weight="700">2–4 mm</text>
+<line x1="95" y1="100" x2="95" y2="285" stroke="#1d4ed8" stroke-width="3"/><line x1="87" y1="100" x2="103" y2="100" stroke="#1d4ed8" stroke-width="3"/><line x1="87" y1="285" x2="103" y2="285" stroke="#1d4ed8" stroke-width="3"/>
+<text x="80" y="198" text-anchor="end" fill="#1d4ed8" font-weight="700">RVD</text>
+<!-- right: occlusion -->
+<text x="675" y="80" text-anchor="middle" font-size="19" font-weight="700" fill="#15803d">ตำแหน่งสบฟัน (Occlusion)</text>
+<rect x="575" y="125" width="200" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/><text x="675" y="166" text-anchor="middle">ฟัน/rim บน</text>
+<rect x="575" y="195" width="200" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/><text x="675" y="236" text-anchor="middle">ฟัน/rim ล่าง</text>
+<line x1="805" y1="125" x2="805" y2="265" stroke="#15803d" stroke-width="3"/><line x1="797" y1="125" x2="813" y2="125" stroke="#15803d" stroke-width="3"/><line x1="797" y1="265" x2="813" y2="265" stroke="#15803d" stroke-width="3"/>
+<text x="820" y="200" fill="#15803d" font-weight="700">OVD</text>
+<rect x="60" y="320" width="780" height="110" rx="14" fill="#fff7ed" stroke="#ea580c"/>
+<text x="80" y="352"><tspan font-weight="700">RVD</tspan> (Rest vertical dimension) — มิติแนวดิ่งเมื่อขากรรไกรล่างอยู่ตำแหน่งพัก (กล้ามเนื้อสมดุล)</text>
+<text x="80" y="380"><tspan font-weight="700">OVD</tspan> (Occlusal vertical dimension) — มิติแนวดิ่งเมื่อฟันหรือ occlusion rim สบกัน</text>
+<text x="80" y="408"><tspan font-weight="700" fill="#c2410c">Freeway space</tspan> = interocclusal gap / interocclusal clearance ≈ 2–4 mm</text>
+</g>
+<text x="450" y="452" text-anchor="middle" font-size="12" fill="#94a3b8">แผนภาพสรุป (วาดใหม่) อ้างอิงเนื้อหาสไลด์ Maxillo-mandibular relationship</text>
+</svg>

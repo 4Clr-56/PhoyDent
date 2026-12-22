@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" font-family="-apple-system,'Helvetica Neue','Sukhumvit Set','Noto Sans Thai',sans-serif">
+<rect width="900" height="370" fill="#fff"/>
+<text x="450" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2937">Rihani (1980): แบ่งตามจำนวน record ที่ articulator รับได้</text>
+<g font-size="17" fill="#1f2937">
+<rect x="30" y="70" width="270" height="270" rx="16" fill="#eef6ff" stroke="#3b82f6" stroke-width="2"/>
+<text x="165" y="105" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">Non-adjustable</text>
+<text x="165" y="132" text-anchor="middle" font-size="15" fill="#475569">รับได้แค่ 1–2 จาก 3 records</text>
+<text x="55" y="175">• Facebow</text><text x="55" y="205">• Centric jaw relation record</text><text x="55" y="235">• Protrusive record</text>
+<text x="55" y="290" font-size="15" fill="#475569">ปรับมุม condylar path ไม่ได้</text>
+<rect x="315" y="70" width="270" height="270" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="450" y="105" text-anchor="middle" font-size="21" font-weight="700" fill="#15803d">Semi-adjustable</text>
+<text x="450" y="132" text-anchor="middle" font-size="15" fill="#475569">รับได้ครบทั้ง 3 records</text>
+<text x="340" y="175">• Facebow</text><text x="340" y="205">• Centric jaw relation record</text><text x="340" y="235">• Protrusive record</text>
+<rect x="600" y="70" width="270" height="270" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="735" y="105" text-anchor="middle" font-size="21" font-weight="700" fill="#c2410c">Fully adjustable</text>
+<text x="735" y="132" text-anchor="middle" font-size="15" fill="#475569">รับได้ครบทั้ง 5 records</text>
+<text x="625" y="175">• Facebow</text><text x="625" y="205">• Centric jaw relation record</text><text x="625" y="235">• Protrusive record</text>
+<text x="625" y="265" font-weight="700" fill="#c2410c">• Lateral records</text><text x="625" y="295" font-weight="700" fill="#c2410c">• Intercondylar distance</text>
+</g>
+<text x="450" y="362" text-anchor="middle" font-size="13" fill="#94a3b8">แผนภาพสรุป (วาดใหม่) อ้างอิงเนื้อหาสไลด์ Articulator and facebow</text>
+</svg>

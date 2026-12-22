@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="-apple-system,'Helvetica Neue','Sukhumvit Set','Noto Sans Thai',sans-serif">
+<rect width="900" height="480" fill="#fff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2563eb"/></marker></defs>
+<text x="450" y="38" text-anchor="middle" font-size="25" font-weight="700" fill="#1f2937">ทิศทางการละลายของสันกระดูก (มองด้านหน้า ภาพตัดขวาง)</text>
+<!-- maxilla -->
+<path d="M150,90 L750,90 L750,130 Q700,130 690,200 Q680,230 650,200 Q620,140 600,135 L300,135 Q280,140 250,200 Q220,230 210,200 Q200,130 150,130 Z" fill="#fde2e4" stroke="#be4b5a" stroke-width="2"/>
+<path d="M220,215 Q240,160 270,140" fill="none" stroke="#be4b5a" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M680,215 Q660,160 630,140" fill="none" stroke="#be4b5a" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="230" y1="205" x2="268" y2="150" stroke="#2563eb" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="670" y1="205" x2="632" y2="150" stroke="#2563eb" stroke-width="4" marker-end="url(#ar)"/>
+<text x="450" y="118" text-anchor="middle" font-size="19" font-weight="700" fill="#9f1239">Maxilla</text>
+<!-- mandible -->
+<path d="M150,420 L750,420 L750,380 Q700,380 690,310 Q680,280 650,310 Q620,370 600,375 L300,375 Q280,370 250,310 Q220,280 210,310 Q200,380 150,380 Z" fill="#fde2e4" stroke="#be4b5a" stroke-width="2"/>
+<line x1="240" y1="305" x2="190" y2="355" stroke="#2563eb" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="660" y1="305" x2="710" y2="355" stroke="#2563eb" stroke-width="4" marker-end="url(#ar)"/>
+<text x="450" y="405" text-anchor="middle" font-size="19" font-weight="700" fill="#9f1239">Mandible</text>
+<g font-size="17" fill="#1f2937">
+<rect x="330" y="160" width="240" height="66" rx="12" fill="#eef6ff" stroke="#3b82f6"/>
+<text x="450" y="187" text-anchor="middle" font-weight="700">Maxilla: ขึ้นบน + เข้าใน</text>
+<text x="450" y="212" text-anchor="middle" fill="#475569">(upward &amp; inward) → arch แคบลง</text>
+<rect x="330" y="272" width="240" height="66" rx="12" fill="#eef6ff" stroke="#3b82f6"/>
+<text x="450" y="299" text-anchor="middle" font-weight="700">Mandible: ออกนอก (+ลง)</text>
+<text x="450" y="324" text-anchor="middle" fill="#475569">(outward) → arch กว้างขึ้น</text>
+</g>
+<text x="450" y="458" text-anchor="middle" font-size="14" fill="#475569">ผลระยะยาว: สันบนเล็กลง สันล่างกว้างขึ้น → ความสัมพันธ์ของสันดูคล้าย Class III</text>
+<text x="450" y="476" text-anchor="middle" font-size="12" fill="#94a3b8">แผนภาพสรุป (วาดใหม่) อ้างอิงเนื้อหาสไลด์ Fundamentals Part I</text>
+</svg>

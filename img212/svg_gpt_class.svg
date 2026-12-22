@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="-apple-system,'Helvetica Neue','Sukhumvit Set','Noto Sans Thai',sans-serif">
+<rect width="900" height="460" fill="#fff"/>
+<text x="450" y="38" text-anchor="middle" font-size="25" font-weight="700" fill="#1f2937">Articulator Class I–IV (แบ่งตามความสามารถของเครื่อง)</text>
+<g font-size="15" fill="#1f2937">
+<rect x="20" y="60" width="205" height="370" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="122" y="90" text-anchor="middle" font-size="20" font-weight="700">Class I</text>
+<text x="122" y="113" text-anchor="middle" fill="#475569">Non-adjustable, plain line</text>
+<text x="34" y="150">รับ single static record</text><text x="34" y="172">ขยับแนวดิ่งได้</text><text x="34" y="194">(เพื่อความสะดวก)</text><text x="34" y="216">ไม่รับ facebow</text>
+<rect x="238" y="60" width="205" height="370" rx="14" fill="#eef6ff" stroke="#3b82f6" stroke-width="2"/>
+<text x="340" y="90" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">Class II</text>
+<text x="340" y="113" text-anchor="middle" fill="#475569">Non-adjustable, mean value</text>
+<text x="252" y="150">เคลื่อนได้แนวราบ+ดิ่ง</text><text x="252" y="172">แต่ไม่รับ facebow</text>
+<text x="252" y="215" font-weight="700">Sub A</text><text x="252" y="236">นอกศูนย์ตามค่าเฉลี่ย</text>
+<text x="252" y="275" font-weight="700">Sub B</text><text x="252" y="296">ตามทฤษฎีที่กำหนดเอง</text>
+<text x="252" y="335" font-weight="700">Sub C</text><text x="252" y="356">ตามรอยที่ผู้ป่วยขีดบันทึก</text><text x="252" y="377">(engraved records)</text>
+<rect x="456" y="60" width="205" height="370" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="558" y="90" text-anchor="middle" font-size="20" font-weight="700" fill="#15803d">Class III</text>
+<text x="558" y="113" text-anchor="middle" fill="#475569">Semi-adjustable</text>
+<text x="470" y="150">รับ facebow + protrusive</text><text x="470" y="172">ใช้ค่าเฉลี่ย/กลไกแทน</text><text x="470" y="194">การเคลื่อนบางส่วน</text>
+<text x="470" y="237" font-weight="700">Sub A · non-arcon</text><text x="470" y="258">รับ static protrusive</text>
+<text x="470" y="297" font-weight="700">Sub B · arcon</text><text x="470" y="318">รับ static lateral</text><text x="470" y="339">+ protrusive records</text>
+<rect x="674" y="60" width="206" height="370" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="777" y="90" text-anchor="middle" font-size="20" font-weight="700" fill="#c2410c">Class IV</text>
+<text x="777" y="113" text-anchor="middle" fill="#475569">Fully adjustable</text>
+<text x="688" y="150">รับ 3D dynamic record</text><text x="688" y="172">+ facebow transfer</text>
+<text x="688" y="215" font-weight="700">Sub A</text><text x="688" y="236">condylar path จากรอยที่</text><text x="688" y="257">ผู้ป่วยขีดเอง (cams)</text>
+<text x="688" y="296" font-weight="700">Sub B</text><text x="688" y="317">condylar path ปรับมุม</text><text x="688" y="338">และ customize ได้</text><text x="688" y="359">(pantograph)</text>
+</g>
+<text x="450" y="452" text-anchor="middle" font-size="13" fill="#94a3b8">แผนภาพสรุป (วาดใหม่) อ้างอิงเนื้อหาสไลด์ Articulator and facebow</text>
+</svg>
