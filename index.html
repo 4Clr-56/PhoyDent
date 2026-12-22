@@ -1056,7 +1056,7 @@ async function boot(){
   $("loading").textContent="กำลังตรวจสอบการเข้าสู่ระบบ…";
   FB.onUser(u=>{FBUSER=u;
     if(!u){showGate("เว็บนี้ใช้ได้เฉพาะนักศึกษาคณะทันตแพทยศาสตร์ (อีเมลรูปแบบ <b>xx10810xxx@psu.ac.th</b>)",false);return}
-    const ok=STUDENT_RE.test(u.email||"")||isAdmin(u);
+    const ok=STUDENT_RE.test(u.email||"")||isAdmin(u)||((FBC&&FBC.allow)||[]).map(x=>String(x).toLowerCase()).includes((u.email||"").toLowerCase());
     if(!ok){showGate("บัญชี <b>"+esc(u.email||"")+"</b> ใช้เว็บนี้ไม่ได้ — ต้องเป็นอีเมลนักศึกษาคณะทันตแพทยศาสตร์ รูปแบบ <b>xx10810xxx@psu.ac.th</b>",true);return}
     $("gate").hidden=true;$("acct").hidden=false;$("acctMail").textContent=u.email;$("admin").hidden=!isAdmin(u);
     loadData()});
