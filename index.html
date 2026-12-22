@@ -60,6 +60,7 @@ button.gatebtn:disabled{opacity:.5;cursor:default}
 </style>
 <script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem("cdquiz-v2-theme"))}catch(e){}if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 <script>(function(){var L=0;document.addEventListener("touchend",function(e){var n=e.timeStamp,f=n-L<350;L=n;if(!f||e.touches.length)return;if(!e.target.closest||!e.target.closest("button:not([disabled]),a[href],input,textarea,select,label"))e.preventDefault()},{passive:false})})();</script>
+<script>(function(){try{var u=navigator.userAgent||"";if(/\bLine\//i.test(u)&&!/openExternalBrowser=1/.test(location.search)){var q=location.search?location.search+"&":"?";location.replace(location.pathname+q+"openExternalBrowser=1"+location.hash)}}catch(e){}})();</script>
 <script src="firebase-config.js"></script>
 </head>
 <body>
