@@ -3,10 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>*,*::before,*::after{touch-action:manipulation}</style>
-<script>(function(){var L=0;document.addEventListener("touchend",function(e){var n=e.timeStamp,f=n-L<350;L=n;if(!f||e.touches.length)return;if(!e.target.closest||!e.target.closest("button:not([disabled]),a[href],input,textarea,select,label"))e.preventDefault()},{passive:false})})();</script>
 <title>โพยDent</title>
-<meta name="claude:search" content="แบบทดสอบออนไลน์เตรียมสอบวิชาทันตกรรมประดิษฐ์ (665-213 Complete Denture และ 665-212 Fundamentals Of Prosthodontics) จากโพยข้อสอบ แยกชุดตามไฟล์โพย มีทั้งข้อปรนัยที่ตรวจทันทีและข้อเขียนที่ตรวจตามคีย์เวิร์ดหรือให้ Claude ช่วยตรวจ หน้าตาเป็นแอปทบทวนบทเรียนแบบ flashcard/quiz มีแถบเลขข้อ สรุปคะแนน และปุ่มรีเซ็ต">
+<meta name="claude:search" content="โพยDent — คลังข้อสอบโพยแบบ interactive สำหรับนักศึกษาทันตแพทย์ หลายรายวิชา แยกตามชั้นปีและไฟล์โพย">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -19,8 +17,47 @@ button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background
 button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:900px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*,*::before,*::after{touch-action:manipulation}
+
+.bankh{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.qcard .opts.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line,rgba(127,127,127,.35));border-radius:16px}
+.qcard .opts.bank .opt{padding:10px 12px;min-height:44px;font-size:15px;border-radius:12px}
+.qcard .opts.bank .opt .ok{width:26px;height:26px;font-size:13px;flex:0 0 26px}
+
+.qcard .opts.bank .opt{min-width:0}
+.qcard .opts.bank .opt>div{min-width:0;overflow-wrap:break-word;hyphens:auto}
+@media (max-width:440px){.qcard .opts.bank{grid-template-columns:1fr;gap:6px;padding:8px}.qcard .opts.bank .opt{min-height:44px;padding:8px 12px}}
+.xgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:16px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--main);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.xgo-t{font-weight:700;color:var(--main)}
+.xgo-s{font-size:13px;color:var(--mute)}
+.xbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(127,90,240,.12);border:1px solid rgba(127,90,240,.35)}
+.xbar-t{display:flex;flex-direction:column;gap:2px}.xbar-t b{font-size:15px}.xbar-t span{font-size:12.5px;color:var(--mute)}
+.xback{min-height:44px;padding:8px 14px;border-radius:12px;border:none;background:#7f5af0;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+
+#qBox .xbar .xback{background:#7f5af0!important;color:#fff!important;border:none!important}
+#qBox .xgo{background:transparent!important}
+
+.doubt{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px;font-size:14px;font-weight:600}
+.doubt small{font-weight:400;color:var(--mute)}
+.doubt textarea{width:100%;box-sizing:border-box;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft,transparent);color:inherit;font:inherit;font-size:15px;font-weight:400;resize:vertical}
+
+.qcard .qtop .chip.deck{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(56,132,255,.12);color:#2563c9}
+:root[data-theme=dark] .qcard .qtop .chip.deck{background:rgba(96,165,250,.16);color:#8ab8ff}
+
+.imgsearch{display:flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 0;padding:8px 12px;border-radius:12px;border:1px dashed var(--line,rgba(127,127,127,.35));color:inherit;text-decoration:none;font-size:14px}
+.imgsearch b{font-weight:600}
+
+.gate{max-width:520px;margin:0 auto 24px;padding:22px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line,rgba(127,127,127,.25));text-align:center}
+.gate h3{margin:0 0 8px}.gate p{margin:6px 0 14px}
+.gatebtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.35));background:#fff;color:#1f2937;font:inherit;font-weight:600;cursor:pointer}
+.acct{margin:-6px 0 14px;font-size:14px;color:var(--mute)}
+.admin{margin:24px 0;padding:16px;border-radius:16px;border:1.5px dashed var(--line,rgba(127,127,127,.35))}
+.admin input{display:block;margin:10px 0}
 </style>
 <script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem("cdquiz-v2-theme"))}catch(e){}if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script>(function(){var L=0;document.addEventListener("touchend",function(e){var n=e.timeStamp,f=n-L<350;L=n;if(!f||e.touches.length)return;if(!e.target.closest||!e.target.closest("button:not([disabled]),a[href],input,textarea,select,label"))e.preventDefault()},{passive:false})})();</script>
+<script src="firebase-config.js"></script>
 </head>
 <body>
 <style>
@@ -60,7 +97,7 @@ header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4
 .info h4{color:var(--ink);margin:0 0 6px;font-size:16px}
 .info ul{margin:6px 0 16px;padding-left:20px}
 </style>
-<header><div class="wrap"><h1 id="topTitle">Prosthodontics · Quiz</h1><button class="iconbtn themebtn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด"><svg class="i-sun" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="i-moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button><button id="homeBtn" hidden>← หน้าหลัก</button></div></header>
+<header><div class="wrap"><h1 id="topTitle">โพยDent</h1><button class="iconbtn themebtn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด"><svg class="i-sun" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="i-moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button><button id="homeBtn" hidden>← หน้าหลัก</button></div></header>
 
 <main id="home">
 <section class="hero"><div class="wrap">
@@ -70,7 +107,15 @@ header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4
 <div class="tabs" id="tabs" role="tablist" aria-label="เลือกประเภทแบบทดสอบ"><button id="tabRecall" role="tab" aria-selected="true"><i></i><span>โพยข้อสอบ<small id="tabRecallSub">แยกตามไฟล์โพย</small></span></button><button id="tabLec" role="tab" aria-selected="false"><i></i><span>Quiz จาก lecture<small id="tabLecSub">แต่งจากสไลด์</small></span></button></div></div>
 </div></section>
 <div class="wrap">
-<p id="loading" class="stat" style="margin:-10px 0 20px">กำลังโหลดคำถาม…</p><div class="sets" id="sets"></div>
+<div id="gate" class="gate" hidden>
+  <h3>เข้าสู่ระบบด้วยอีเมลนักศึกษา PSU</h3>
+  <p id="gateMsg">เว็บนี้ใช้ได้เฉพาะนักศึกษาคณะทันตแพทยศาสตร์ (อีเมลรูปแบบ <b>xx10810xxx@psu.ac.th</b>)</p>
+  <button id="gateBtn" class="gatebtn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>เข้าสู่ระบบด้วย Google (อีเมล PSU)</span></button>
+  <button id="gateOut" class="linkbtn" hidden>ออกจากระบบ / ใช้บัญชีอื่น</button>
+  <p class="hint">แนะนำเปิดใน Safari — เบราว์เซอร์ในแอป LINE อาจเปิดหน้าล็อกอินไม่ได้</p>
+</div>
+<div id="acct" class="acct" hidden><span id="acctMail"></span> · <button id="acctOut" class="linkbtn">ออกจากระบบ</button></div>
+<p id="loading" class="stat" style="margin:-10px 0 20px">กำลังโหลดคำถาม…</p><div class="sets" id="sets"></div><div id="admin" class="admin" hidden><h4>ผู้ดูแล: อัปโหลดข้อสอบขึ้น Firebase</h4><p class="hint">เลือกไฟล์ <code>subjects.json</code> และไฟล์วิชา (<code>665-212.json</code>, <code>665-213.json</code> …) พร้อมกัน แล้วกดอัปโหลด — ไฟล์ใหม่จะทับของเดิม</p><input type="file" id="admFiles" accept=".json,application/json" multiple><button id="admUp" class="gatebtn">อัปโหลด</button><p id="admMsg" class="stat"></p></div>
 <div class="info">
 <h4>ระบบตรวจข้อเขียน</h4>
 <ul>
@@ -88,7 +133,7 @@ header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4
 <li>ข้ามเฉพาะข้อที่ต้นฉบับไม่ครบจนตั้งคำถามไม่ได้ หรือต้องใช้รูปที่ไม่มีในไฟล์ และไม่รวมรูปข้อสอบเก่าท้ายไฟล์ “เซ็ตกินเอาตาย” ข้อที่ซ้ำกันคำต่อคำในไฟล์เดียวกันจะเหลือข้อเดียว</li><li>ข้อที่มีรูปจากโพย นำรูปมาใส่ไว้ในข้อ (บังคำเฉลยที่เขียนบนรูปแล้ว)</li>
 <li>ข้อที่มีป้าย “AI gen เอง” คือข้อที่โพยต้นฉบับไม่มีโจทย์/ตัวเลือก/เฉลยครบ จึงแต่งหรือเลือกคำตอบจากสไลด์ ควรเทียบกับอาจารย์</li>
 <li>วิชา 665-212 กับ 665-213 แยกข้อมูลกันคนละวิชา ไม่ปนกัน</li>
-<li>ชุด Final CD (665-213) ใช้หัวข้อที่ไม่มีสไลด์ในชุดที่ส่งมา เฉลยจึงอิงหลักการมาตรฐาน ควรเทียบกับสไลด์อาจารย์อีกครั้ง</li><li>ในแต่ละชุดกดเลือกจัดกลุ่มเลขข้อตามอาจารย์ แหล่งโพย (พิมพ์สด ตาราง เฟสบุ๊ค ลายมือ) หรือหัวข้อ และกด “ทำเฉพาะกลุ่มนี้” ได้</li><li>Quiz จาก lecture: อ.นิกูล เป็นปรนัยล้วน, อ.ปณิตา ปรนัยกับข้อเขียนปนกัน, อ.เบญจภรณ์ ข้อเขียนทั้งหมด</li>
+<li>ชุด Final CD (665-213) ใช้หัวข้อที่ไม่มีสไลด์ในชุดที่ส่งมา เฉลยจึงอิงหลักการมาตรฐาน ควรเทียบกับสไลด์อาจารย์อีกครั้ง</li><li>ในแต่ละชุดกดเลือกจัดกลุ่มเลขข้อตามสไลด์ แหล่งโพย (พิมพ์สด ตาราง เฟสบุ๊ค ลายมือ) หรือหัวข้อ และกด “ทำเฉพาะกลุ่มนี้” ได้</li><li>Quiz จาก lecture: มีทั้งปรนัยและข้อเขียน แยกตามสไลด์แต่ละเรื่อง</li>
 </ul>
 </div>
 </div>
@@ -582,28 +627,8 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 .qprog{min-width:80px}
 @media (max-width:460px){#soundBtn{display:none}.qtb-in .iconbtn{width:40px}}
 .drawer .tools [data-theme-toggle],.drawer .tools #soundBtn2{font-weight:700}
-
-.bankh{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
-.qcard .opts.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line,rgba(127,127,127,.35));border-radius:16px}
-.qcard .opts.bank .opt{padding:10px 12px;min-height:44px;font-size:15px;border-radius:12px}
-.qcard .opts.bank .opt .ok{width:26px;height:26px;font-size:13px;flex:0 0 26px}
-
-.qcard .opts.bank .opt{min-width:0}
-.qcard .opts.bank .opt>div{min-width:0;overflow-wrap:break-word;hyphens:auto}
-@media (max-width:440px){.qcard .opts.bank{grid-template-columns:1fr;gap:6px;padding:8px}.qcard .opts.bank .opt{min-height:44px;padding:8px 12px}}
-.xgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:16px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--main);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
-.xgo-t{font-weight:700;color:var(--main)}
-.xgo-s{font-size:13px;color:var(--mute)}
-.xbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(127,90,240,.12);border:1px solid rgba(127,90,240,.35)}
-.xbar-t{display:flex;flex-direction:column;gap:2px}.xbar-t b{font-size:15px}.xbar-t span{font-size:12.5px;color:var(--mute)}
-.xback{min-height:44px;padding:8px 14px;border-radius:12px;border:none;background:#7f5af0;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-
-#qBox .xbar .xback{background:#7f5af0!important;color:#fff!important;border:none!important}
-#qBox .xgo{background:transparent!important}
-
-.doubt{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px;font-size:14px;font-weight:600}
-.doubt small{font-weight:400;color:var(--mute)}
-.doubt textarea{width:100%;box-sizing:border-box;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft,transparent);color:inherit;font:inherit;font-size:15px;font-weight:400;resize:vertical}
+.yearh{grid-column:1/-1;margin:14px 4px -4px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.yearh:first-child{margin-top:0}
 </style>
 <section id="sum" hidden><div class="wrap">
 <div class="file" id="sFile"></div>
@@ -637,9 +662,14 @@ function save(){store.set(set.id,st)}
 function scoreOf(r){if(!r)return null;if(r.self!=null)return r.self;if(r.ai)return r.ai.score/r.ai.max;if(r.kw!=null)return r.kw;if(r.pick!=null)return r.correct?1:0;return null}
 function cls(v){return v==null?"":v>=0.7?"ok":v>=0.4?"mid":"bad"}
 function totals(s,x){let done=0,sum=0;s.qs.forEach((q,i)=>{const v=scoreOf(x.ans[i]);if(v!=null){done++;sum+=v}});return{done,sum,n:s.qs.length}}
-function allSets(){return DATA?DATA.subjects.flatMap(s=>[...s.recall,...s.lectures]):[]}
+function allSets(){return DATA?DATA.subjects.filter(s=>s.loaded).flatMap(s=>[...s.recall,...s.lectures]):[]}
+const SITE=()=>(DATA&&DATA.site)||"โพยDent";
+const PRELOAD=window.PRELOAD||null;
+function getJSON(u){if(FB)return fbJSON(u);if(PRELOAD&&PRELOAD[u])return Promise.resolve(JSON.parse(JSON.stringify(PRELOAD[u])));return fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
+function ensureLoaded(S){if(S.loaded)return Promise.resolve(S);if(S._p)return S._p;S._p=getJSON(S.file).then(d=>{S.recall=d.recall||[];S.lectures=d.lectures||[];S.loaded=true;return S}).catch(e=>{S._p=null;throw e});return S._p}
+function setDone(id){const s=store.get(id);if(!s||!s.ans)return 0;return Object.values(s.ans).filter(r=>r&&scoreOf(r)!=null).length}
 function curSubj(){return DATA?(DATA.subjects.find(s=>s.id===subj)||DATA.subjects[0]):null}
-function subjOf(st){if(st&&st.base)st=st.base;return DATA?DATA.subjects.find(s=>s.recall.includes(st)||s.lectures.includes(st)):null}
+function subjOf(st){if(st&&st.base)st=st.base;return DATA?DATA.subjects.find(s=>(s.recall||[]).includes(st)||(s.lectures||[]).includes(st)):null}
 
 // ---------- theme
 function curTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"}
@@ -651,15 +681,18 @@ applyTheme(curTheme(),false);
 function home(){
   try{leaveQuiz()}catch(e){}
   try{attInfo()}catch(e){}
-  set=null;$("home").hidden=false;$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("topTitle").textContent="Prosthodontics · Quiz";
+  set=null;$("home").hidden=false;$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("topTitle").textContent=SITE();document.title=SITE();
   if(!DATA)return;
   if(!subj){
-    $("tabWrap").hidden=true;$("heroH").textContent="เลือกวิชาที่จะทบทวน";$("heroP").textContent="แต่ละวิชามีชุดโพยข้อสอบแยกตามไฟล์ (บางวิชามี quiz ที่แต่งจากสไลด์ lecture ด้วย) ข้อปรนัยตรวจทันที ข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนบันทึกไว้ในเบราว์เซอร์นี้";
-    $("sets").innerHTML=DATA.subjects.map(S=>{const all=[...S.recall,...S.lectures];let n=0,d=0;all.forEach(s=>{const t=totals(s,load(s));n+=t.n;d+=t.done});
-      return `<article class="card subjcard"><div class="code">${esc(S.code)}</div><h3>${esc(S.name)}</h3><div class="meta"><span class="pill">โพย ${S.recall.length} ชุด</span>${S.lectures.length?`<span class="pill">lecture ${S.lectures.length} บท</span>`:""}<span class="pill">${n} ข้อ</span><span class="pill">ทำแล้ว ${d}/${n}</span></div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><button class="go" data-subj="${esc(S.id)}">เข้าวิชานี้ →</button></article>`}).join("");
+    $("tabWrap").hidden=true;$("heroH").textContent="เลือกวิชาที่จะทบทวน";$("heroP").textContent="แต่ละวิชามีชุดโพยข้อสอบแยกตามไฟล์ (บางวิชามี quiz ที่แต่งจากสไลด์ lecture ด้วย) คะแนนบันทึกไว้ในเบราว์เซอร์นี้";
+    const years=[...new Set(DATA.subjects.map(S=>S.year||0))].sort((x,y)=>x-y);
+    $("sets").innerHTML=years.map(y=>`<h3 class="yearh">${y?"ชั้นปีที่ "+y:"วิชาอื่น ๆ"}</h3>`+DATA.subjects.filter(S=>(S.year||0)===y).map(S=>{const sets=S.sets||[];const n=sets.reduce((t,x)=>t+x.n,0),d=sets.reduce((t,x)=>t+setDone(x.id),0);const nr=sets.filter(x=>x.kind!=="lecture").length,nl=sets.length-nr;
+      return `<article class="card subjcard"><div class="code">${esc(S.code)}${S.dept?` · ${esc(S.dept)}`:""}</div><h3>${esc(S.name)}</h3><div class="meta"><span class="pill">โพย ${nr} ชุด</span>${nl?`<span class="pill">lecture ${nl} บท</span>`:""}<span class="pill">${n} ข้อ</span><span class="pill">ทำแล้ว ${d}/${n}</span></div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><button class="go" data-subj="${esc(S.id)}">เข้าวิชานี้ →</button></article>`}).join("")).join("");
     window.scrollTo(0,0);return;
   }
-  const S=curSubj();$("topTitle").textContent=S.code+" "+S.name+" · Quiz";
+  const S0=curSubj();if(!S0.loaded){$("tabWrap").hidden=true;$("heroH").textContent=S0.code+" "+S0.name;$("heroP").textContent="กำลังโหลดชุดข้อสอบ…";$("sets").innerHTML="";$("homeBtn").hidden=false;$("homeBtn").textContent="← เลือกวิชา";
+    ensureLoaded(S0).then(()=>{if(subj===S0.id&&!set)home()}).catch(()=>{$("heroP").textContent="โหลดวิชานี้ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง"});return}
+  const S=curSubj();$("topTitle").textContent=S.code+" "+S.name;
   $("homeBtn").hidden=false;$("homeBtn").textContent="← เลือกวิชา";$("tabWrap").hidden=false;
   $("heroH").textContent=S.code+" "+S.name;$("heroP").textContent=S.lectures.length?"เลือกชุดตามไฟล์โพย หรือทำ quiz ที่แต่งจากสไลด์ lecture ข้อปรนัยตรวจทันทีที่กด ส่วนข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนถูกบันทึกไว้ในเบราว์เซอร์นี้":"เลือกชุดตามไฟล์โพย ข้อปรนัยตรวจทันทีที่กด ส่วนข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนถูกบันทึกไว้ในเบราว์เซอร์นี้";
   const hasLec=S.lectures.length>0;if(!hasLec)tab="recall";
@@ -668,7 +701,7 @@ function home(){
   $("tabRecall").setAttribute("aria-selected",tab==="recall");$("tabLec").setAttribute("aria-selected",tab==="lec");
   const list=tab==="recall"?S.recall:S.lectures;
   $("sets").innerHTML=list.map(s=>{const x=load(s),t=totals(s,x),m=s.qs.filter(q=>q.t==="m").length,w=s.qs.length-m;
-    return `<article class="card"><h3>${esc(s.title)}</h3><div class="file">${s.lecture?"Lecture":"ไฟล์โพย"}: ${esc(s.file)}${s.part?" · "+esc(s.part):""}</div><div>${esc(s.desc)}</div>
+    return `<article class="card"><h3>${esc(s.title)}</h3><div class="file">${s.lecture?"Lecture":"ไฟล์โพย"}: ${esc(s.file)}</div><div>${esc(s.desc)}</div>
     <div class="meta"><span class="pill">${s.qs.length} ข้อ</span><span class="pill">ปรนัย ${m}</span><span class="pill">ข้อเขียน ${w}</span><span class="pill">ทำแล้ว ${t.done}/${t.n}</span>${t.done?`<span class="pill">คะแนน ${t.sum.toFixed(1)}</span>`:""}</div>
     <div class="bar"><i style="width:${t.done/t.n*100}%"></i></div>
     <button class="go" data-id="${esc(s.id)}">${t.done?"ทำต่อ":"เริ่มทำชุดนี้"} →</button></article>`}).join("");
@@ -680,10 +713,10 @@ $("sets").addEventListener("click",e=>{const sb=e.target.closest("[data-subj]");
 $("homeBtn").onclick=()=>{if(!set&&$("quiz").hidden&&$("sum").hidden)subj=null;home()};
 
 // ---------- grouping
-function grpModes(s){if(s.lecture)return[["tag","หัวข้อ"]];if(s.final)return[["tag","หัวข้อ"]];return[["part","อาจารย์"],["src","แหล่งโพย"],["tag","หัวข้อ"]]}
+function grpModes(s){if(s.lecture)return[["tag","หัวข้อ"]];if(s.final)return[["tag","หัวข้อ"]];return[["deck","สไลด์"],["src","แหล่งโพย"]]}
 function groups(){
-  const mode=st.grp||grpModes(set)[0][0];const map=new Map();
-  idxList().forEach(i=>{const q=set.qs[i];const k=(mode==="part"?q.part:mode==="src"?q.src:q.tag)||"อื่น ๆ";if(!map.has(k))map.set(k,[]);map.get(k).push(i)});
+  const MS=grpModes(set).map(m=>m[0]);const mode=MS.includes(st.grp)?st.grp:MS[0];const map=new Map();
+  idxList().forEach(i=>{const q=set.qs[i];const k=(mode==="deck"?q.deck:mode==="src"?q.src:q.tag)||"อื่น ๆ";if(!map.has(k))map.set(k,[]);map.get(k).push(i)});
   return{mode,list:[...map.entries()]};
 }
 
@@ -712,7 +745,7 @@ function render(){
   $("soundBtn").setAttribute("aria-pressed",soundOn);$("soundBtn").classList.toggle("off",!soundOn);$("soundBtn2").setAttribute("aria-pressed",soundOn);$("soundBtn2").textContent="เสียงเอฟเฟกต์: "+(soundOn?"เปิด":"ปิด");
   if(!$("navDrawer").hidden)renderNav();
   const q=set.qs[cur],r=st.ans[cur]||{},done=answered(q,r);
-  let h=`<article class="qcard"><div class="qtop"><span class="kind">${q.bank?"จับคู่":q.t==="m"?"ปรนัย":"ข้อเขียน"}</span>${q.part?`<span class="chip part">${esc(q.part)}</span>`:""}${q.tag?`<span class="chip">${esc(q.tag)}</span>`:""}${q.ai?`<span class="chip ai">AI gen เอง</span>`:""}${q.src&&!set.lecture?`<span class="chip src">${esc(q.src)}</span>`:""}</div><h2 class="qtext">${esc(fmtQ(q.q))}</h2>`;
+  let h=`<article class="qcard"><div class="qtop"><span class="kind">${q.bank?"จับคู่":q.t==="m"?"ปรนัย":"ข้อเขียน"}</span>${q.x?`<span class="chip part">นอกโพย</span>`:""}${q.deck&&!set.lecture?`<span class="chip deck" title="${esc(q.deck)}">${esc(q.deck)}</span>`:""}${q.tag?`<span class="chip">${esc(q.tag)}</span>`:""}${q.ai?`<span class="chip ai">AI gen เอง</span>`:""}${q.src&&!set.lecture?`<span class="chip src">${esc(q.src)}</span>`:""}</div><h2 class="qtext">${esc(fmtQ(q.q))}</h2>`;
   if(q.img)h+=`<button class="qimgbtn" data-qimg="1" aria-label="ขยายรูปประกอบโจทย์"><img class="qimg" src="${esc(q.img)}" alt="รูปประกอบคำถามข้อ ${cur+1}" loading="lazy"></button>`;
   if(q.t==="m"){
     const ord=st.order[cur];
@@ -809,7 +842,7 @@ function xBarHtml(){const back=xsave?`ข้อ ${xsave.cur+1}`:"";
 function enterExtra(xk){const base=set;xsave={set:base,cur,filter,filterName,combo};save();closeNav();
   open({id:base.id+"-x-"+xk,title:"เพิ่มเติมนอกโพย · "+XK_NAME[xk],file:base.file,final:true,isExtra:true,base,xk,qs:base.xq.filter(q=>q.xk===xk)})}
 function exitExtra(){if(!xsave){leaveQuiz();home();return}const s=xsave;xsave=null;save();open(s.set);cur=s.cur;filter=s.filter;filterName=s.filterName;combo=s.combo;pending=null;sheetOpen=false;render();window.scrollTo(0,0)}
-function step(d){const L=idxList(),p=L.indexOf(cur);if(d>0&&p>=L.length-1){if(set.isExtra){toast("ทำข้อเพิ่มเติมครบแล้ว — กลับไปข้อหน้าโพยเดิม");exitExtra();return}summary();return}const n=L[p+d];if(n!=null){cur=n;pending=null;sheetOpen=false;render();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+function step(d){const L=idxList();let p=L.indexOf(cur);if(p<0){/* ข้อปัจจุบันอยู่นอกโหมดกรอง → ไปข้อในโหมดที่ใกล้ที่สุดตามทิศ */const nx=d>0?L.find(i=>i>cur):[...L].reverse().find(i=>i<cur);if(nx!=null){cur=nx;pending=null;sheetOpen=false;render();window.scrollTo(0,0);return}if(d<0)return;p=L.length-1}if(d>0&&p>=L.length-1){if(set.isExtra){toast("ทำข้อเพิ่มเติมครบแล้ว — กลับไปข้อหน้าโพยเดิม");exitExtra();return}summary();return}const n=L[p+d];if(n!=null){cur=n;pending=null;sheetOpen=false;render();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 $("prevBtn").onclick=()=>step(-1);$("prevBtn2").onclick=()=>step(-1);$("nextBtn").onclick=()=>step(1);$("skipBtn").onclick=()=>step(1);
 document.addEventListener("keydown",e=>{if($("quiz").hidden||e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;
   if(!$("navDrawer").hidden){if(e.key==="Escape")closeNav();return}
@@ -820,7 +853,7 @@ document.addEventListener("keydown",e=>{if($("quiz").hidden||e.target.tagName===
 async function aiGrade(){
   if(!sample||aiBusy)return;const q=set.qs[cur],r=st.ans[cur];if(!r||!r.text)return;
   aiBusy=true;r.aiErr=null;render();
-  const prompt=`คุณเป็นอาจารย์ทันตกรรมประดิษฐ์ (วิชา ${(subjOf(set)||{}).code||""} ${(subjOf(set)||{}).name||""}) ตรวจข้อสอบเขียนตอบของนักศึกษาทันตแพทย์ปี 2 ให้คะแนนตามความหมาย ไม่ต้องตรงตัวอักษร ภาษาไทยปนอังกฤษได้ ตัวย่อที่ถูกต้องถือว่าได้
+  const prompt=`คุณเป็นอาจารย์คณะทันตแพทยศาสตร์ (วิชา ${(subjOf(set)||{}).code||""} ${(subjOf(set)||{}).name||""}) ตรวจข้อสอบเขียนตอบของนักศึกษาทันตแพทย์ปี 2 ให้คะแนนตามความหมาย ไม่ต้องตรงตัวอักษร ภาษาไทยปนอังกฤษได้ ตัวย่อที่ถูกต้องถือว่าได้
 คำถาม: ${q.q}
 จุดสำคัญที่ควรมี (น้ำหนักเท่ากัน):
 ${q.k.map((p,i)=>`${i+1}. ${p[0]}`).join("\n")}
@@ -883,7 +916,7 @@ const TONES={explain:["อธิบายเพิ่ม",q=>"ช่วยอธ
  whywrong:[null,q=>q.t==="m"?"ช่วยอธิบายว่าทำไมตัวเลือกอื่นแต่ละข้อถึงผิด และทำไมเฉลยถึงถูก":"ช่วยบอกว่าคำตอบของฉันขาดหรือผิดตรงไหนเมื่อเทียบกับเฉลย และควรเขียนเพิ่มอะไร"],
  compare:["สงสัยว่าข้อนี้เฉลยผิด?",q=>"ฉันคาดว่าเฉลยข้อนี้ไม่ถูกต้อง และมั่นใจว่าคำตอบของฉันถูกตามที่อาจารย์สอน (กำลังตรวจเฉลยในเว็บโพยที่ทำเอง) ช่วยเช็คอีกรอบแบบเป็นกลาง ถ้าหลักฐานไม่สนับสนุนฉันก็บอกตรง ๆ: 1) เฉลยในเว็บ ถูก/ผิด/ก้ำกึ่ง 2) คำตอบของฉัน ถูก/ผิด 3) เหตุผล+แหล่งอ้างอิง (ชีท/สไลด์/ตำรา) 4) ถ้าเฉลยผิด ควรแก้เป็นอะไร"]};
 function buildPrompt(q,r){
-  const lines=[`วิชา: ${subjName()}`,`ไฟล์โพย/ชุด: ${set.file} · ${set.title}`+(q.part?` · พาร์ท ${q.part}`:"")+(q.tag?` · หัวข้อ ${q.tag}`:""),"",`คำถาม: ${q.q}`];
+  const lines=[`วิชา: ${subjName()}`,`ไฟล์โพย/ชุด: ${set.file} · ${set.title}`+(q.deck?` · สไลด์ ${q.deck}`:"")+(q.tag?` · หัวข้อ ${q.tag}`:""),"",`คำถาม: ${q.q}`];
   if(q.t==="m"){const ord=st.order[cur]||q.o.map((_,i)=>i);lines.push("ตัวเลือก:",...ord.map((oi,k)=>`${LET[k]}. ${q.o[oi]}`));lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,`เฉลย: ${q.o[q.a]}`,`คำอธิบายสั้น: ${q.e}`)}
   else{lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,"จุดสำคัญในเฉลย:",...q.k.map((p,i)=>`${i+1}. ${p[0]}`),`ตัวอย่างคำตอบ: ${q.m}`)}
   if(q.n)lines.push((tone==="compare"?"โน้ต/หมายเหตุในโพย: ":"หมายเหตุ: ")+q.n);
@@ -895,9 +928,16 @@ function aiLinks(p){const e=encodeURIComponent(p),short=e.length<16000;return{ch
 function copyText(t){let ok=false;try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>{},()=>{});ok=true}}catch(e){}
   try{const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";ta.contentEditable="true";ta.readOnly=false;document.body.appendChild(ta);const rg=document.createRange();rg.selectNodeContents(ta);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rg);ta.select();ta.setSelectionRange(0,t.length);if(document.execCommand("copy"))ok=true;ta.remove()}catch(e){}return ok}
 let toastT=null;function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
+function imgTerm(q){if(q.iq)return q.iq;
+  if(q.bank)return q.o[q.a];
+  let t=String(q.q||"").split("\n")[0];
+  t=t.replace(/^\s*(จากรูป|จากภาพ)\s*[:：]?\s*/,"").replace(/\((เลือก|บอก|ตอบ|ใช้ร่วม)[^)]*\)/g,"").replace(/_{2,}/g," ").replace(/[“”"?？]/g," ").replace(/\s+/g," ").trim();
+  if(q.t==="m"){const ord=(st.order&&st.order[cur])||q.o.map((_,i)=>i);t+=" "+ord.map((oi,k)=>LET[k]+". "+q.o[oi]).join(" ")}
+  return t}
 function afterBlock(q,r){
   const open=!!moreOpen[set.id+":"+cur],sl=slideList(q),dp=deeps()[qkey(set,q)];
   let h=`<div class="after"><div class="secbar"><button class="secbtn" id="moreBtn" aria-expanded="${open}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg><span>More Detail</span>${sl.length?`<em>${sl.length}</em>`:""}</button><button class="secbtn" id="askBtn" aria-expanded="${askOpen}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.9L12 16l-1.8-4.6L5.5 9.5l4.7-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Ask AI</span></button></div>`;
+  {const it=imgTerm(q);if(it)h+=`<a class="imgsearch" href="https://www.google.com/search?q=${encodeURIComponent(it)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>ค้นข้อนี้ใน Google: <b>${esc(it)}</b></span></a>`}
   if(open){
     h+=`<div class="more">`;
     if(q.d)h+=`<div class="blk"><h5>คำอธิบายเชิงลึก</h5><p>${esc(q.d)}</p></div>`;
@@ -906,7 +946,7 @@ function afterBlock(q,r){
     if(q.n)h+=`<div class="blk note">หมายเหตุ: ${esc(q.n)}</div>`;
     if(dp)h+=`<div class="blk ai"><h5>Claude อธิบายเชิงลึก</h5><p class="ai">${esc(dp)}</p></div>`;
     else if(sample)h+=`<div class="blk"><button id="deepBtn">${deepBusy?"Claude กำลังเขียนคำอธิบาย…":"ให้ Claude อธิบายเชิงลึก"}</button></div>`;
-    h+=`<div class="blk"><h5>รูปจากสไลด์อาจารย์</h5>`+(sl.length?`<div class="thumbs">${sl.map((x,i)=>`<figure><button class="th" data-lb="${i}" aria-label="ขยายรูปสไลด์ ${i+1}"><img src="${esc(safeSrc(x.src))}" alt="สไลด์ประกอบข้อ ${cur+1} รูปที่ ${i+1}" loading="lazy"></button>${x.own?`<button class="mini" data-delatt="${x.i}">ลบรูปนี้</button>`:""}</figure>`).join("")}</div><p class="hint">แตะรูปเพื่อขยายเต็มจอ</p>`:`<p class="hint">ข้อนี้ยังไม่มีรูปสไลด์ผูกไว้</p>`)+
+    h+=`<div class="blk"><h5>รูปประกอบ</h5>`+(sl.length?`<div class="thumbs">${sl.map((x,i)=>`<figure><button class="th" data-lb="${i}" aria-label="ขยายรูปสไลด์ ${i+1}"><img src="${esc(safeSrc(x.src))}" alt="สไลด์ประกอบข้อ ${cur+1} รูปที่ ${i+1}" loading="lazy"></button>${x.own?`<button class="mini" data-delatt="${x.i}">ลบรูปนี้</button>`:""}</figure>`).join("")}</div><p class="hint">แตะรูปเพื่อขยายเต็มจอ</p>`:`<p class="hint">ข้อนี้ยังไม่มีรูปสไลด์ผูกไว้</p>`)+
       `<button class="mini" id="attToggle" aria-expanded="${attOpen}">${attOpen?"ปิดเครื่องมือแนบรูป":"＋ แนบรูปสไลด์ให้ข้อนี้"}</button>`;
     if(attOpen)h+=`<div class="attbox"><label class="mini filebtn">เลือกรูปจากเครื่อง<input type="file" id="attFile" accept="image/*" multiple hidden></label>
       <div class="urlrow"><input id="attUrl" type="url" placeholder="หรือวางลิงก์รูป https://… / img212/slides/…" aria-label="ลิงก์รูปสไลด์"><button class="mini" id="attAdd">เพิ่ม</button></div>
@@ -962,7 +1002,62 @@ function attInfo(){const a=atts();const n=Object.values(a).reduce((s,x)=>s+x.len
 attInfo();
 
 home();
-fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DATA=d;$("loading").hidden=true;home()}).catch(()=>{$("loading").textContent="โหลดคำถามไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง"});
+// ---------- Firebase login (เฉพาะเมื่อมี firebase-config.js)
+const FBC=window.FIREBASE_CONFIG||null;
+const STUDENT_RE=/^[0-9]{2}10810[0-9]{3}@psu\.ac\.th$/i;
+let FB=null,FBUSER=null;
+const CHUNK=700000;
+async function fbInit(){
+  if(window.FB_MOCK){FB=window.FB_MOCK;return}
+  const b="https://www.gstatic.com/firebasejs/10.12.2/";
+  const [appM,authM,fsM]=await Promise.all([import(b+"firebase-app.js"),import(b+"firebase-auth.js"),import(b+"firebase-firestore.js")]);
+  const app=appM.initializeApp(FBC.config||FBC);const au=authM.getAuth(app);const db=fsM.getFirestore(app);
+  FB={
+    signIn(){const pv=new authM.GoogleAuthProvider();pv.setCustomParameters({hd:"psu.ac.th",prompt:"select_account"});return authM.signInWithPopup(au,pv)},
+    signOut(){return authM.signOut(au)},
+    onUser(cb){return authM.onAuthStateChanged(au,cb)},
+    async get(id){const d=await fsM.getDoc(fsM.doc(db,"quiz",id));return d.exists()?d.data():null},
+    put(id,data){return fsM.setDoc(fsM.doc(db,"quiz",id),data)}
+  };
+}
+async function fbJSON(u){
+  const id=u==="data/subjects.json"?"index":(u.match(/^data\/(.+)\.json$/)||[])[1];
+  if(!id)throw new Error("bad path");
+  const meta=await FB.get(id);if(!meta)throw new Error("ยังไม่มีข้อมูล "+id+" ใน Firebase");
+  let s="";for(let i=0;i<meta.parts;i++){const c=await FB.get(id+"__"+i);if(!c)throw new Error("ข้อมูลไม่ครบ");s+=c.s}
+  return JSON.parse(s);
+}
+async function fbPutJSON(id,text){
+  JSON.parse(text);
+  const parts=Math.max(1,Math.ceil(text.length/CHUNK));
+  for(let i=0;i<parts;i++)await FB.put(id+"__"+i,{s:text.slice(i*CHUNK,(i+1)*CHUNK)});
+  await FB.put(id,{parts,updated:new Date().toISOString(),size:text.length});
+}
+function isAdmin(u){return !!(u&&FBC&&FBC.admin&&u.email&&u.email.toLowerCase()===String(FBC.admin).toLowerCase())}
+function showGate(msg,signedIn){try{leaveQuiz()}catch(e){}set=null;subj=null;DATA=null;$("home").hidden=false;$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("gate").hidden=false;$("loading").hidden=true;$("acct").hidden=true;$("admin").hidden=true;$("sets").innerHTML="";$("tabWrap").hidden=true;
+  $("heroH").textContent="โพยDent";$("heroP").textContent="";$("gateMsg").innerHTML=msg;$("gateBtn").hidden=!!signedIn;$("gateOut").hidden=!signedIn}
+function loadData(){$("loading").hidden=false;$("loading").textContent="กำลังโหลดคำถาม…";
+  getJSON("data/subjects.json").then(d=>{DATA=d;$("loading").hidden=true;home()}).catch(e=>{$("loading").hidden=false;$("loading").textContent=FB?("โหลดข้อสอบไม่สำเร็จ: "+(e&&e.message||e)+" — ถ้าเพิ่งตั้งระบบ ผู้ดูแลต้องอัปโหลดข้อมูลก่อน"):"โหลดคำถามไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง"})}
+async function boot(){
+  if(!FBC){loadData();return}
+  try{await fbInit()}catch(e){$("loading").textContent="โหลดระบบล็อกอินไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วรีเฟรช";return}
+  $("gateBtn").onclick=async()=>{try{await FB.signIn()}catch(e){const c=e&&e.code||"";
+    $("gateMsg").innerHTML=c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"?"เบราว์เซอร์นี้เปิดหน้าล็อกอินไม่ได้ — กด ⋮ แล้วเลือก <b>เปิดใน Safari</b>":c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"ยกเลิกการล็อกอิน ลองใหม่ได้เลย":"ล็อกอินไม่สำเร็จ ("+esc(c||e)+")"}};
+  const out=async()=>{try{await FB.signOut()}catch(e){}DATA=null;subj=null;set=null;};
+  $("gateOut").onclick=out;$("acctOut").onclick=out;
+  $("admUp").onclick=async()=>{const fs=[...$("admFiles").files];if(!fs.length){$("admMsg").textContent="ยังไม่ได้เลือกไฟล์";return}
+    $("admMsg").textContent="กำลังอัปโหลด…";
+    try{for(const f of fs){const t=await f.text();const id=f.name==="subjects.json"?"index":f.name.replace(/\.json$/,"");await fbPutJSON(id,t);$("admMsg").textContent="อัปโหลดแล้ว: "+f.name}
+      $("admMsg").textContent="อัปโหลดครบ "+fs.length+" ไฟล์ — กำลังโหลดใหม่";loadData()}catch(e){$("admMsg").textContent="อัปโหลดไม่สำเร็จ: "+(e&&e.message||e)}};
+  $("loading").textContent="กำลังตรวจสอบการเข้าสู่ระบบ…";
+  FB.onUser(u=>{FBUSER=u;
+    if(!u){showGate("เว็บนี้ใช้ได้เฉพาะนักศึกษาคณะทันตแพทยศาสตร์ (อีเมลรูปแบบ <b>xx10810xxx@psu.ac.th</b>)",false);return}
+    const ok=STUDENT_RE.test(u.email||"")||isAdmin(u);
+    if(!ok){showGate("บัญชี <b>"+esc(u.email||"")+"</b> ใช้เว็บนี้ไม่ได้ — ต้องเป็นอีเมลนักศึกษาคณะทันตแพทยศาสตร์ รูปแบบ <b>xx10810xxx@psu.ac.th</b>",true);return}
+    $("gate").hidden=true;$("acct").hidden=false;$("acctMail").textContent=u.email;$("admin").hidden=!isAdmin(u);
+    loadData()});
+}
+boot();
 (async()=>{try{if(window.claude&&claude.use){sample=await claude.use("sample");if(sample&&set)render()}}catch(e){sample=null}})();
 }
 
