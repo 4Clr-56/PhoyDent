@@ -51,6 +51,11 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid va
 .gate{max-width:520px;margin:0 auto 24px;padding:22px;border-radius:18px;background:var(--bg);color:var(--ink);border:1px solid var(--line);text-align:center}
 .gate p{color:var(--mute)}
 .gate .gnote{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:14px;line-height:1.55;text-align:left}
+.imgnote{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.imgnote summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.imgnote summary::before{content:"▸";margin-right:8px;color:var(--mute)}
+.imgnote[open] summary::before{content:"▾"}
+.imgnote p{margin:0 0 12px;line-height:1.6}
 .gate h3{margin:0 0 8px}.gate p{margin:6px 0 14px}
 .gatebtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--edge)!important;background:var(--soft)!important;color:var(--ink)!important;font:inherit;font-weight:600;cursor:pointer}
 button.gatebtn:disabled{opacity:.5;cursor:default}
@@ -118,7 +123,7 @@ header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4
   <button id="gateBtn" class="gatebtn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>เข้าสู่ระบบด้วย Google (อีเมล PSU)</span></button>
   <button id="gateOut" class="linkbtn" hidden>ออกจากระบบ / ใช้บัญชีอื่น</button>
   <p class="hint">ถ้าเปิดจาก LINE เว็บจะเด้งไปเปิดใน Safari/Chrome ให้อัตโนมัติ (Google ไม่อนุญาตให้ล็อกอินในเบราว์เซอร์ของแอป)</p>
-  <p class="gnote">หมายเหตุ: ไม่มีการแนบหน้าสไลด์ของอาจารย์ มีเพียงภาพประกอบบางส่วนจากสื่อการสอน และเรียบเรียงคำอธิบายบางส่วนใหม่แล้ว</p>
+  <p class="gnote">หมายเหตุ: มีภาพและสไลด์บางส่วนจากสื่อการสอน ใช้เพื่อการศึกษาภายในคณะเท่านั้น คำอธิบายบางส่วนเรียบเรียงใหม่แล้ว</p>
 </div>
 <div id="acct" class="acct" hidden><span id="acctMail"></span> · <button id="acctOut" class="linkbtn">ออกจากระบบ</button></div>
 <p id="loading" class="stat" style="margin:-10px 0 20px">กำลังโหลดคำถาม…</p><div class="sets" id="sets"></div><div id="admin" class="admin" hidden><h4>ผู้ดูแล: อัปโหลดข้อสอบขึ้น Firebase</h4><p class="hint">เลือกไฟล์ <code>subjects.json</code> และไฟล์วิชา (<code>665-212.json</code>, <code>665-213.json</code> …) พร้อมกัน แล้วกดอัปโหลด — ไฟล์ใหม่จะทับของเดิม</p><input type="file" id="admFiles" accept=".json,application/json" multiple><button id="admUp" class="gatebtn">อัปโหลด</button><p id="admMsg" class="stat"></p></div>
@@ -141,6 +146,7 @@ header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4
 <li>วิชา 665-212 กับ 665-213 แยกข้อมูลกันคนละวิชา ไม่ปนกัน</li>
 <li>ชุด Final CD (665-213) ใช้หัวข้อที่ไม่มีสไลด์ในชุดที่ส่งมา เฉลยจึงอิงหลักการมาตรฐาน ควรเทียบกับสไลด์อาจารย์อีกครั้ง</li><li>ในแต่ละชุดกดเลือกจัดกลุ่มเลขข้อตามสไลด์ แหล่งโพย (พิมพ์สด ตาราง เฟสบุ๊ค ลายมือ) หรือหัวข้อ และกด “ทำเฉพาะกลุ่มนี้” ได้</li><li>Quiz จาก lecture: มีทั้งปรนัยและข้อเขียน แยกตามสไลด์แต่ละเรื่อง</li>
 </ul>
+<div id="imgNote"></div>
 </div>
 </div>
 </main>
@@ -1040,10 +1046,11 @@ async function fbPutJSON(id,text){
   await FB.put(id,{parts,updated:new Date().toISOString(),size:text.length});
 }
 function isAdmin(u){return !!(u&&FBC&&FBC.admin&&u.email&&u.email.toLowerCase()===String(FBC.admin).toLowerCase())}
-function showGate(msg,signedIn){try{leaveQuiz()}catch(e){}set=null;subj=null;DATA=null;$("home").hidden=false;$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("gate").hidden=false;$("loading").hidden=true;$("acct").hidden=true;$("admin").hidden=true;$("sets").innerHTML="";$("tabWrap").hidden=true;
+function showGate(msg,signedIn){try{leaveQuiz()}catch(e){}set=null;subj=null;DATA=null;$("home").hidden=false;showImgNote(null);$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("gate").hidden=false;$("loading").hidden=true;$("acct").hidden=true;$("admin").hidden=true;$("sets").innerHTML="";$("tabWrap").hidden=true;
   $("heroH").textContent="โพยDent";$("heroP").textContent="";$("gateMsg").innerHTML=msg;$("gateBtn").hidden=!!signedIn;$("gateOut").hidden=!signedIn}
+function showImgNote(d){const L=d&&d.images,b=$("imgNote");if(!b)return;b.innerHTML=L&&L.length?`<h4>รูปที่ใช้ในเว็บ</h4>`+L.map(x=>`<details class="imgnote"><summary>${esc(x.s)} (${x.g.reduce((t,y)=>t+y.n,0)} รูป)</summary>${x.g.map(y=>`<p><b>${esc(y.h)}: ${y.n} รูป</b><br>${y.i.map(esc).join(" · ")}</p>`).join("")}</details>`).join(""):""}
 function loadData(){$("loading").hidden=false;$("loading").textContent="กำลังโหลดคำถาม…";
-  getJSON("data/subjects.json").then(d=>{DATA=d;$("loading").hidden=true;home()}).catch(e=>{$("loading").hidden=false;$("loading").textContent=FB?("โหลดข้อสอบไม่สำเร็จ: "+(e&&e.message||e)+" — ถ้าเพิ่งตั้งระบบ ผู้ดูแลต้องอัปโหลดข้อมูลก่อน"):"โหลดคำถามไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง"})}
+  getJSON("data/subjects.json").then(d=>{DATA=d;$("loading").hidden=true;showImgNote(d);home()}).catch(e=>{$("loading").hidden=false;$("loading").textContent=FB?("โหลดข้อสอบไม่สำเร็จ: "+(e&&e.message||e)+" — ถ้าเพิ่งตั้งระบบ ผู้ดูแลต้องอัปโหลดข้อมูลก่อน"):"โหลดคำถามไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง"})}
 async function boot(){
   if(!FBC){loadData();return}
   try{await fbInit()}catch(e){$("loading").textContent="โหลดระบบล็อกอินไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วรีเฟรช";return}
