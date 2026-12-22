@@ -1,0 +1,103 @@
+{
+ "site": "โพยDent",
+ "subjects": [
+  {
+   "id": "665-213",
+   "code": "665-213",
+   "name": "Complete Denture",
+   "year": 2,
+   "dept": "ทันตกรรมประดิษฐ์",
+   "file": "data/665-213.json",
+   "sets": [
+    {
+     "id": "mid-prosth1-w",
+     "title": "Mid_Prosth1",
+     "n": 63,
+     "kind": "recall"
+    },
+    {
+     "id": "middle-prosth-set",
+     "title": "โพย middle Prosthetic เซ็ตกินเอาตาย",
+     "n": 149,
+     "kind": "recall"
+    },
+    {
+     "id": "middle-short",
+     "title": "โพย Middle Prosthetic (อ่านนิดเดียว)",
+     "n": 80,
+     "kind": "recall"
+    },
+    {
+     "id": "midterm-prosth1",
+     "title": "Midterm prosth1",
+     "n": 52,
+     "kind": "recall"
+    },
+    {
+     "id": "final-cd",
+     "title": "โพย Final CD (ไฟล์ “-.pdf”)",
+     "n": 32,
+     "kind": "recall"
+    },
+    {
+     "id": "lec-1",
+     "title": "1. Patient Examination and Record",
+     "n": 43,
+     "kind": "lecture"
+    },
+    {
+     "id": "lec-2",
+     "title": "2. Anatomical landmarks",
+     "n": 48,
+     "kind": "lecture"
+    },
+    {
+     "id": "lec-3",
+     "title": "3. Retention, Stability, Support",
+     "n": 46,
+     "kind": "lecture"
+    },
+    {
+     "id": "lec-4",
+     "title": "4. Impression for Complete Denture",
+     "n": 79,
+     "kind": "lecture"
+    },
+    {
+     "id": "lec-5-w",
+     "title": "5. Baseplate and Occlusion rims",
+     "n": 31,
+     "kind": "lecture"
+    },
+    {
+     "id": "lec-6-w",
+     "title": "6. Jaw relation: VD and CR record",
+     "n": 30,
+     "kind": "lecture"
+    }
+   ]
+  },
+  {
+   "id": "665-212",
+   "code": "665-212",
+   "name": "Fundamentals Of Prosthodontics",
+   "year": 2,
+   "dept": "ทันตกรรมประดิษฐ์",
+   "file": "data/665-212.json",
+   "sets": [
+    {
+     "id": "fp-final-print",
+     "title": "FundProsth final (โพยพิมพ์)",
+     "n": 98,
+     "kind": "recall"
+    },
+    {
+     "id": "fp-funlor",
+     "title": "โพยฟันหลอ (รวมหลายรุ่น)",
+     "n": 146,
+     "kind": "recall"
+    }
+   ]
+  }
+ ]
+}
