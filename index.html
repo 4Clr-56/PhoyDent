@@ -51,11 +51,7 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid va
 .gate{max-width:520px;margin:0 auto 24px;padding:22px;border-radius:18px;background:var(--bg);color:var(--ink);border:1px solid var(--line);text-align:center}
 .gate p{color:var(--mute)}
 .gate .gnote{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:14px;line-height:1.55;text-align:left}
-.imgnote{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink)}
-.imgnote summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
-.imgnote summary::before{content:"▸";margin-right:8px;color:var(--mute)}
-.imgnote[open] summary::before{content:"▾"}
-.imgnote p{margin:0 0 12px;line-height:1.6}
+.pdflink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin:4px 0 16px;border:1.5px solid var(--edge);border-radius:14px;background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none}
 .gate h3{margin:0 0 8px}.gate p{margin:6px 0 14px}
 .gatebtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--edge)!important;background:var(--soft)!important;color:var(--ink)!important;font:inherit;font-weight:600;cursor:pointer}
 button.gatebtn:disabled{opacity:.5;cursor:default}
@@ -1048,7 +1044,7 @@ async function fbPutJSON(id,text){
 function isAdmin(u){return !!(u&&FBC&&FBC.admin&&u.email&&u.email.toLowerCase()===String(FBC.admin).toLowerCase())}
 function showGate(msg,signedIn){try{leaveQuiz()}catch(e){}set=null;subj=null;DATA=null;$("home").hidden=false;showImgNote(null);$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("gate").hidden=false;$("loading").hidden=true;$("acct").hidden=true;$("admin").hidden=true;$("sets").innerHTML="";$("tabWrap").hidden=true;
   $("heroH").textContent="โพยDent";$("heroP").textContent="";$("gateMsg").innerHTML=msg;$("gateBtn").hidden=!!signedIn;$("gateOut").hidden=!signedIn}
-function showImgNote(d){const L=d&&d.images,b=$("imgNote");if(!b)return;b.innerHTML=L&&L.length?`<h4>รูปที่ใช้ในเว็บ</h4>`+L.map(x=>`<details class="imgnote"><summary>${esc(x.s)} (${x.g.reduce((t,y)=>t+y.n,0)} รูป)</summary>${x.g.map(y=>`<p><b>${esc(y.h)}: ${y.n} รูป</b><br>${y.i.map(esc).join(" · ")}</p>`).join("")}</details>`).join(""):""}
+function showImgNote(d){const P=d&&d.imagesPdf,b=$("imgNote");if(!b)return;b.innerHTML=P&&/^[\w\-]+\.pdf$/.test(P.file)?`<h4>รูปที่ใช้ในเว็บ</h4><p>รวมรูปทั้งหมดที่ใช้ในเว็บ ${+P.n} รูป แยกตามวิชาและหมวด</p><a class="pdflink" href="${esc(P.file)}?n=${+P.n}" target="_blank" rel="noopener">เปิดดูรูปทั้งหมด (PDF)</a>`:""}
 function loadData(){$("loading").hidden=false;$("loading").textContent="กำลังโหลดคำถาม…";
   getJSON("data/subjects.json").then(d=>{DATA=d;$("loading").hidden=true;showImgNote(d);home()}).catch(e=>{$("loading").hidden=false;$("loading").textContent=FB?("โหลดข้อสอบไม่สำเร็จ: "+(e&&e.message||e)+" — ถ้าเพิ่งตั้งระบบ ผู้ดูแลต้องอัปโหลดข้อมูลก่อน"):"โหลดคำถามไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง"})}
 async function boot(){
