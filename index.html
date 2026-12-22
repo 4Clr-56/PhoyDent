@@ -709,7 +709,7 @@ function home(){
 }
 $("tabRecall").onclick=()=>{tab="recall";store.set("tab",tab);home()};
 $("tabLec").onclick=()=>{tab="lec";store.set("tab",tab);home()};
-$("sets").addEventListener("click",e=>{const sb=e.target.closest("[data-subj]");if(sb){subj=sb.dataset.subj;home();return}const b=e.target.closest("[data-id]");if(b)open(allSets().find(s=>s.id===b.dataset.id))});
+$("sets").addEventListener("click",e=>{const sb=e.target.closest("[data-subj]");if(sb){subj=sb.dataset.subj;home();return}const b=e.target.closest("[data-id]");if(b)openSet(allSets().find(s=>s.id===b.dataset.id))});
 $("homeBtn").onclick=()=>{if(!set&&$("quiz").hidden&&$("sum").hidden)subj=null;home()};
 
 // ---------- grouping
@@ -722,7 +722,7 @@ function groups(){
 
 // ---------- quiz
 let pending=null,sheetOpen=false,askOpen=false,soundOn=store.get("sound")!==false,actx=null;
-function open(s){if(!s)return;set=s;st=load(s);cur=st.cur||0;filter=null;filterName="";pending=null;sheetOpen=false;combo=st.streak||0;
+function openSet(s){if(!s)return;set=s;st=load(s);cur=st.cur||0;filter=null;filterName="";pending=null;sheetOpen=false;combo=st.streak||0;
   $("home").hidden=true;$("sum").hidden=true;$("quiz").hidden=false;document.body.classList.add("inquiz");
   const SS=subjOf(s);$("topTitle").textContent=(SS?SS.code+" · ":"")+s.title;$("qTitle").textContent=(SS?SS.code+" · ":"")+s.title;$("qFile").textContent=(s.lecture?"Lecture: ":"ไฟล์โพย: ")+s.file;render();window.scrollTo(0,0)}
 function leaveQuiz(){document.body.classList.remove("inquiz");closeNav();$("sheet").hidden=true}
@@ -840,8 +840,8 @@ function xBtnHtml(q){if(!q.xk||!set.xq||set.isExtra)return"";const n=set.xq.filt
 function xBarHtml(){const back=xsave?`ข้อ ${xsave.cur+1}`:"";
   return `<div class="xbar"><div class="xbar-t"><b>ข้อเพิ่มเติมนอกโพย</b><span>อ้างอิงเนื้อหาจากสไลด์ · แยกคะแนนจากโพย</span></div><button class="xback" id="xBack">↩ กลับไปข้อหน้าโพยเดิม${back?" ("+back+")":""}</button></div>`}
 function enterExtra(xk){const base=set;xsave={set:base,cur,filter,filterName,combo};save();closeNav();
-  open({id:base.id+"-x-"+xk,title:"เพิ่มเติมนอกโพย · "+XK_NAME[xk],file:base.file,final:true,isExtra:true,base,xk,qs:base.xq.filter(q=>q.xk===xk)})}
-function exitExtra(){if(!xsave){leaveQuiz();home();return}const s=xsave;xsave=null;save();open(s.set);cur=s.cur;filter=s.filter;filterName=s.filterName;combo=s.combo;pending=null;sheetOpen=false;render();window.scrollTo(0,0)}
+  openSet({id:base.id+"-x-"+xk,title:"เพิ่มเติมนอกโพย · "+XK_NAME[xk],file:base.file,final:true,isExtra:true,base,xk,qs:base.xq.filter(q=>q.xk===xk)})}
+function exitExtra(){if(!xsave){leaveQuiz();home();return}const s=xsave;xsave=null;save();openSet(s.set);cur=s.cur;filter=s.filter;filterName=s.filterName;combo=s.combo;pending=null;sheetOpen=false;render();window.scrollTo(0,0)}
 function step(d){const L=idxList();let p=L.indexOf(cur);if(p<0){/* ข้อปัจจุบันอยู่นอกโหมดกรอง → ไปข้อในโหมดที่ใกล้ที่สุดตามทิศ */const nx=d>0?L.find(i=>i>cur):[...L].reverse().find(i=>i<cur);if(nx!=null){cur=nx;pending=null;sheetOpen=false;render();window.scrollTo(0,0);return}if(d<0)return;p=L.length-1}if(d>0&&p>=L.length-1){if(set.isExtra){toast("ทำข้อเพิ่มเติมครบแล้ว — กลับไปข้อหน้าโพยเดิม");exitExtra();return}summary();return}const n=L[p+d];if(n!=null){cur=n;pending=null;sheetOpen=false;render();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 $("prevBtn").onclick=()=>step(-1);$("prevBtn2").onclick=()=>step(-1);$("nextBtn").onclick=()=>step(1);$("skipBtn").onclick=()=>step(1);
 document.addEventListener("keydown",e=>{if($("quiz").hidden||e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;
