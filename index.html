@@ -674,6 +674,15 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 #rpNm{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 .rpf .hint,.rpa .hint{margin:0}.rpf .cta{flex:none}
 .rpa{display:grid;gap:8px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--edge)}
+.rpi.top{box-shadow:inset 0 0 0 2px #b3202c}
+.rptop{display:inline-block;margin:2px 0 2px;padding:1px 10px;border-radius:99px;background:#b3202c;color:#fff;font-size:12.5px;font-weight:700}
+.rp-act{display:flex;gap:6px;margin:6px 0 0 -6px}.rp-act button,.rp-r2,.rp-more{min-height:44px!important;padding:0 10px!important;border:0!important;border-radius:99px!important;background:none!important;box-shadow:none!important;color:var(--mute);font-size:14px;font-weight:700}
+.rp-act button{display:inline-flex;align-items:center;gap:6px}.rp-act button[aria-pressed=true]{color:var(--main);background:var(--tint)!important}
+.rp-more{color:var(--main);margin-left:-8px}.rp-more::before{content:"▸ "}.rp-more[aria-expanded=true]::before{content:"▾ "}
+.rpr{list-style:none;margin:2px 0 4px 6px;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:4px}.rpr p{font-size:15px}.rp-r2{margin-left:-10px}
+.rpat{color:var(--main);font-weight:700}
+.rp-re{margin-top:8px;padding-top:12px}.rp-re textarea{min-height:68px}.rp-go{display:flex;gap:10px;align-items:center}.rp-go .cta{flex:1}
+.rp-new{width:100%;margin-top:14px;min-height:48px}
 .rpqueue{margin:0 0 20px;background:var(--bg);border-radius:20px;box-shadow:var(--shadow);padding:6px 16px}
 .rpq-h{display:flex;align-items:center;gap:10px;width:100%;min-height:52px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--ink);text-align:left;font-size:16px;font-weight:700}
 .rpq-h b{margin-left:auto;padding:2px 12px;border-radius:99px;background:var(--soft);color:var(--mute);font-size:14px}.rpq-h b.on{background:#b3202c;color:#fff}
@@ -1191,12 +1200,14 @@ function attInfo(){const a=atts();const n=Object.values(a).reduce((s,x)=>s+x.len
 attInfo();
 
 // ---------- รีพอร์ตข้อที่อาจผิด + ความคิดเห็น (Firestore: reports, comments, owners)
-const RP={list:[],at:0,state:"idle",cm:[],cmState:"",kind:"r",draft:"",busy:false,arm:"",open:false,ref:null,qopen:false};
+const RP={list:[],at:0,state:"idle",cm:[],cmState:"",my:[],re:null,form:false,shut:{},lock:{},draft:"",busy:false,arm:"",open:false,ref:null,qopen:false};
 const rpLocal={
   async list(){return(store.get("rp-r")||[]).filter(x=>x.status==="open")},
   async comments(qids){return(store.get("rp-c")||[]).filter(x=>x.status==="open"&&qids.includes(x.qid))},
   async add(kind,d){const k=kind==="r"?"rp-r":"rp-c",a=store.get(k)||[],id="L"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.push({...d,id,status:"open",at:Date.now()});store.set(k,a);return id},
   async remove(kind,id){const k=kind==="r"?"rp-r":"rp-c";store.set(k,(store.get(k)||[]).filter(x=>x.id!==id))},
+  async agreed(){return store.get("rp-ag")||[]},
+  async agree(id,on){const a=store.get("rp-r")||[],r=a.find(x=>x.id===id);if(!r)return;r.n=Math.max(0,(r.n||0)+(on?1:-1));store.set("rp-r",a);const m=(store.get("rp-ag")||[]).filter(x=>x!==id);if(on)m.push(id);store.set("rp-ag",m)},
   async finish(ids,qids){store.set("rp-r",(store.get("rp-r")||[]).filter(x=>!ids.includes(x.id)));store.set("rp-c",(store.get("rp-c")||[]).filter(x=>!qids.includes(x.qid)))}
 };
 function rpBack(){return FBC?(FB&&FB.rp)||null:rpLocal}
@@ -1213,35 +1224,55 @@ async function rpLoad(force){const B=rpBack();if(!B||(!force&&Date.now()-RP.at<1
 const RP_FLAG='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>';
 function rpBtn(){const n=rpOf(set,cur).length;return `<button class="rpbtn${n?" on":""}" data-rp="1" aria-label="${n?`มีรีพอร์ต ${n} รายการ เปิดอ่าน`:"รีพอร์ตว่าข้อนี้อาจผิด"}">${RP_FLAG}<span>รีพอร์ต${n?` <b>${n}</b>`:""}</span></button>`}
 function rpLine(){const n=rpOf(set,cur).length;return n?`<button class="rpline" data-rp="1">ข้อนี้อาจผิดพลาด มีคนรีพอร์ต ${n} รายการ <u>อ่านและแสดงความคิดเห็น</u></button>`:""}
-function rpShow(){if(!set)return;navReturn=document.activeElement;RP.open=true;RP.ref={s:set,i:cur};RP.draft="";RP.arm="";RP.cm=[];RP.kind=rpOf(set,cur).length?"c":"r";$("rpScrim").hidden=false;$("rpPanel").hidden=false;rpDraw();$("rpX").focus();rpComments();rpLoad(true).then(()=>{if(RP.open)rpDraw()})}
+function rpShow(){if(!set)return;navReturn=document.activeElement;RP.open=true;RP.ref={s:set,i:cur};RP.draft="";RP.arm="";RP.cm=[];RP.re=null;RP.shut={};RP.form=!rpOf(set,cur).length;$("rpScrim").hidden=false;$("rpPanel").hidden=false;rpDraw();$("rpX").focus();rpComments();rpLoad(true).then(()=>{if(RP.open)rpDraw()})}
 function rpHide(){RP.open=false;$("rpScrim").hidden=true;$("rpPanel").hidden=true;if(navReturn&&navReturn.isConnected&&navReturn.focus)navReturn.focus()}
 function rpQids(){const{s,i}=RP.ref;return[...new Set([rpKey(s,s.qs[i]),...rpOf(s,i).map(r=>r.qid)])].slice(0,10)}
-async function rpComments(){const B=rpBack();if(!B)return;const ref=RP.ref;RP.cmState="load";try{const c=await B.comments(rpQids());if(RP.ref!==ref)return;RP.cm=c.sort((a,b)=>a.at-b.at);RP.cmState=""}catch(e){RP.cmState=rpErr(e)}if(RP.open)rpDraw()}
-function rpItem(x,kind){const mine=(store.get("rp-mine")||[]).includes(x.id);return `<li class="rpi ${kind}"><div class="rpi-h"><b>${esc(x.name)}</b><span>${esc(rpWhen(x.at))}</span>${mine||rpAdmin()?`<button class="rpdel" data-rpdel="${esc(x.id)}" data-k="${kind}">${RP.arm===x.id?"ยืนยันลบ":"ลบ"}</button>`:""}</div><p>${esc(x.text)}</p></li>`}
-function rpDraw(){const{s,i}=RP.ref,q=s.qs[i],L=rpOf(s,i).slice().sort((a,b)=>a.at-b.at),nm=store.get("rp-name")||{},ta=document.activeElement&&document.activeElement.id==="rpText",hasR=L.length>0;if(!hasR)RP.kind="r";
-  const pos=ta?$("rpText").selectionStart:0,nf=document.activeElement&&document.activeElement.id==="rpNm";
-  $("rpTitle").textContent=`ข้อ ${i+1} · รีพอร์ต ${L.length}`;
-  $("rpBody").innerHTML=`<p class="rpq">${esc(q.q.slice(0,160))}${q.q.length>160?"…":""}</p>${FBC?"":`<p class="note">โหมดตัวอย่าง: รีพอร์ตเก็บในเครื่องนี้เท่านั้น คนอื่นไม่เห็น</p>`}${RP.state==="err"?`<p class="note">${esc(RP.err)}</p>`:""}`+
-   (hasR?`<h4>รีพอร์ต</h4><ul class="rpl">${L.map(x=>rpItem(x,"r")).join("")}</ul><h4>ความคิดเห็น${RP.cm.length?" "+RP.cm.length:""}</h4>${RP.cmState==="load"?`<p class="hint">กำลังโหลด…</p>`:RP.cmState?`<p class="note">${esc(RP.cmState)}</p>`:RP.cm.length?`<ul class="rpl">${RP.cm.map(x=>rpItem(x,"c")).join("")}</ul>`:`<p class="hint">ยังไม่มีความคิดเห็น</p>`}`:`<p class="hint">ยังไม่มีใครรีพอร์ตข้อนี้</p>`)+
-   `<div class="rpf">${hasR?`<div class="seg" role="group" aria-label="ประเภท"><button data-rpk="c" aria-pressed="${RP.kind==="c"}">แสดงความคิดเห็น</button><button data-rpk="r" aria-pressed="${RP.kind==="r"}">รีพอร์ตเพิ่ม</button></div>`:""}
-   <label for="rpText">${RP.kind==="r"?"ข้อนี้ผิดอย่างไร":"ความคิดเห็นของคุณ"}</label><textarea id="rpText" maxlength="1000" rows="3" placeholder="${RP.kind==="r"?"เช่น สไลด์หน้า … เขียนว่า … คำตอบควรเป็น …":"เห็นด้วยหรือไม่ เพราะอะไร"}">${esc(RP.draft)}</textarea>
+async function rpComments(){const B=rpBack();if(!B)return;const ref=RP.ref;RP.cmState="load";try{const[c,m]=await Promise.all([B.comments(rpQids()),B.agreed?B.agreed().catch(()=>RP.my):RP.my]);if(RP.ref!==ref)return;RP.my=m;RP.cm=c.sort((a,b)=>a.at-b.at);RP.cmState=""}catch(e){RP.cmState=rpErr(e)}if(RP.open)rpDraw()}
+const rpRank=(a,b)=>(b.n||0)-(a.n||0)||a.at-b.at;
+function rpDelBtn(x,kind){return(store.get("rp-mine")||[]).includes(x.id)||rpAdmin()?`<button class="rpdel" data-rpdel="${esc(x.id)}" data-k="${kind}">${RP.arm===x.id?"ยืนยันลบ":"ลบ"}</button>`:""}
+function rpForm(kind){const nm=store.get("rp-name")||{},re=RP.re;return `<div class="rpf ${kind==="c"?"rp-re":""}"><label for="rpText">${kind==="r"?"ข้อนี้ผิดอย่างไร":"ตอบกลับ "+esc(re.to||"")}</label><textarea id="rpText" maxlength="1000" rows="${kind==="r"?3:2}" placeholder="${kind==="r"?"เช่น สไลด์หน้า … เขียนว่า … คำตอบควรเป็น …":"เห็นด้วยหรือไม่ เพราะอะไร"}">${esc(RP.draft)}</textarea>
    <div class="rpn"><span>ชื่อที่แสดง</span><div class="seg" role="group" aria-label="ชื่อที่แสดง"><button data-rpn="0" aria-pressed="${!nm.own}">Anonymous</button><button data-rpn="1" aria-pressed="${!!nm.own}">ตั้งชื่อเอง</button></div></div>
    ${nm.own?`<input id="rpNm" maxlength="30" aria-label="ชื่อที่แสดง" placeholder="เว้นว่าง = Anonymous" value="${esc(nm.name||"")}">`:""}
-   <p class="hint">เพื่อนเห็นแค่ชื่อที่เลือก ระบบเก็บรหัสบัญชีไว้ให้ผู้ดูแลตรวจสอบได้ ไม่ต้องใส่ชื่อจริงของอาจารย์หรือเพื่อน</p>
-   <button class="cta" id="rpSend" ${RP.busy?"disabled":""}>${RP.busy?"กำลังส่ง…":RP.kind==="r"?"ส่งรีพอร์ต":"ส่งความคิดเห็น"}</button></div>`+
-   (hasR&&rpAdmin()?`<div class="rpa"><button data-rpfin="1">${RP.arm==="fin"?"แตะอีกครั้งเพื่อยืนยัน":"แก้ไขแล้ว ปิดรีพอร์ตข้อนี้"}</button><p class="hint">เห็นเฉพาะผู้ดูแล ปิดแล้วตัวเลขรีพอร์ตและความคิดเห็นของข้อนี้จะหายไปจากทุกคน</p></div>`:"");
-  if(ta){const t=$("rpText");t.focus();try{t.setSelectionRange(pos,pos)}catch(e){}}else if(nf&&$("rpNm"))$("rpNm").focus()}
-async function rpSend(){const B=rpBack(),text=RP.draft.trim();if(RP.busy)return;if(!text){toast("พิมพ์รายละเอียดก่อนส่ง");$("rpText").focus();return}if(!B){toast("เชื่อมต่อไม่สำเร็จ");return}
-  const{s,i}=RP.ref,q=s.qs[i],S=subjOf(s)||{},kind=RP.kind,L=rpOf(s,i),qid=rpKey(s,q),d={qid:kind==="c"&&L[0]&&!L.some(r=>r.qid===qid)?L[0].qid:qid,text:text.slice(0,1000),name:rpName()};
+   ${kind==="r"?`<p class="hint">เพื่อนเห็นแค่ชื่อที่เลือก ระบบเก็บรหัสบัญชีไว้ให้ผู้ดูแลตรวจสอบได้ ไม่ต้องใส่ชื่อจริงของอาจารย์หรือเพื่อน</p>`:""}
+   <div class="rp-go">${kind==="c"||rpOf(RP.ref.s,RP.ref.i).length?`<button data-rpcancel="1">ยกเลิก</button>`:""}<button class="cta" id="rpSend" ${RP.busy?"disabled":""}>${RP.busy?"กำลังส่ง…":kind==="r"?"ส่งรีพอร์ต":"ตอบกลับ"}</button></div></div>`}
+function rpThread(x,k,first){const R=RP.cm.filter(c=>c.rid===x.id||(!c.rid&&x.id===first)),on=RP.my.includes(x.id),n=x.n||0,shut=RP.shut[x.id]??R.length>3;
+  return `<li class="rpi r${k===0&&n?" top":""}" data-rid="${esc(x.id)}">${k===0&&n?`<span class="rptop">Top report</span>`:""}<div class="rpi-h"><b>${esc(x.name)}</b><span>${esc(rpWhen(x.at))}</span>${rpDelBtn(x,"r")}</div><p>${esc(x.text)}</p>
+   <div class="rp-act"><button data-rpag="${esc(x.id)}" aria-pressed="${on}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 11l4-8c1.700 0 3 1.300 3 3v4h5.500a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 18.300 21H7zM3 11h4v10H3z"/></svg>เห็นด้วย${n?` <b>${n}</b>`:""}</button><button data-rpre2="${esc(x.id)}" data-to="${esc(x.name)}">ตอบกลับ</button></div>`+
+   (R.length?`<button class="rp-more" data-rpshut="${esc(x.id)}" aria-expanded="${!shut}">${shut?"ดู":"ซ่อน"}การตอบกลับ ${R.length} รายการ</button>`:"")+
+   (R.length&&!shut?`<ul class="rpr">${R.map(c=>`<li><div class="rpi-h"><b>${esc(c.name)}</b><span>${esc(rpWhen(c.at))}</span>${rpDelBtn(c,"c")}</div><p>${c.to?`<span class="rpat">@${esc(c.to)}</span> `:""}${esc(c.text)}</p><button class="rp-r2" data-rpre2="${esc(x.id)}" data-to="${esc(c.name)}" data-at="1">ตอบกลับ</button></li>`).join("")}</ul>`:"")+
+   (RP.re&&RP.re.rid===x.id?rpForm("c"):"")+`</li>`}
+function rpDraw(flip){const{s,i}=RP.ref,q=s.qs[i],L=rpOf(s,i).slice().sort(rpRank),act=document.activeElement,keep=act&&(act.id==="rpText"||act.id==="rpNm")?[act.id,act.selectionStart]:null,box=$("rpPanel").querySelector(".rp-in"),sc=box.scrollTop,was={};
+  if(flip)$("rpBody").querySelectorAll("[data-rid]").forEach(e=>{was[e.dataset.rid]=e.getBoundingClientRect().top});
+  if(!L.length){RP.form=true;RP.re=null}const first=L.length?L.slice().sort((a,b)=>a.at-b.at)[0].id:"";
+  $("rpTitle").textContent=`ข้อ ${i+1} · รีพอร์ต ${L.length}`;
+  $("rpBody").innerHTML=`<p class="rpq">${esc(q.q.slice(0,160))}${q.q.length>160?"…":""}</p>${FBC?"":`<p class="note">โหมดตัวอย่าง: รีพอร์ตเก็บในเครื่องนี้เท่านั้น คนอื่นไม่เห็น</p>`}${RP.state==="err"?`<p class="note">${esc(RP.err)}</p>`:""}${RP.cmState&&RP.cmState!=="load"?`<p class="note">${esc(RP.cmState)}</p>`:""}`+
+   (L.length?`<ul class="rpl">${L.map((x,k)=>rpThread(x,k,first)).join("")}</ul>`:`<p class="hint">ยังไม่มีใครรีพอร์ตข้อนี้</p>`)+
+   (RP.form?rpForm("r"):`<button class="rp-new" data-rpnew="1">รีพอร์ตปัญหาอื่นของข้อนี้</button>`)+
+   (L.length&&rpAdmin()?`<div class="rpa"><button data-rpfin="1">${RP.arm==="fin"?"แตะอีกครั้งเพื่อยืนยัน":"แก้ไขแล้ว ปิดรีพอร์ตข้อนี้"}</button><p class="hint">เห็นเฉพาะผู้ดูแล ปิดแล้วตัวเลขรีพอร์ตและความคิดเห็นของข้อนี้จะหายไปจากทุกคน</p></div>`:"");
+  box.scrollTop=sc;
+  if(keep&&$(keep[0])){const t=$(keep[0]);t.focus({preventScroll:true});try{t.setSelectionRange(keep[1],keep[1])}catch(e){}}
+  if(flip&&!matchMedia("(prefers-reduced-motion: reduce)").matches)$("rpBody").querySelectorAll("[data-rid]").forEach(e=>{const d=was[e.dataset.rid]-e.getBoundingClientRect().top;if(d&&e.animate)e.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.2,1)"})})}
+function rpReply(rid,to,at){RP.re={rid,to,at};RP.form=false;RP.draft="";RP.shut[rid]=false;rpDraw();const t=$("rpText");if(t){t.focus({preventScroll:true});t.closest(".rpf").scrollIntoView({block:"nearest"})}}
+async function rpAgree(id){const r=RP.list.find(x=>x.id===id),B=rpBack();if(!r||RP.lock[id]||!B||!B.agree)return;RP.lock[id]=1;const on=!RP.my.includes(id),put=v=>{r.n=Math.max(0,(r.n||0)+(v?1:-1));RP.my=v?[...RP.my,id]:RP.my.filter(x=>x!==id)};
+  const top=()=>rpOf(RP.ref.s,RP.ref.i).slice().sort(rpRank)[0],t0=top();put(on);const t1=top();rpDraw(true);if(on&&t1&&t1.id===id&&t0.id!==id){toast("ขึ้นเป็น Top report แล้ว");$("rpBody").querySelector("[data-rid]").scrollIntoView({block:"center",behavior:"smooth"})}
+  const nb=[...$("rpBody").querySelectorAll("[data-rpag]")].find(b=>b.dataset.rpag===id);if(nb)nb.focus({preventScroll:true});
+  try{await B.agree(id,on)}catch(e){put(!on);if(RP.open)rpDraw(true);toast(rpErr(e))}delete RP.lock[id];rpQueue()}
+async function rpSend(){const B=rpBack(),text=RP.draft.trim();if(RP.busy)return;const kind=RP.re?"c":"r";if(!text){toast("พิมพ์รายละเอียดก่อนส่ง");$("rpText").focus();return}if(!B){toast("เชื่อมต่อไม่สำเร็จ");return}
+  const{s,i}=RP.ref,q=s.qs[i],S=subjOf(s)||{},d={qid:rpKey(s,q),text:text.slice(0,1000),name:rpName()};
   if(kind==="r")Object.assign(d,{subj:S.id||"",sid:s.isExtra?s.base.id:s.id,xk:s.isExtra?s.xk:"",qi:i,st:String((s.isExtra?s.base:s).title).slice(0,120),q:q.q.slice(0,200)});
+  else{const p=RP.list.find(x=>x.id===RP.re.rid);if(p)d.qid=p.qid;d.rid=RP.re.rid;if(RP.re.at)d.to=String(RP.re.to).slice(0,30)}
   RP.busy=true;rpDraw();
-  try{const id=await B.add(kind,d);store.set("rp-mine",[...(store.get("rp-mine")||[]),id].slice(-300));RP.draft="";RP.busy=false;toast(kind==="r"?"ส่งรีพอร์ตแล้ว ขอบคุณ":"ส่งความคิดเห็นแล้ว");if(kind==="r"){await rpLoad(true);RP.kind="c"}await rpComments()}
+  try{const id=await B.add(kind,d);store.set("rp-mine",[...(store.get("rp-mine")||[]),id].slice(-300));RP.draft="";RP.busy=false;RP.re=null;RP.form=false;toast(kind==="r"?"ส่งรีพอร์ตแล้ว ขอบคุณ":"ตอบกลับแล้ว");if(kind==="r")await rpLoad(true);await rpComments()}
   catch(e){RP.busy=false;toast(rpErr(e))}
   if(RP.open)rpDraw()}
 async function rpDel(id,k){if(RP.arm!==id){RP.arm=id;rpDraw();return}RP.arm="";try{await rpBack().remove(k,id);toast("ลบแล้ว");if(k==="r")await rpLoad(true);await rpComments()}catch(e){toast(rpErr(e))}if(RP.open)rpDraw()}
 async function rpFinish(rs,qids){try{await rpBack().finish(rs.map(r=>r.id),qids);toast("ปิดรีพอร์ตแล้ว");RP.arm="";await rpLoad(true);return true}catch(e){toast(rpErr(e));return false}}
 $("rpPanel").addEventListener("click",async e=>{const t=e.target;if(t.closest("#rpX")){rpHide();return}if(t.closest("#rpSend")){rpSend();return}
-  let b=t.closest("[data-rpk]");if(b){RP.kind=b.dataset.rpk;rpDraw();return}
+  let b=t.closest("[data-rpag]");if(b){rpAgree(b.dataset.rpag);return}
+  b=t.closest("[data-rpre2]");if(b){rpReply(b.dataset.rpre2,b.dataset.to,!!b.dataset.at);return}
+  b=t.closest("[data-rpshut]");if(b){RP.shut[b.dataset.rpshut]=b.getAttribute("aria-expanded")==="true";rpDraw();return}
+  if(t.closest("[data-rpcancel]")){RP.re=null;RP.form=false;RP.draft="";rpDraw();return}
+  if(t.closest("[data-rpnew]")){RP.re=null;RP.form=true;RP.draft="";rpDraw();const x=$("rpText");x.focus({preventScroll:true});x.closest(".rpf").scrollIntoView({block:"nearest"});return}
   b=t.closest("[data-rpn]");if(b){store.set("rp-name",{...(store.get("rp-name")||{}),own:b.dataset.rpn==="1"});rpDraw();if($("rpNm"))$("rpNm").focus();return}
   b=t.closest("[data-rpdel]");if(b){rpDel(b.dataset.rpdel,b.dataset.k);return}
   if(t.closest("[data-rpfin]")){if(RP.arm!=="fin"){RP.arm="fin";rpDraw();return}const{s,i}=RP.ref;if(await rpFinish(rpOf(s,i),rpQids()))rpHide()}});
@@ -1249,15 +1280,15 @@ $("rpPanel").addEventListener("input",e=>{if(e.target.id==="rpText")RP.draft=e.t
 $("rpScrim").onclick=rpHide;
 document.addEventListener("keydown",e=>{if(RP.open&&e.key==="Escape"){rpHide();e.stopPropagation()}},true);
 // ช่องคัดกรอง (เฉพาะผู้ดูแล)
-function rpGroups(){const m=new Map();RP.list.forEach(r=>{const k=r.sid+"|"+(r.xk||"")+"|"+r.qid;if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return[...m.entries()].map(([k,rs])=>({k,rs:rs.sort((a,b)=>b.at-a.at)})).sort((a,b)=>b.rs[0].at-a.rs[0].at)}
+function rpGroups(){const m=new Map();RP.list.forEach(r=>{const k=r.sid+"|"+(r.xk||"")+"|"+r.qid;if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return[...m.entries()].map(([k,rs])=>({k,rs:rs.sort(rpRank),t:Math.max(...rs.map(r=>r.at))})).sort((a,b)=>b.t-a.t)}
 function rpQueue(){const b=$("rpQueue");if(!b)return;if(!DATA||!rpAdmin()){b.hidden=true;b.innerHTML="";return}const G=rpGroups();b.hidden=false;
-  b.innerHTML=`<button class="rpq-h" id="rpqT" aria-expanded="${RP.qopen}">${RP_FLAG}<span>ช่องคัดกรองรีพอร์ต</span><b class="${G.length?"on":""}">${G.length} ข้อ</b></button>`+(RP.qopen?(RP.state==="err"?`<p class="note">${esc(RP.err)}</p>`:"")+(G.length?`<ul class="rpq-l">${G.map(g=>{const r=g.rs[0];return `<li><button class="rpq-go" data-rpgo="${esc(g.k)}"><span class="rpq-m">${esc(r.subj)} · ${esc(r.st)}${r.xk?" · นอกโพย":""} · ข้อ ${r.qi+1}<em>${g.rs.length}</em></span><strong>${esc(r.q)}</strong><span>${esc(r.name)}: ${esc(r.text.slice(0,140))}</span></button></li>`}).join("")}</ul>`:RP.state==="err"?"":`<p class="hint">ไม่มีข้อที่ถูกรีพอร์ต</p>`)+`<div class="rpq-b"><button data-rpre="1">โหลดใหม่</button>${G.length?`<button data-rpcp="1">คัดลอกทั้งหมด</button>`:""}</div>`:"")}
+  b.innerHTML=`<button class="rpq-h" id="rpqT" aria-expanded="${RP.qopen}">${RP_FLAG}<span>ช่องคัดกรองรีพอร์ต</span><b class="${G.length?"on":""}">${G.length} ข้อ</b></button>`+(RP.qopen?(RP.state==="err"?`<p class="note">${esc(RP.err)}</p>`:"")+(G.length?`<ul class="rpq-l">${G.map(g=>{const r=g.rs[0];return `<li><button class="rpq-go" data-rpgo="${esc(g.k)}"><span class="rpq-m">${esc(r.subj)} · ${esc(r.st)}${r.xk?" · นอกโพย":""} · ข้อ ${r.qi+1}<em>${g.rs.length}</em></span><strong>${esc(r.q)}</strong><span>${r.n?`เห็นด้วย ${r.n} · `:""}${esc(r.name)}: ${esc(r.text.slice(0,140))}</span></button></li>`}).join("")}</ul>`:RP.state==="err"?"":`<p class="hint">ไม่มีข้อที่ถูกรีพอร์ต</p>`)+`<div class="rpq-b"><button data-rpre="1">โหลดใหม่</button>${G.length?`<button data-rpcp="1">คัดลอกทั้งหมด</button>`:""}</div>`:"")}
 async function rpGo(k){const g=rpGroups().find(x=>x.k===k);if(!g)return;const r=g.rs[0],S=DATA.subjects.find(x=>x.id===r.subj);if(!S){toast("ไม่พบวิชานี้");return}
   try{await ensureLoaded(S)}catch(e){toast("โหลดวิชานี้ไม่สำเร็จ");return}
   const s=[...S.recall,...S.lectures].find(x=>x.id===r.sid);if(!s){toast("ไม่พบชุดนี้แล้ว");return}
   subj=S.id;openSet(s);if(r.xk&&s.xq)enterExtra(r.xk);let i=set.qs.findIndex(q=>rpKey(set,q)===r.qid);if(i<0)i=Math.min(r.qi,set.qs.length-1);cur=i;pending=null;sheetOpen=false;render();window.scrollTo(0,0)}
 $("rpQueue").addEventListener("click",e=>{const t=e.target;if(t.closest("#rpqT")){RP.qopen=!RP.qopen;rpQueue();if(RP.qopen)rpLoad(true);return}const g=t.closest("[data-rpgo]");if(g){rpGo(g.dataset.rpgo);return}if(t.closest("[data-rpre]")){rpLoad(true).then(()=>toast("โหลดแล้ว"));return}
-  if(t.closest("[data-rpcp]")){copyText(rpGroups().map(x=>{const r=x.rs[0];return `[${r.subj} · ${r.st}${r.xk?" · นอกโพย":""} · ข้อ ${r.qi+1}] ${r.q}\n`+x.rs.map(y=>`- ${y.name}: ${y.text}`).join("\n")}).join("\n\n"));toast("คัดลอกรีพอร์ตทั้งหมดแล้ว")}});
+  if(t.closest("[data-rpcp]")){copyText(rpGroups().map(x=>{const r=x.rs[0];return `[${r.subj} · ${r.st}${r.xk?" · นอกโพย":""} · ข้อ ${r.qi+1}] ${r.q}\n`+x.rs.map(y=>`- ${y.name}${y.n?` (เห็นด้วย ${y.n})`:""}: ${y.text}`).join("\n")}).join("\n\n"));toast("คัดลอกรีพอร์ตทั้งหมดแล้ว")}});
 
 // ---------- ต้นไม้คำอวยพร (Firestore: wishes, wishlikes, owners) เฉพาะธีมคริสต์มาส
 const WS={list:[],my:{},at:0,state:"idle",err:"",open:false,tab:"tree",page:0,sel:null,draft:"",orn:0,busy:false,lock:{},arm:"",fresh:"",back:null};
@@ -1341,6 +1372,8 @@ async function fbInit(){
         async list(){return(await F.getDocs(F.query(F.collection(db,"reports"),F.where("status","==","open")))).docs.map(row)},
         async comments(qids){return(await Promise.all(qids.map(byQ))).flatMap(s=>s.docs.map(row))},
         async add(kind,d){const ref=F.doc(F.collection(db,col(kind))),b=F.writeBatch(db);b.set(F.doc(db,"owners",ref.id),{uid:au.currentUser.uid});b.set(ref,{...d,status:"open",at:F.serverTimestamp()});await b.commit();return ref.id},
+        async agreed(){return(await F.getDocs(F.query(F.collection(db,"agrees"),F.where("uid","==",au.currentUser.uid)))).docs.map(d=>d.data().rid)},
+        async agree(id,on){const u=au.currentUser.uid,b=F.writeBatch(db),a=F.doc(db,"agrees",id+"_"+u);b.update(F.doc(db,"reports",id),{n:F.increment(on?1:-1)});if(on)b.set(a,{uid:u,rid:id});else b.delete(a);await b.commit()},
         async remove(kind,id){const b=F.writeBatch(db);b.delete(F.doc(db,col(kind),id));b.delete(F.doc(db,"owners",id));await b.commit()},
         async finish(ids,qids){const cs=(await Promise.all(qids.map(byQ))).flatMap(s=>s.docs.map(d=>d.ref)),all=[...ids.map(i=>F.doc(db,"reports",i)),...cs];for(let i=0;i<all.length;i+=400){const b=F.writeBatch(db);all.slice(i,i+400).forEach(r=>b.update(r,{status:"closed"}));await b.commit()}}
       }})()
