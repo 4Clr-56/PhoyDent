@@ -127,13 +127,13 @@ header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4
   <p class="gnote">หมายเหตุ: มีภาพและสไลด์บางส่วนจากสื่อการสอน ใช้เพื่อการศึกษาภายในคณะเท่านั้น คำอธิบายบางส่วนเรียบเรียงใหม่แล้ว</p>
 </div>
 <div id="acct" class="acct" hidden><span id="acctMail"></span> · <button id="acctOut" class="linkbtn">ออกจากระบบ</button></div>
-<p id="loading" class="stat" style="margin:-10px 0 20px">กำลังโหลดคำถาม…</p><div id="rpQueue" class="rpqueue" hidden></div><div class="sets" id="sets"></div><div id="admin" class="admin" hidden><h4>ผู้ดูแล: อัปโหลดข้อสอบขึ้น Firebase</h4><p class="hint">เลือกไฟล์ <code>subjects.json</code> และไฟล์วิชา (<code>665-212.json</code>, <code>665-213.json</code> …) พร้อมกัน แล้วกดอัปโหลด — ไฟล์ใหม่จะทับของเดิม</p><input type="file" id="admFiles" accept=".json,application/json" multiple><button id="admUp" class="gatebtn">อัปโหลด</button><p id="admMsg" class="stat"></p></div>
+<p id="loading" class="stat" style="margin:-10px 0 20px">กำลังโหลดคำถาม…</p><div id="rpQueue" class="rpqueue" hidden></div><div id="choose" hidden></div><div id="cal" class="ca" hidden data-uj="665-212"></div><div class="uj-find" id="ujFind" hidden role="search"><label for="ujQ">ค้นหาวิชา</label><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="ujQ" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="รหัสหรือชื่อวิชา เช่น 685-221, oral"></div><p id="ujMsg" aria-live="polite"></p></div><div class="sets" id="sets"></div><div id="admin" class="admin" hidden><h4>ผู้ดูแล: อัปข้อสอบ</h4><p class="hint">เลือกไฟล์ <code>.json</code> เว็บจะเทียบกับของเดิมให้ดูก่อน แล้วค่อยกดยืนยัน ของเดิมถูกสำรองไว้ทุกครั้ง</p><input type="file" id="admFiles" accept=".json,application/json" multiple aria-label="เลือกไฟล์ข้อสอบ"><button id="admUp">ตรวจไฟล์อีกครั้ง</button><p id="admMsg" class="stat" aria-live="polite"></p><div id="sfOut"></div><div id="sfBak"></div></div>
 <div class="info">
-<h4>ระบบตรวจข้อเขียน</h4>
+<h4>คิดผลยังไง</h4>
 <ul>
-<li><b>ตรวจเร็ว (ทันที)</b>: เทียบคำตอบกับจุดสำคัญ (key points) ด้วยคีย์เวิร์ด ไม่ต้องสะกดตรงเป๊ะ ได้คะแนนตามจำนวนจุดที่ตอบครบ</li>
-<li><b>ให้ Claude ตรวจ</b>: กดปุ่มหลังตรวจเร็ว Claude จะอ่านตามความหมาย ให้คะแนนเต็ม 10 และบอกจุดที่ขาด ครั้งแรกระบบจะขออนุญาตก่อน (กดอนุญาตครั้งเดียว) ถ้าปุ่มไม่ขึ้น แปลว่ามุมมองนี้ใช้ Claude ไม่ได้ ใช้ตรวจเร็วหรือให้คะแนนตัวเองแทน</li>
-<li><b>ให้คะแนนตัวเอง</b>: หลังอ่านเฉลย กด ถูก / บางส่วน / ผิด เพื่อแก้คะแนนเองได้ทุกเมื่อ</li>
+<li><b>ปรนัย</b>: นับเฉพาะข้อที่ทำ ว่าถูกกี่ข้อ</li>
+<li><b>ข้อเขียน</b>: อ่านเฉลยแล้วกด “ตอบได้” หรือ “ยังไม่ได้” เอง แยกจากปรนัย ไม่เอาไปรวมเป็นเปอร์เซ็นต์</li>
+<li>จุดสำคัญที่ระบบเจอในคำตอบเป็นแค่ตัวช่วยเทียบ ไม่นับเป็นคะแนน</li>
 </ul>
 <h4>รูปสไลด์ที่แนบเอง</h4>
 <p id="attCount">ยังไม่มีรูปที่แนบเอง</p>
@@ -263,7 +263,7 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
 <div class="stat" id="qStat"></div>
 <div class="grp" id="grpBar"></div>
 <div id="qGrid"></div>
-<div class="legend"><span><b class="lg0"></b>ยังไม่ทำ</span><span><b class="lg1"></b>ถูก</span><span><b class="lg2"></b>บางส่วน</span><span><b class="lg3"></b>ผิด</span></div>
+<div class="legend"><span><b class="lg0"></b>ยังไม่ทำ</span><span><b class="lg1"></b>ถูก</span><span><b class="lg2"></b>ยังไม่ได้บอกผล</span><span><b class="lg3"></b>ผิด</span></div>
 <div class="tools"><button id="sumBtn">ดูสรุปคะแนน</button><button id="wrongBtn">ทวนข้อที่ผิด</button><button id="soundBtn2" aria-pressed="true">เสียงเอฟเฟกต์: เปิด</button><button class="iconlike" data-theme-toggle>สลับโหมดสว่าง/มืด</button><button id="resetBtn" class="danger">รีเซ็ตชุดนี้</button></div>
 </div></div>
 </section>
@@ -646,6 +646,121 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 .yearh{grid-column:1/-1;margin:14px 4px -4px;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .yearh:first-child{margin-top:0}
 </style>
+<!--ui--><style>
+[data-uj]{--uj:#13836f;--main:light-dark(#13836f,#4fd1b8);--mainlip:light-dark(#0c5e50,#2a9a85);--onmain:light-dark(#fff,#00201a);--ujt:light-dark(#dcf1ec,#12332d)}
+[data-uj="665-212"]{--uj:#2563c9;--main:light-dark(#2563c9,#8ab8ff);--mainlip:light-dark(#19479a,#5686cf);--onmain:light-dark(#fff,#04193a);--ujt:light-dark(#e1ebfd,#14294a)}
+[data-uj="685-221"]{--uj:#6d4bc3;--main:light-dark(#6d4bc3,#c0a8ff);--mainlip:light-dark(#4e3396,#8e74d6);--onmain:light-dark(#fff,#1d0d47);--ujt:light-dark(#ece6fb,#2a2048)}
+[data-uj="660-211"]{--uj:#c94a2b;--main:light-dark(#bf4425,#ff9e80);--mainlip:light-dark(#8f2f17,#cc6b4c);--onmain:light-dark(#fff,#3a0f02);--ujt:light-dark(#fde7e0,#43201a)}
+.subjcard{overflow:hidden;padding-top:0}
+.uj-band{display:flex;align-items:center;gap:12px;margin:0 -20px 6px;padding:18px 20px;min-height:158px;background:var(--uj);color:#fff}
+.uj-band>div{flex:1;min-width:0}
+.subjcard .uj-band .code{color:#fff;letter-spacing:.01em}
+.subjcard .uj-band h3{margin:4px 0 0;font-size:clamp(22px,5.6vw,30px);line-height:1.2;color:#fff;overflow-wrap:break-word}
+.uj-art{display:block;flex:none}
+.uj-band .uj-art{width:clamp(108px,30vw,170px);height:auto}
+.uj-head{display:flex;gap:14px;align-items:flex-start}
+.uj-head>div:first-child{flex:1;min-width:0}
+.uj-tile{flex:none;width:84px;height:76px;display:grid;place-items:center;border-radius:16px;background:var(--uj)}
+.uj-tile .uj-art{width:68px;height:auto}
+:root[data-theme=dark] .uj-band,:root[data-theme=dark] .uj-tile{background:color-mix(in srgb,var(--uj) 78%,#000)}
+.uj-weak{margin:18px 0 0;padding:20px;border-radius:22px;background:var(--bg);box-shadow:var(--shadow)}
+.uj-weak h3{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.01em}
+.uj-weak h3 small{font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
+.uj-weak ol{list-style:none;margin:0;padding:0}
+.uj-weak li{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.uj-weak ol:last-child li:last-child{border-bottom:0;padding-bottom:0}
+.uj-t{display:grid;gap:1px}.uj-t b{font-size:16px;line-height:1.4;overflow-wrap:anywhere}.uj-t span{font-size:14px;color:var(--mute)}.uj-t strong{color:var(--bad)}
+.uj-weak li.top .uj-t b{font-size:18px}
+.uj-b{grid-column:1/-1;grid-row:2;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.uj-weak li.top .uj-b{height:12px}
+.uj-b i{display:block;height:100%;border-radius:99px;background:var(--main)}
+.uj-weak li button{grid-column:2;grid-row:1;white-space:nowrap;color:var(--main);font-size:15px}
+.uj-weak summary::-webkit-details-marker{display:none}
+.uj-weak summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.uj-weak details[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.uj-weak summary{display:flex;list-style:none;align-items:center;min-height:44px;margin-top:8px;font-weight:600;color:var(--main);cursor:pointer}
+#sum .big #sDetail{flex:1;min-width:0;line-height:1.5}
+@media (max-width:560px){#sum .big{gap:12px 16px}#sum .ring{width:104px;height:104px;flex:none}#sum .ring::before{inset:10px}#sum .ring strong{font-size:28px!important}#sum .big #sDetail{font-size:15px}:root[data-season=xmas] #sum .big{padding:40px 18px 18px;margin-bottom:14px}}
+.vr{margin:0 0 12px;padding:14px 16px;border-radius:14px;background:light-dark(#fff3d6,#3a2c0c);color:light-dark(#4a3300,#ffe3a3);border:1.5px solid light-dark(#d99a16,#a87a1c)}
+.vr h4{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;line-height:1.4;color:inherit}
+.vr i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-weight:800;font-size:14px;color:#fff;background:#8a5a00}
+.vr p{margin:4px 0 0 34px;font-size:15px;line-height:1.5}
+.vr details{margin-left:34px}
+.vr summary{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}
+.vr summary::-webkit-details-marker{display:none}
+.vr summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.vr details[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.vr ul{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.5}.vr li{margin:0 0 8px}
+.vr a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.vr-ok{margin:12px 0;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.vr-ok i{background:#1b7f4b}
+.chip.vrchip{background:light-dark(#ffe7ae,#4a380f);color:light-dark(#4a3300,#ffe3a3)}
+.grid button.vrq{position:relative}
+.grid button.vrq::before{content:"!";position:absolute;top:-5px;left:-5px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#8a5a00;color:#fff;font-size:12px;font-weight:800;line-height:1}
+.uj-find{margin:0 0 18px}.uj-find[hidden],#sets .card[hidden],#sets .yearh[hidden]{display:none!important}
+.uj-find label{display:block;margin:0 0 6px 4px;font-weight:600}
+.uj-find>div{position:relative}
+.uj-find svg{position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-11px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.uj-find input{box-sizing:border-box;width:100%;min-height:54px;padding:12px 16px 12px 50px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;appearance:none;-webkit-appearance:none}
+.uj-find input::placeholder{color:var(--mute);opacity:1}
+.uj-find input:focus{outline:3px solid var(--main);outline-offset:2px}
+.uj-find p{margin:8px 4px 0;color:var(--mute)}.uj-find p:empty{display:none}
+.selfw{margin:12px 0}
+.selfb{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1 1 240px}
+#sheet .selfb button{min-height:50px;font-size:16px;font-weight:700;border-radius:14px}
+#sheet .selfb .sb-ok[aria-pressed=true]{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important}
+#sheet .selfb .sb-bad[aria-pressed=true]{background:var(--badbg)!important;border-color:var(--bad)!important;color:var(--bad)!important}
+#sum .ring::after{content:attr(data-l);position:absolute;left:0;right:0;top:66%;text-align:center;font-size:13px;font-weight:600;line-height:1;color:var(--mute)}
+#sum .ring strong{transform:translateY(-6px)}
+#sDetail p{margin:0 0 4px}#sDetail p b{color:var(--ink)}
+.ca-two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+#choose .ca-pick{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;min-height:190px;padding:20px;border:0;border-radius:22px;background:var(--uj);color:#fff;text-align:left;box-shadow:0 5px 0 color-mix(in srgb,var(--uj) 70%,#000)}
+:root[data-theme=dark] #choose .ca-pick{background:color-mix(in srgb,var(--uj) 78%,#000)}
+#choose .ca-pick:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--uj) 70%,#000)}
+.ca-pick .uj-art{grid-column:2;grid-row:1;width:clamp(110px,30vw,160px);height:auto}
+.ca-pick span{grid-column:1;grid-row:1;display:grid;gap:6px;min-width:0}.ca-pick b{font-size:26px;line-height:1.2}.ca-pick small{font-size:15px;line-height:1.45;font-weight:500;overflow-wrap:anywhere}
+.ca-pick em{justify-self:start;padding:3px 12px;border-radius:99px;background:#ffc94d;color:#3a2700;font-style:normal;font-size:14px;font-weight:700}
+.ca-rem{margin:0 0 16px;padding:16px 18px;border-radius:18px;background:light-dark(#fff3d6,#3a2c0c);color:light-dark(#4a3300,#ffe3a3);border:1.5px solid light-dark(#d99a16,#a87a1c)}
+.ca-rem h3{margin:0 0 6px;font-size:17px}.ca-rem ul{list-style:none;margin:0;padding:0}.ca-rem li{display:flex;justify-content:space-between;gap:14px;padding:5px 0}.ca-rem li span{white-space:nowrap}.ca-rem p{margin:4px 0}.ca-rem button{margin-top:8px}
+.ca[hidden],#choose[hidden],#sets[hidden],.info[hidden]{display:none!important}
+.ca-top{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}.ca-top button{min-height:48px}
+.ca-cols{display:grid;gap:18px}@media (min-width:760px){.ca-cols{grid-template-columns:minmax(300px,5fr) 7fr;align-items:start}}
+.ca-m,.ca-p{padding:16px;border-radius:22px;background:var(--bg);box-shadow:var(--shadow)}
+.ca-mh{display:flex;align-items:center;justify-content:space-between}.ca-mh h3{margin:0;font-size:18px}
+#cal .ca-mh button{width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;border:0;background:none;box-shadow:none;color:var(--main)}
+.ca-w,.ca-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.ca-w{margin:6px 0;font-size:13px;font-weight:600;color:var(--mute)}
+#cal .ca-g button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:46px;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--ink);font-size:16px;font-weight:500}
+#cal .ca-g button.now{color:var(--main);font-weight:800;box-shadow:inset 0 0 0 2px var(--main)}
+#cal .ca-g button[aria-pressed=true]{background:var(--main);color:var(--onmain)}
+.ca-g i{display:flex;gap:3px;height:6px}.ca-g u{width:6px;height:6px;border-radius:50%;background:var(--k)}.ca-g [aria-pressed=true] u{box-shadow:0 0 0 1px var(--onmain)}
+.k-exam{--k:light-dark(#c0283f,#ff8d9c)}.k-quiz{--k:light-dark(#2563c9,#8ab8ff)}.k-work{--k:light-dark(#8a5a00,#ffc94d)}.k-other{--k:light-dark(#5d6470,#b4bac4)}
+.ca-set{margin:14px 0 0;padding:14px 16px;border:0;border-radius:18px;background:var(--bg);box-shadow:var(--shadow);min-width:0}.ca-set legend{float:left;width:100%;margin:0 0 8px;padding:0;font-weight:700}.ca-set .seg{clear:both;display:flex;flex-wrap:wrap}.ca-set p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+#cal .seg button{min-height:44px!important;padding:0 11px!important}#cal .seg button[aria-pressed=true]{background:var(--main)!important;color:var(--onmain)!important}
+.ca-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}#cal .ca-f button{min-height:44px;padding:0 15px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);box-shadow:none;color:var(--ink);font-size:15px}#cal .ca-f button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--onmain)}
+.ca-lh{display:flex;align-items:center;justify-content:space-between;gap:12px}.ca-lh h3{margin:0 0 8px;font-size:20px}
+.ca-list,.ca-p ul,.ca-dr{list-style:none;margin:0;padding:0}
+.ca-i{display:flex;gap:14px;padding:16px;margin:0 0 12px;border-radius:20px;background:var(--bg);box-shadow:var(--shadow)}.ca-i.done{opacity:.72}.ca-i.done h4{text-decoration:line-through}
+.ca-d{flex:none;width:54px;height:60px;display:grid;place-content:center;text-align:center;border-radius:14px;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);line-height:1.15}.ca-d b{font-size:24px}.ca-d span{font-size:13px;font-weight:600}
+.ca-b{flex:1;min-width:0}.ca-t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;font-weight:700}.ca-k{color:var(--k)}.ca-me{color:var(--mute);font-weight:500}.ca-l{margin-left:auto;color:var(--mute)}.ca-l.near{color:var(--bad)}
+.ca-b h4{margin:3px 0 0;font-size:18px;line-height:1.35;overflow-wrap:anywhere}.ca-b p{margin:2px 0 0;font-size:15px;color:var(--mute)}.ca-b .ca-n{color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.ca-a{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:4px}#cal .ca-a button{min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:var(--main);font-size:15px;font-weight:600}#cal .ca-a .ca-del{color:var(--bad)}
+#cal .ca-a .ca-yes{padding:0 16px;border-radius:12px;background:var(--main);color:var(--onmain)}
+.ca-p{margin:0 0 16px;border:1.5px solid light-dark(#d99a16,#a87a1c)}.ca-p.own{border-color:var(--line)}.ca-p h3{margin:0 0 4px;font-size:18px}.ca-p li{padding:10px 0;border-top:1px solid var(--line)}.ca-p li:first-child{border:0}.ca-p li>div:first-child{display:grid}.ca-p span{font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.ca-none{padding:24px 16px;text-align:center;color:var(--mute)}.ca-note{margin:0 0 14px}.ca-old summary{display:flex;align-items:center;min-height:48px;font-weight:600;cursor:pointer}
+.ca-fm{margin-top:0;border-top:0;padding-top:6px}.ca-fm input,.ca-fm select,.ca-fm textarea{box-sizing:border-box;width:100%;min-width:0;min-height:50px;padding:10px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px}.ca-fm textarea{min-height:76px}
+.ca-fm input[type=date],.ca-fm input[type=time]{appearance:none;-webkit-appearance:none}
+.ca-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ca-2 label{display:block;margin-bottom:8px}.ca-q{display:grid;gap:8px;justify-items:start}.ca-q>span{font-weight:700;font-size:15px}.ca-fm p{margin:0}.ca-fm h4{margin:8px 0 0}.ca-fm .cta{min-height:52px}
+.ca-dr li{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.ca-dr li>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.ca-gg{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:600;color:var(--main)}
+.sf{margin:12px 0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}.sf h5{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:16px}.sf h5 span{color:var(--ok)}.sf p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+#sfOut .sf{display:block}#sfOut .sf h5{position:static}#sfOut .sf h5 span{position:static;white-space:nowrap}.sf-bl button{flex:none;white-space:nowrap}.sf-same h5 span{color:var(--mute)}.sf-risk{border-color:light-dark(#d99a16,#a87a1c)}.sf-risk h5 span{color:light-dark(#8a5a00,#ffc94d)}.sf-bad{border-color:var(--bad)}.sf-bad h5 span{color:var(--bad)}
+.sf ul,.sf ol{margin:6px 0 0;padding-left:20px}.sf li{margin:4px 0;overflow-wrap:anywhere}.sf del,.sf ins{display:block;text-decoration:none;padding:3px 8px;border-radius:6px;margin-top:3px}.sf del{background:var(--badbg)}.sf del::before{content:"เดิม: ";font-weight:700}.sf ins{background:var(--okbg)}.sf ins::before{content:"ใหม่: ";font-weight:700}
+.sf summary,#sfBak summary{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--main);cursor:pointer}.sf-ok{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600}.sf-ok input{width:22px;height:22px;flex:none}
+.sf-bl{list-style:none;margin:0;padding:0}.sf-bl li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.uj-none{margin:6px 0 0;color:var(--mute)}
+@keyframes ujhit{45%{transform:translateY(-3px)}}
+@keyframes ujmiss{25%{transform:translateX(-4px)}65%{transform:translateX(3px)}}
+.opt.right{animation:ujhit .2s ease-out}
+.opt.wrong{animation:ujmiss .2s ease-out}
+</style><!--/ui-->
 <!--xmas--><style>
 /* ---------- รีพอร์ต ---------- */
 .rpbtn{display:inline-flex;align-items:center;gap:6px;margin-left:auto;min-height:44px!important;padding:0 14px!important;border-radius:99px!important;border:1.5px solid var(--edge)!important;background:transparent!important;box-shadow:none!important;color:var(--mute);font-size:14px;font-weight:700}
@@ -805,12 +920,13 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 <h2 id="sTitle" style="margin:0;font-size:clamp(26px,5vw,36px);line-height:1.1">สรุปคะแนน</h2>
 <div class="big"><div class="ring" id="sRing"><strong id="sPct"></strong></div><div id="sDetail"></div></div>
 <div class="bar"><i id="sBar"></i></div>
+<div class="uj-weak" id="ujWeak"></div>
 <h3 style="margin:24px 0 0;font-size:18px">ข้อที่ควรทบทวน</h3>
 <div class="rows" id="sRows"></div>
 <div class="row"><button id="sBack">กลับไปทำต่อ</button><button id="sRetry" class="cta">ทวนข้อที่ผิด</button><button class="ghost" id="sReset">รีเซ็ตแล้วเริ่มใหม่</button></div>
 </div></section>
 <div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูปสไลด์เต็มจอ"><div class="lbbar"><span id="lbCount"></span><button id="lbPrev" aria-label="รูปก่อนหน้า">‹</button><button id="lbNext" aria-label="รูปถัดไป">›</button><button id="lbClose">ปิด ✕</button></div><img id="lbImg" alt=""></div>
-<div class="scrim" id="rpScrim" hidden></div><div id="rpPanel" class="rp" hidden role="dialog" aria-modal="true" aria-labelledby="rpTitle"><div class="rp-in"><div class="rp-h"><h3 id="rpTitle">รีพอร์ต</h3><button id="rpX" class="iconbtn" aria-label="ปิด"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="rpBody"></div></div></div>
+<div class="scrim" id="caScrim" hidden></div><div id="caPanel" class="rp" hidden role="dialog" aria-modal="true" aria-labelledby="caTitle" data-uj="665-212"><div class="rp-in"><div class="rp-h"><h3 id="caTitle">เพิ่มรายการ</h3><button id="caX" class="iconbtn" aria-label="ปิด"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="caBody"></div></div></div><div class="scrim" id="rpScrim" hidden></div><div id="rpPanel" class="rp" hidden role="dialog" aria-modal="true" aria-labelledby="rpTitle"><div class="rp-in"><div class="rp-h"><h3 id="rpTitle">รีพอร์ต</h3><button id="rpX" class="iconbtn" aria-label="ปิด"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="rpBody"></div></div></div>
 <!--xmas--><template id="wsTreeSrc"><svg viewBox='0 0 360 430' aria-hidden='true' focusable='false'><path d='M164 356h32v46h-32z' fill='#6b4a34'/><path d='M142 398h76l-8 26h-60z' fill='#b3202c'/><path d='M138 392h84v11h-84z' fill='#d8424d'/><path d='M180 222C224 301 278 348 338 366Q275 379 232 371T180 375T128 371T22 366C82 348 136 301 180 222Z' class='wt'/><path d='M180 146C214 218 256 258 302 276Q253 289 220 281T180 285T140 281T58 276C104 258 146 218 180 146Z' class='wt'/><path d='M180 78C204 143 233 178 266 196Q232 209 208 201T180 205T152 201T94 196C127 178 156 143 180 78Z' class='wt'/><path d='M180 16C196 72 215 100 236 118Q214 131 198 123T180 127T162 123T124 118C145 100 164 72 180 16Z' class='wt'/><path d='M135 108Q180 138 215 94' fill='none' stroke='#e6c27a' stroke-width='2' stroke-dasharray='1 7' stroke-linecap='round'/><path d='M111 186Q180 216 233 172' fill='none' stroke='#e6c27a' stroke-width='2' stroke-dasharray='1 7' stroke-linecap='round'/><path d='M82 266Q180 296 256 252' fill='none' stroke='#e6c27a' stroke-width='2' stroke-dasharray='1 7' stroke-linecap='round'/><path d='M54 356Q180 386 278 342' fill='none' stroke='#e6c27a' stroke-width='2' stroke-dasharray='1 7' stroke-linecap='round'/><path d='M180 2l5.500 12.500 13.500 1.200-10.200 9 3 13.300L180 31l-11.800 7 3-13.300-10.200-9 13.500-1.200z' fill='#f3c04a' stroke='#b9821a' stroke-width='1.200'/></svg></template><div class="scrim" id="wsScrim" hidden></div><div id="wsPanel" class="rp" hidden role="dialog" aria-modal="true" aria-labelledby="wsTitle"><div class="rp-in"><div class="rp-h"><h3 id="wsTitle">ต้นไม้คำอวยพร</h3><button id="wsX" class="iconbtn" aria-label="ปิด"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="wsBody"></div></div></div><!--/xmas-->
 <!--xmas--><div id="xmFx" aria-hidden="true"></div><div id="xmBadge" role="status" hidden></div><!--/xmas-->
 <div id="confetti" aria-hidden="true"></div>
@@ -834,15 +950,18 @@ function fresh(s){return{ans:{},order:s.qs.map(q=>q.t==="m"?ordFor(q):null),cur:
 function load(s){let x=store.get(s.id);if(!x||!x.order||x.order.length!==s.qs.length)return fresh(s);
   s.qs.forEach((q,i)=>{if(q.t==="m"){const o=x.order[i];if(!o||o.length!==q.o.length||(q.bank&&o.some((v,k)=>v!==k))){x.order[i]=ordFor(q);const r=x.ans[i];if(r&&r.pick==null)delete x.ans[i]}}else if(x.order[i]){x.order[i]=null}});return x}
 function save(){store.set(set.id,st)}
-function scoreOf(r){if(!r)return null;if(r.self!=null)return r.self;if(r.ai)return r.ai.score/r.ai.max;if(r.kw!=null)return r.kw;if(r.pick!=null)return r.correct?1:0;return null}
+// ปรนัย: ถูก 1 ผิด 0 · ข้อเขียน: ผู้ทำบอกเอง ตอบได้ 1 ยังไม่ได้ 0 (คำสำคัญและ Claude เป็นแค่ตัวช่วยเทียบ ไม่นับคะแนน) · null = ยังไม่มีผล
+function scoreOf(r){if(!r)return null;if(r.pick!=null)return r.correct?1:0;return r.self!=null?(r.self>=1?1:0):null}
+function didOf(r){return!!r&&(r.pick!=null||r.kw!=null||!!r.peek||r.self!=null)}
+function ansCls(r){return didOf(r)&&scoreOf(r)==null?"mid":cls(scoreOf(r))}
 function cls(v){return v==null?"":v>=0.7?"ok":v>=0.4?"mid":"bad"}
-function totals(s,x){let done=0,sum=0;s.qs.forEach((q,i)=>{const v=scoreOf(x.ans[i]);if(v!=null){done++;sum+=v}});return{done,sum,n:s.qs.length}}
+function totals(s,x){const t={done:0,n:s.qs.length,m:0,mDone:0,mOk:0,w:0,wDone:0,wOk:0,wNo:0};s.qs.forEach((q,i)=>{const r=x.ans[i],v=scoreOf(r),d=didOf(r);if(d)t.done++;if(q.t==="m"){t.m++;if(d){t.mDone++;t.mOk+=v}}else{t.w++;if(d)t.wDone++;if(v===1)t.wOk++;else if(v===0)t.wNo++}});return t}
 function allSets(){return DATA?DATA.subjects.filter(s=>s.loaded).flatMap(s=>[...s.recall,...s.lectures]):[]}
 const SITE=()=>(DATA&&DATA.site)||"โพยDent";
 const PRELOAD=window.PRELOAD||null;
 function getJSON(u){if(FB)return fbJSON(u);if(PRELOAD&&PRELOAD[u])return Promise.resolve(JSON.parse(JSON.stringify(PRELOAD[u])));return fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
 function ensureLoaded(S){if(S.loaded)return Promise.resolve(S);if(S._p)return S._p;S._p=getJSON(S.file).then(d=>{S.recall=d.recall||[];S.lectures=d.lectures||[];S.loaded=true;return S}).catch(e=>{S._p=null;throw e});return S._p}
-function setDone(id){const s=store.get(id);if(!s||!s.ans)return 0;return Object.values(s.ans).filter(r=>r&&scoreOf(r)!=null).length}
+function setDone(id){const s=store.get(id);if(!s||!s.ans)return 0;return Object.values(s.ans).filter(didOf).length}
 function curSubj(){return DATA?(DATA.subjects.find(s=>s.id===subj)||DATA.subjects[0]):null}
 function subjOf(st){if(st&&st.base)st=st.base;return DATA?DATA.subjects.find(s=>(s.recall||[]).includes(st)||(s.lectures||[]).includes(st)):null}
 
@@ -853,19 +972,45 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-theme-toggle]")
 try{const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener("change",ev=>{if(store.get("theme")==null)applyTheme(ev.matches?"dark":"light",false)})}catch(e){}
 applyTheme(curTheme(),false);
 // ---------- home
+// ค้นหาวิชา (รหัส / ชื่ออังกฤษ / ชื่อเล่นวิชา)
+const UJ_ALIAS={"665-213":"cd prosth1 prosthodontics 1 ฟันปลอมทั้งปาก ฟันเทียมทั้งปาก","665-212":"fund prosth funpros fundpros funlor","685-221":"om micro oralmicro จุลชีววิทยาช่องปาก","660-211":"ob2 oralbio ชีววิทยาช่องปาก"};
+const ujNorm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9\u0e00-\u0e7f]+/g,"");
+function ujFind(){const box=$("ujFind"),raw=$("ujQ").value.trim();box.hidden=!!subj||!DATA;if(box.hidden)return[];
+  const W=raw.split(/\s+/).map(ujNorm).filter(Boolean),hit=[];
+  DATA.subjects.forEach(S=>{const hay=ujNorm([S.code,S.name,S.dept,UJ_ALIAS[S.id]].join(" ")),ok=W.every(w=>hay.includes(w));if(ok)hit.push(S.id);const b=document.querySelector(`#sets [data-subj="${S.id}"]`);if(b)b.closest(".card").hidden=!ok});
+  document.querySelectorAll("#sets .yearh").forEach(h=>{let e=h.nextElementSibling,any=false;while(e&&!e.classList.contains("yearh")){if(!e.hidden)any=true;e=e.nextElementSibling}h.hidden=!any});
+  $("ujMsg").textContent=!W.length?"":hit.length?`พบ ${hit.length} วิชา`:`ไม่พบวิชา “${raw}” ลองพิมพ์รหัส เช่น 685-221 หรือชื่ออังกฤษ`;return W.length?hit:[]}
+$("ujQ").addEventListener("input",ujFind);
+$("ujQ").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing)return;e.preventDefault();const L=ujFind();if(L.length===1){$("ujQ").blur();document.querySelector(`#sets [data-subj="${L[0]}"]`).click()}else $("ujQ").blur()});
+$("grpBar").addEventListener("click",e=>{if(!e.target.closest("[data-vr]"))return;filter=set.qs.map((q,i)=>i).filter(i=>vrOdd(set.qs[i]));filterName="ไม่ตรงแหล่งข้อมูล";cur=filter[0];pending=null;closeNav();render()});
+// ---------- v15 ภาพ + สีประจำวิชา (สร้างจาก mkui.py)
+const UJ_ART={denture:'<path d="M22 58C24 8 136 8 138 58L122 64C108 48 52 48 38 64Z" fill="#f48fa3"/><path d="M34 40C52 16 108 16 126 40" fill="none" stroke="#d9647c" stroke-width="4" stroke-linecap="round"/><g fill="#fffdf6"><rect x="-5.8" y="-7.9" width="11.5" height="15.8" rx="4.1" transform="translate(27.4 63.7) rotate(-21)"/><rect x="-6.4" y="-8.8" width="12.8" height="17.6" rx="4.6" transform="translate(37.1 54.7) rotate(-15)"/><rect x="-7" y="-9.7" width="14.1" height="19.4" rx="5.1" transform="translate(52 48) rotate(-9)"/><rect x="-7.7" y="-10.6" width="15.4" height="21.1" rx="5.5" transform="translate(70.3 44.5) rotate(-3)"/><rect x="-7.7" y="-10.6" width="15.4" height="21.1" rx="5.5" transform="translate(89.7 44.5) rotate(3)"/><rect x="-7" y="-9.7" width="14.1" height="19.4" rx="5.1" transform="translate(108 48) rotate(9)"/><rect x="-6.4" y="-8.8" width="12.8" height="17.6" rx="4.6" transform="translate(122.9 54.7) rotate(15)"/><rect x="-5.8" y="-7.9" width="11.5" height="15.8" rx="4.1" transform="translate(132.6 63.7) rotate(21)"/></g><path d="M28 78C30 128 130 128 132 78L118 74C106 92 54 92 42 74Z" fill="#f48fa3"/><path d="M42 102C58 120 102 120 118 102" fill="none" stroke="#d9647c" stroke-width="4" stroke-linecap="round"/><g fill="#fffdf6"><rect x="-5" y="-6.5" width="10.1" height="13" rx="3.6" transform="translate(33 75.6) rotate(21)"/><rect x="-5.6" y="-7.2" width="11.2" height="14.4" rx="4" transform="translate(41.7 84) rotate(15)"/><rect x="-6.2" y="-7.9" width="12.3" height="15.8" rx="4.4" transform="translate(55 90.2) rotate(9)"/><rect x="-6.7" y="-8.6" width="13.4" height="17.3" rx="4.8" transform="translate(71.3 93.6) rotate(3)"/><rect x="-6.7" y="-8.6" width="13.4" height="17.3" rx="4.8" transform="translate(88.7 93.6) rotate(-3)"/><rect x="-6.2" y="-7.9" width="12.3" height="15.8" rx="4.4" transform="translate(105 90.2) rotate(-9)"/><rect x="-5.6" y="-7.2" width="11.2" height="14.4" rx="4" transform="translate(118.3 84) rotate(-15)"/><rect x="-5" y="-6.5" width="10.1" height="13" rx="3.6" transform="translate(127 75.6) rotate(-21)"/></g>',tray:'<rect x="68" y="4" width="24" height="34" rx="7" fill="#9fb2bf"/><rect x="75" y="10" width="10" height="14" rx="5" fill="#6d818f"/><path d="M42 112V72a38 38 0 0 1 76 0v40" fill="none" stroke="#cfe3ee" stroke-width="38" stroke-linecap="round"/><path d="M42 110V72a38 38 0 0 1 76 0v38" fill="none" stroke="#ffc94d" stroke-width="22" stroke-linecap="round"/><path d="M42 108V72a38 38 0 0 1 76 0v36" fill="none" stroke="#e5a62a" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13"/>',rim:'<path d="M20 112V74a60 58 0 0 1 120 0v38q-10 10-22 4-38-16-76 0-12 6-22-4Z" fill="#f48fa3"/><path d="M80 30v70" stroke="#d9647c" stroke-width="4" stroke-linecap="round"/><path d="M36 102V74a44 42 0 0 1 88 0v28" fill="none" stroke="#e0632f" stroke-width="20" stroke-linecap="round"/><path d="M33 100V74a47 45 0 0 1 94 0v26" fill="none" stroke="#ff9a5c" stroke-width="7" stroke-linecap="round"/>',mirror:'<path d="M66 60 126 120" stroke="#9fb2bf" stroke-width="10" stroke-linecap="round"/><path d="M98 92 126 120" stroke="#ffc94d" stroke-width="10" stroke-linecap="round"/><circle cx="48" cy="42" r="32" fill="#cfe3ee"/><circle cx="48" cy="42" r="24" fill="#f7fcff"/><path d="M36 46 52 28M44 54 62 34" stroke="#a9cfe2" stroke-width="5" stroke-linecap="round"/><path d="M34 122 104 52q14-14 10-26-4-10-14-6" fill="none" stroke="#fffdf6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 122 58 98" stroke="#f48fa3" stroke-width="11" stroke-linecap="round"/>',arti:'<path d="M26 26H128" stroke="#dfe9f0" stroke-width="12" stroke-linecap="round"/><path d="M18 118H140" stroke="#dfe9f0" stroke-width="14" stroke-linecap="round"/><path d="M126 114V34" stroke="#a9bccb" stroke-width="12" stroke-linecap="round"/><circle cx="126" cy="36" r="13" fill="#ffc94d"/><circle cx="126" cy="36" r="5" fill="#8a5a00"/><path d="M28 14v92" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/><path d="M46 32H106L100 56H52Z" fill="#fffdf6"/><path d="M52 111H100L106 86H46Z" fill="#fffdf6"/><path d="M52 56H100V64H52Z" fill="#f48fa3"/><path d="M46 79H106V87H46Z" fill="#f48fa3"/><g fill="#fffdf6"><rect x="53.0" y="62" width="8" height="10" rx="3"/><rect x="53.0" y="71.5" width="8" height="10" rx="3"/><rect x="62.4" y="62" width="8" height="10" rx="3"/><rect x="62.4" y="71.5" width="8" height="10" rx="3"/><rect x="71.8" y="62" width="8" height="10" rx="3"/><rect x="71.8" y="71.5" width="8" height="10" rx="3"/><rect x="81.2" y="62" width="8" height="10" rx="3"/><rect x="81.2" y="71.5" width="8" height="10" rx="3"/><rect x="90.6" y="62" width="8" height="10" rx="3"/><rect x="90.6" y="71.5" width="8" height="10" rx="3"/></g>',crown:'<path d="M22 92q58-18 116 0v34H22Z" fill="#f48fa3"/><path d="M60 72q20-8 40 0l6 26q2 16-6 28H60q-8-12-6-28Z" fill="#fffdf6"/><path d="M92 74q6 26 4 52h4q8-12 6-28l-6-26Z" fill="#e4e1d4"/><path d="M46 28q2-16 18-14 8 1 16 5 8-4 16-5 16-2 18 14 1 16-6 30H52q-7-14-6-30Z" fill="#ffc94d"/><path d="M58 30q2-7 9-6" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/><path d="M80 19q0 8-7 12M80 19q0 8 7 12" fill="none" stroke="#d99a16" stroke-width="4" stroke-linecap="round"/>',petri:'<circle cx="80" cy="66" r="60" fill="#e9f4f8"/><circle cx="80" cy="66" r="51" fill="#ffb9a3"/><path d="M42 40A46 46 0 0 1 70 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><g fill="#5b34b5"><circle cx="52" cy="58" r="6.5"/><circle cx="62" cy="50" r="6.5"/><circle cx="74" cy="48" r="6.5"/><circle cx="85" cy="53" r="6.5"/><circle cx="93" cy="62" r="6.5"/><circle cx="104" cy="66" r="6.5"/></g><g fill="#5b34b5"><circle cx="56" cy="88" r="6.5"/><circle cx="66" cy="92" r="6.5"/><circle cx="61" cy="81" r="6.5"/></g><g stroke="#e0435c" stroke-width="10" stroke-linecap="round"><path d="M84 88 100 98M106 84 114 90M104 40 112 50"/></g><circle cx="82" cy="72" r="3.5" fill="#fffdf6"/><circle cx="50" cy="72" r="3.5" fill="#fffdf6"/><circle cx="90" cy="32" r="4" fill="#ffc94d"/><circle cx="82" cy="106" r="4" fill="#ffc94d"/>',tooth:'<path d="M14 74h132v44q0 12-12 12H26q-12 0-12-12Z" fill="#f3dcae"/><g fill="#e2bf80"><circle cx="30" cy="96" r="5"/><circle cx="40" cy="114" r="4"/><circle cx="128" cy="98" r="5"/><circle cx="118" cy="116" r="4"/><circle cx="26" cy="116" r="3"/><circle cx="136" cy="116" r="3"/></g><path d="M10 72Q12 56 34 58L52 62V82H10Z" fill="#f48fa3"/><path d="M150 72Q148 56 126 58L108 62V82H150Z" fill="#f48fa3"/><path d="M46 42Q44 14 62 14 72 14 80 20 88 14 98 14 116 14 114 42 113 56 108 68 106 98 98 120 92 130 88 116 85 88 80 86 75 88 72 116 68 130 62 120 54 98 52 68 47 56 46 42Z" fill="#ffc94d"/><path d="M46 42Q44 14 62 14 72 14 80 20 88 14 98 14 116 14 114 42 113 54 108 66 106 48 100 34 90 28 80 34 70 28 60 34 54 48 52 66 47 54 46 42Z" fill="#fffdf6"/><path d="M62 52Q64 42 72 48 80 54 88 48 96 42 98 52 98 66 96 78 95 100 92 114 90 90 84 76 76 76 70 90 68 114 65 100 64 78 62 66 62 52Z" fill="#e0435c"/>'};
+const UJ_SET={"665-213":["denture","tray","rim","mirror"],"665-212":["arti","crown"],"685-221":["petri"],"660-211":["tooth"]};
+function ujId(s){return s&&UJ_SET[s.id]?s.id:"other"}
+function ujArt(id,i){const L=UJ_SET[id]||["crown"];return `<svg class="uj-art" viewBox="0 0 160 134" aria-hidden="true" focusable="false">${UJ_ART[L[i%L.length]]}</svg>`}
+// หัวข้อที่ผิดบ่อย (หน้าสรุปคะแนน)
+function ujTopics(){const many=k=>new Set(set.qs.map(q=>q[k]).filter(Boolean)).size>1,[key,label]=!set.lecture&&many("deck")?["deck","สไลด์"]:["tag","หัวข้อ"],m=new Map();set.qs.forEach((q,i)=>{const v=scoreOf(st.ans[i]);const k=q[key]||"อื่น ๆ";if(!m.has(k))m.set(k,{k,bad:[],done:0,n:0});const a=m.get(k);a.n++;if(v!=null){a.done++;if(v<0.7)a.bad.push(i)}});
+  return{label,L:[...m.values()].sort((a,b)=>b.bad.length-a.bad.length||b.bad.length/(b.done||1)-a.bad.length/(a.done||1))}}
+function ujWeakHtml(done){const {label,L}=ujTopics(),W=L.filter(x=>x.bad.length),max=W.length?W[0].bad.length:1;
+  if(!done)return `<h3>หัวข้อที่ผิดบ่อย</h3><p class="uj-none">ยังไม่ได้ทำข้อไหนในชุดนี้ ทำสักพักแล้วกลับมาดูได้</p>`;
+  if(!W.length)return `<h3>หัวข้อที่ผิดบ่อย</h3><p class="uj-none">ยังไม่มีข้อผิดจาก ${done} ข้อที่ทำ</p>`;
+  const row=(x,i)=>`<li class="${i<3?"top":""}"><div class="uj-t"><b>${esc(x.k)}</b><span>ผิด <strong>${x.bad.length}</strong> จาก ${x.done} ข้อที่ทำ</span></div><div class="uj-b"><i style="width:${x.bad.length/max*100}%"></i></div><button data-ujk="${esc(x.k)}" aria-label="ทวนข้อผิดในหัวข้อ ${esc(x.k)}">ทวน ${x.bad.length} ข้อ</button></li>`;
+  return `<h3>หัวข้อที่ผิดบ่อย <small>แยกตาม${esc(label)}</small></h3><ol>${W.slice(0,3).map(row).join("")}</ol>`+(W.length>3?`<details><summary>ดูอีก ${W.length-3} หัวข้อ</summary><ol>${W.slice(3).map((x,i)=>row(x,i+3)).join("")}</ol></details>`:"")}
+// ---------- จบ v15
 function home(){
   try{leaveQuiz()}catch(e){}
   try{attInfo()}catch(e){}
   set=null;$("home").hidden=false;$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("topTitle").textContent=SITE();document.title=SITE();
-  rpQueue();if(XM)$("wsOpen").hidden=!DATA||!!subj;if(!DATA)return;rpLoad(false);
-  if(!subj){
+  rpQueue();if(XM)$("wsOpen").hidden=!DATA||!!subj;if(!DATA){$("choose").hidden=true;$("cal").hidden=true;return}rpLoad(false);
+  if(subj)zone="phoy";if(!zone){caChoose();caLoad(false);window.scrollTo(0,0);return}if(zone==="cal"){caDraw();caLoad(false);window.scrollTo(0,0);return}caZone("");rpQueue();
+  if(!subj){$("homeBtn").hidden=false;$("homeBtn").textContent="← หน้าแรก";
     $("tabWrap").hidden=true;$("heroH").textContent="เลือกวิชาที่จะทบทวน";$("heroP").textContent="แต่ละวิชามีชุดโพยข้อสอบแยกตามไฟล์ (บางวิชามี quiz ที่แต่งจากสไลด์ lecture ด้วย) คะแนนบันทึกไว้ในเบราว์เซอร์นี้";
     const years=[...new Set(DATA.subjects.map(S=>S.year||0))].sort((x,y)=>x-y);
     $("sets").innerHTML=years.map(y=>`<h3 class="yearh">${y?"ชั้นปีที่ "+y:"วิชาอื่น ๆ"}</h3>`+DATA.subjects.filter(S=>(S.year||0)===y).map(S=>{const sets=S.sets||[];const n=sets.reduce((t,x)=>t+x.n,0),d=sets.reduce((t,x)=>t+setDone(x.id),0);const nr=sets.filter(x=>x.kind!=="lecture").length,nl=sets.length-nr;
-      return `<article class="card subjcard"><div class="code">${esc(S.code)}${S.dept?` · ${esc(S.dept)}`:""}</div><h3>${esc(S.name)}</h3><div class="meta"><span class="pill">โพย ${nr} ชุด</span>${nl?`<span class="pill">lecture ${nl} บท</span>`:""}<span class="pill">${n} ข้อ</span><span class="pill">ทำแล้ว ${d}/${n}</span></div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><button class="go" data-subj="${esc(S.id)}">เข้าวิชานี้ →</button></article>`}).join("")).join("");
-    window.scrollTo(0,0);return;
+      return `<article class="card subjcard" data-uj="${ujId(S)}"><div class="uj-band"><div><div class="code">${esc(S.code)}${S.dept?` · ${esc(S.dept)}`:""}</div><h3>${esc(S.name)}</h3></div>${ujArt(S.id,0)}</div><div class="meta"><span class="pill">โพย ${nr} ชุด</span>${nl?`<span class="pill">lecture ${nl} บท</span>`:""}<span class="pill">${n} ข้อ</span><span class="pill">ทำแล้ว ${d}/${n}</span></div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><button class="go" data-subj="${esc(S.id)}">เข้าวิชานี้ →</button></article>`}).join("")).join("");
+    ujFind();window.scrollTo(0,0);return;
   }
-  const S0=curSubj();if(!S0.loaded){$("tabWrap").hidden=true;$("heroH").textContent=S0.code+" "+S0.name;$("heroP").textContent="กำลังโหลดชุดข้อสอบ…";$("sets").innerHTML="";$("homeBtn").hidden=false;$("homeBtn").textContent="← เลือกวิชา";
+  $("ujFind").hidden=true;const S0=curSubj();if(!S0.loaded){$("tabWrap").hidden=true;$("heroH").textContent=S0.code+" "+S0.name;$("heroP").textContent="กำลังโหลดชุดข้อสอบ…";$("sets").innerHTML="";$("homeBtn").hidden=false;$("homeBtn").textContent="← เลือกวิชา";
     ensureLoaded(S0).then(()=>{if(subj===S0.id&&!set)home()}).catch(()=>{$("heroP").textContent="โหลดวิชานี้ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง"});return}
   const S=curSubj();$("topTitle").textContent=S.code+" "+S.name;
   $("homeBtn").hidden=false;$("homeBtn").textContent="← เลือกวิชา";$("tabWrap").hidden=false;
@@ -875,23 +1020,26 @@ function home(){
   $("tabRecallSub").textContent=`แยกตามไฟล์โพย ${S.recall.length} ชุด`;$("tabLecSub").textContent=`แต่งจากสไลด์ ${S.lectures.length} บท`;
   $("tabRecall").setAttribute("aria-selected",tab==="recall");$("tabLec").setAttribute("aria-selected",tab==="lec");
   const list=tab==="recall"?S.recall:S.lectures;
-  $("sets").innerHTML=list.map(s=>{const x=load(s),t=totals(s,x),m=s.qs.filter(q=>q.t==="m").length,w=s.qs.length-m;
-    return `<article class="card"><h3>${esc(s.title)}</h3><div class="file">${s.lecture?"Lecture":"ไฟล์โพย"}: ${esc(s.file)}</div><div>${esc(s.desc)}</div>
-    <div class="meta"><span class="pill">${s.qs.length} ข้อ</span><span class="pill">ปรนัย ${m}</span><span class="pill">ข้อเขียน ${w}</span><span class="pill">ทำแล้ว ${t.done}/${t.n}</span>${t.done?`<span class="pill">คะแนน ${t.sum.toFixed(1)}</span>`:""}</div>
+  $("sets").innerHTML=list.map((s,ix)=>{const x=load(s),t=totals(s,x),m=s.qs.filter(q=>q.t==="m").length,w=s.qs.length-m;
+    return `<article class="card" data-uj="${ujId(S)}"><div class="uj-head"><div><h3>${esc(s.title)}</h3><div class="file">${s.lecture?"Lecture":"ไฟล์โพย"}: ${esc(s.file)}</div></div><div class="uj-tile">${ujArt(S.id,ix)}</div></div><div>${esc(s.desc)}</div>
+    <div class="meta"><span class="pill">${s.qs.length} ข้อ</span><span class="pill">ปรนัย ${m}</span><span class="pill">ข้อเขียน ${w}</span><span class="pill">ทำแล้ว ${t.done}/${t.n}</span>${t.mDone?`<span class="pill">ปรนัยถูก ${t.mOk}/${t.mDone}</span>`:""}</div>
     <div class="bar"><i style="width:${t.done/t.n*100}%"></i></div>
     <button class="go" data-id="${esc(s.id)}">${t.done?"ทำต่อ":"เริ่มทำชุดนี้"} →</button></article>`}).join("");
   window.scrollTo(0,0);
 }
 $("tabRecall").onclick=()=>{tab="recall";store.set("tab",tab);home()};
 $("tabLec").onclick=()=>{tab="lec";store.set("tab",tab);home()};
-$("sets").addEventListener("click",e=>{const sb=e.target.closest("[data-subj]");if(sb){subj=sb.dataset.subj;home();return}const b=e.target.closest("[data-id]");if(b)openSet(allSets().find(s=>s.id===b.dataset.id))});
-$("homeBtn").onclick=()=>{if(!set&&$("quiz").hidden&&$("sum").hidden)subj=null;home()};
+$("sets").addEventListener("click",e=>{const sb=e.target.closest("[data-subj]");if(sb){subj=sb.dataset.subj;$("ujQ").value="";home();return}const b=e.target.closest("[data-id]");if(b)openSet(allSets().find(s=>s.id===b.dataset.id))});
+$("homeBtn").onclick=()=>{if(!set&&$("quiz").hidden&&$("sum").hidden){if(subj)subj=null;else zone=null}home()};
 
 // ---------- grouping
-function grpModes(s){if(s.modes)return s.modes;if(s.lecture)return[["tag","หัวข้อ"]];if(s.final)return[["tag","หัวข้อ"]];return[["deck","สไลด์"],["src","แหล่งโพย"]]}
+// แหล่งโพยมาก่อน = เรียงข้อ 1 2 3 … ตามไฟล์โพย
+function grpModes(s){const has=k=>s.qs.some(q=>q[k]);const L=(s.modes||(s.lecture||s.final?[["tag","หัวข้อ"]]:[["deck","สไลด์"]])).filter(m=>m[0]!=="rep"&&m[0]!=="src");return !s.lecture&&has("src")?[["src","แหล่งโพย"],...L]:L}
 function groups(){
   const MS=grpModes(set).map(m=>m[0]);const mode=MS.includes(st.grp)?st.grp:MS[0];const map=new Map();
   idxList().forEach(i=>{const q=set.qs[i];const k=(mode==="deck"?q.deck:mode==="src"?q.src:mode==="rep"?q.rep:q.tag)||"อื่น ๆ";if(!map.has(k))map.set(k,[]);map.get(k).push(i)});
+  // แหล่งโพย: แบ่งเป็นช่วงตามลำดับข้อ เลขจึงเรียง 1 2 3 … เสมอ แม้แหล่งสลับกันไปมา
+  if(mode==="src"){const R=[];idxList().forEach(i=>{const k=set.qs[i].src||"อื่น ๆ",l=R[R.length-1];if(l&&l[0]===k)l[1].push(i);else R.push([k,[i]])});return{mode,list:R.map(([k,ids])=>[R.length>1?`${k} · ข้อ ${ids[0]+1}${ids.length>1?"–"+(ids[ids.length-1]+1):""}`:k,ids])}}
   return{mode,list:[...map.entries()]};
 }
 
@@ -905,12 +1053,12 @@ function idxList(){return filter||set.qs.map((_,i)=>i)}
 function answered(q,r){return q.t==="m"?r.pick!=null:(r.kw!=null||!!r.peek)}
 function renderNav(){
   const t=totals(set,st);
-  $("qStat").innerHTML=`ทำแล้ว <b>${t.done}</b>/${t.n} ข้อ · คะแนน <b>${t.sum.toFixed(1)}</b> · ถูกติดกันสูงสุด <b>${st.best||0}</b>${filter?`<br><span class="fmode">โหมด${esc(filterName)} ${filter.length} ข้อ</span>`:""}`;
-  const G=groups(),modes=grpModes(set);
-  $("grpBar").innerHTML=(modes.length>1?`<span class="gl">จัดกลุ่มตาม</span>`+modes.map(([k,l])=>`<button data-gm="${k}" aria-pressed="${G.mode===k}">${l}</button>`).join(""):"")+(filter?`<button data-clear="1" class="clr">แสดงทุกข้อ</button>`:"");
-  $("grpBar").hidden=modes.length<2&&!filter;
-  $("qGrid").innerHTML=G.list.map(([name,ids])=>{const d=ids.filter(i=>scoreOf(st.ans[i])!=null).length;
-    return `<div class="gh"><span>${esc(name)} <small>${d}/${ids.length}</small></span>${ids.length<idxList().length?`<button data-only="${esc(name)}">ทำเฉพาะกลุ่มนี้</button>`:""}</div><div class="grid">`+ids.map(i=>`<button data-q="${i}" class="${cls(scoreOf(st.ans[i]))}${i===cur?" cur":""}${rpOf(set,i).length?" rp":""}" aria-label="ข้อ ${i+1}${rpOf(set,i).length?" มีรีพอร์ต":""}${(v=>v==null?" ยังไม่ได้ทำ":v>=0.7?" ถูก":v>=0.4?" ถูกบางส่วน":" ผิด")(scoreOf(st.ans[i]))}"${i===cur?' aria-current="true"':""}>${i+1}</button>`).join("")+`</div>`}).join("");
+  $("qStat").innerHTML=`ทำแล้ว <b>${t.done}</b>/${t.n} ข้อ ${t.mDone?`· ปรนัยถูก <b>${t.mOk}</b>/${t.mDone} `:""}${t.wOk+t.wNo?`· ข้อเขียนตอบได้ <b>${t.wOk}</b>/${t.wOk+t.wNo} `:""}· ถูกติดกันสูงสุด <b>${st.best||0}</b>${filter?`<br><span class="fmode">โหมด${esc(filterName)} ${filter.length} ข้อ</span>`:""}`;
+  const G=groups(),modes=grpModes(set),vrN=set.qs.filter(vrOdd).length;
+  $("grpBar").innerHTML=(modes.length>1?`<span class="gl">จัดกลุ่มตาม</span>`+modes.map(([k,l])=>`<button data-gm="${k}" aria-pressed="${G.mode===k}">${l}</button>`).join(""):"")+(vrN&&!filter?`<button data-vr="1" class="vrf">ข้อที่ไม่ตรงแหล่งข้อมูล (${vrN})</button>`:"")+(filter?`<button data-clear="1" class="clr">แสดงทุกข้อ</button>`:"");
+  $("grpBar").hidden=modes.length<2&&!filter&&!vrN;
+  $("qGrid").innerHTML=G.list.map(([name,ids])=>{const d=ids.filter(i=>didOf(st.ans[i])).length;
+    return `<div class="gh"><span>${esc(name)} <small>${d}/${ids.length}</small></span>${ids.length<idxList().length?`<button data-only="${esc(name)}">ทำเฉพาะกลุ่มนี้</button>`:""}</div><div class="grid">`+ids.map(i=>`<button data-q="${i}" class="${ansCls(st.ans[i])}${i===cur?" cur":""}${rpOf(set,i).length?" rp":""}${vrOdd(set.qs[i])?" vrq":""}" aria-label="ข้อ ${i+1}${vrOdd(set.qs[i])?" เฉลยไม่ตรงแหล่งข้อมูล":""}${rpOf(set,i).length?" มีรีพอร์ต":""}${({"":" ยังไม่ได้ทำ",ok:" ถูก",mid:" ทำแล้ว ยังไม่ได้บอกผล",bad:" ผิด"})[ansCls(st.ans[i])]}"${i===cur?' aria-current="true"':""}>${i+1}</button>`).join("")+`</div>`}).join("");
 }
 function render(){
   const t=totals(set,st),L=idxList(),p=L.indexOf(cur);
@@ -920,7 +1068,7 @@ function render(){
   $("soundBtn").setAttribute("aria-pressed",soundOn);$("soundBtn").classList.toggle("off",!soundOn);$("soundBtn2").setAttribute("aria-pressed",soundOn);$("soundBtn2").textContent="เสียงเอฟเฟกต์: "+(soundOn?"เปิด":"ปิด");
   if(!$("navDrawer").hidden)renderNav();
   const q=set.qs[cur],r=st.ans[cur]||{},done=answered(q,r);
-  let h=`<article class="qcard"><div class="qtop"><span class="kind">${q.bank?"จับคู่":q.t==="m"?"ปรนัย":"ข้อเขียน"}</span>${q.x?`<span class="chip part">นอกโพย</span>`:""}${q.deck&&!set.lecture?`<span class="chip deck" title="${esc(q.deck)}">${esc(q.deck)}</span>`:""}${q.tag?`<span class="chip">${esc(q.tag)}</span>`:""}${q.dup?`<span class="chip dup">ข้อซ้ำ</span>`:""}${q.ai?`<span class="chip ai">AI gen เอง</span>`:""}${q.src&&!set.lecture?`<span class="chip src">${esc(q.src)}</span>`:""}${rpBtn()}</div>${rpLine()}<h2 class="qtext">${esc(fmtQ(q.q))}</h2>`;
+  let h=`<article class="qcard"><div class="qtop"><span class="kind">${q.bank?"จับคู่":q.t==="m"?"ปรนัย":"ข้อเขียน"}</span>${q.x?`<span class="chip part">นอกโพย</span>`:""}${q.deck&&!set.lecture?`<span class="chip deck" title="${esc(q.deck)}">${esc(q.deck)}</span>`:""}${q.tag?`<span class="chip">${esc(q.tag)}</span>`:""}${q.dup?`<span class="chip dup">ข้อซ้ำ</span>`:""}${q.ai?`<span class="chip ai">AI gen เอง</span>`:""}${q.src&&!set.lecture?`<span class="chip src">${esc(q.src)}</span>`:""}${done&&vrOdd(q)?`<span class="chip vrchip">ไม่ตรงแหล่งข้อมูล</span>`:""}${rpBtn()}</div>${rpLine()}<h2 class="qtext">${esc(fmtQ(q.q))}</h2>`;
   if(q.img)h+=`<button class="qimgbtn" data-qimg="1" aria-label="ขยายรูปประกอบโจทย์"><img class="qimg" src="${esc(q.img)}" alt="รูปประกอบคำถามข้อ ${cur+1}" loading="lazy"></button>`;
   if(q.t==="m"){
     const ord=st.order[cur];
@@ -943,25 +1091,28 @@ const ICON_OK='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true
 const ICON_BAD='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const ICON_MID='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12h10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
 const PRAISE=["เยี่ยมมาก!","ถูกต้อง!","เก่งมาก!","แม่นมาก!","สุดยอด!"];
+// ป้ายเทียบแหล่งข้อมูล (q.vr) แยกจากคำอธิบาย เฉลยยังตามโพย
+const VR_T={ok:"ตรงกับแหล่งข้อมูล",no:"เฉลยตามโพย แต่ไม่ตรงกับแหล่งข้อมูล",open:"เฉลยตามโพย แต่แหล่งข้อมูลให้คำตอบต่างกัน"};
+const vrOdd=q=>!!q.vr&&(q.vr.s==="no"||q.vr.s==="open");
+function vrHtml(q){const v=q.vr;if(!v||!VR_T[v.s])return"";const L=v.r.filter(x=>/^https:\/\//.test(x[1]));return `<section class="vr vr-${v.s}"><h4><i aria-hidden="true">${v.s==="ok"?"✓":v.s==="no"?"!":"?"}</i>${v.k==="ai"?VR_T[v.s].replace("เฉลยตามโพย","โพยไม่มีเฉลย AI เลือกให้"):VR_T[v.s]}</h4>${v.p?`<p>แหล่งข้อมูลระบุ: ${esc(v.p)}</p>`:""}<details><summary>ดูแหล่งข้อมูล (${L.length})</summary><ul>${L.map(x=>`<li><a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a></li>`).join("")}</ul></details></section>`}
 function renderSheet(q,r){
   const sh=$("sheet"),v=scoreOf(Object.keys(r).length?r:null);let kind="info",title="",sub="";
   if(q.t==="m"){if(r.correct){kind="ok";title=PRAISE[cur%PRAISE.length];sub=combo>=2?`ถูกติดกัน ${combo} ข้อ`:""}else{kind="bad";title="ยังไม่ถูก";sub="คำตอบที่ถูก: "+q.o[q.a]}}
-  else if(v==null){kind="info";title="เฉลยข้อนี้";sub="เทียบกับคำตอบของคุณ แล้วให้คะแนนตัวเองด้านล่าง"}
-  else if(v>=0.7){kind="ok";title="ครบประเด็นสำคัญ!";sub=combo>=2?`ถูกติดกัน ${combo} ข้อ`:""}
-  else if(v>=0.4){kind="mid";title="ได้บางส่วน";sub="ดูจุดที่ยังขาดด้านล่าง"}else{kind="bad";title="ยังขาดหลายจุด";sub="ดูเฉลยด้านล่าง"}
+  else if(v==null){kind="info";title="เทียบกับเฉลย";sub="แล้วบอกตัวเองว่าตอบได้ไหม"}
+  else if(v===1){kind="ok";title="ตอบได้";sub=combo>=2?`ถูกติดกัน ${combo} ข้อ`:""}else{kind="bad";title="ยังไม่ได้";sub="เก็บไว้ในข้อที่ต้องทวนแล้ว"}
   sh.className="sheet s-"+kind+(sheetOpen?" open":"");
   $("sheetHandle").setAttribute("aria-expanded",sheetOpen);
   $("shHead").innerHTML=`${kind==="ok"?ICON_OK:kind==="mid"?ICON_MID:kind==="bad"?ICON_BAD:ICON_MID}<div><div class="sh-title">${esc(title)}</div>${sub?`<div class="sh-sub">${esc(sub)}</div>`:""}</div><button class="sh-toggle" id="shToggle">${sheetOpen?"ย่อ":"ดูคำอธิบาย"}</button>`;
   let b="";
   if(q.t==="m"){b+=`<section class="sbox"><h4>คำอธิบาย</h4><p>${esc(q.e)}</p>${q.n?`<p class="note">หมายเหตุ: ${esc(q.n)}</p>`:""}${q.ref?`<p class="refl">สไลด์: ${esc(q.ref)}</p>`:""}</section><button class="linkbtn" id="redo">ลองตอบข้อนี้ใหม่</button>`}
   else{const hit=r.hits||[];
-    b+=`<section class="sbox kp-${r.kw!=null?cls(r.kw):"plain"}"><h4>${r.kw!=null?`ตรวจเร็ว · ครบ ${hit.filter(Boolean).length}/${q.k.length} จุดสำคัญ`:"จุดสำคัญที่ควรมี"}</h4><ul class="kp">${q.k.map((p,i)=>`<li class="${r.kw!=null?(hit[i]?"y":"n"):"d"}">${esc(p[0])}</li>`).join("")}</ul></section>`;
+    b+=`<section class="sbox model"><h4>ตัวอย่างคำตอบที่ดี</h4><p>${esc(q.m)}</p>${q.n?`<p class="note">หมายเหตุ: ${esc(q.n)}</p>`:""}${q.ref?`<p class="refl">สไลด์: ${esc(q.ref)}</p>`:""}</section>`;
+    b+=`<div class="selfrow selfw"><span>ข้อนี้ตอบได้ไหม</span><div class="selfb">${[[1,"ตอบได้","ok"],[0,"ยังไม่ได้","bad"]].map(([x,l,c])=>`<button data-s="${x}" class="sb-${c}" aria-pressed="${v===x}">${l}</button>`).join("")}</div></div>`;
+    b+=`<section class="sbox kp-plain"><h4>${r.kw!=null?`จุดสำคัญ · เจอในคำตอบ ${hit.filter(Boolean).length}/${q.k.length}`:"จุดสำคัญที่ควรมี"}</h4><ul class="kp">${q.k.map((p,i)=>`<li class="${r.kw!=null&&hit[i]?"y":"d"}">${esc(p[0])}</li>`).join("")}</ul>${r.kw!=null?`<p class="refl">เทียบจากคำที่พิมพ์ ถ้าใช้คำอื่นอาจไม่เจอ ไม่นับเป็นคะแนน</p>`:""}</section>`;
     if(r.ai)b+=`<section class="sbox ai-res"><h4>Claude ให้ ${r.ai.score}/${r.ai.max} · ${esc(r.ai.verdict||"")}</h4><p>${esc(r.ai.feedback||"")}</p>${r.ai.missed&&r.ai.missed.length?`<p><b>ที่ยังขาด:</b> ${esc(r.ai.missed.join(" · "))}</p>`:""}</section>`;
     if(r.aiErr)b+=`<p class="note">${esc(r.aiErr)}</p>`;
-    b+=`<section class="sbox model"><h4>ตัวอย่างคำตอบที่ดี</h4><p>${esc(q.m)}</p>${q.n?`<p class="note">หมายเหตุ: ${esc(q.n)}</p>`:""}${q.ref?`<p class="refl">สไลด์: ${esc(q.ref)}</p>`:""}</section>`;
-    b+=`<div class="selfrow"><span>ให้คะแนนตัวเอง</span><div class="seg">${[[1,"ถูก"],[0.5,"บางส่วน"],[0,"ผิด"]].map(([s,l])=>`<button data-s="${s}" aria-pressed="${r.self===s}">${l}</button>`).join("")}</div></div>`;
     b+=`<div class="srow">${sample&&r.text?`<button id="aiBtn" class="pill">${aiBusy?"Claude กำลังตรวจ…":"ให้ Claude ตรวจตามความหมาย"}</button>`:""}<button class="linkbtn" id="redoW">แก้คำตอบ</button></div>`}
-  b+=afterBlock(q,r);
+  b=vrOdd(q)?vrHtml(q)+b:b+vrHtml(q);b+=afterBlock(q,r);
   $("shBody").innerHTML=b;
 }
 function sfx(ok){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t0=actx.currentTime;
@@ -1010,7 +1161,7 @@ $("qGrid").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(
 function doCheck(){const q=set.qs[cur];
   if(q.t==="m"){if(pending==null)return;st.ans[cur]={pick:pending,correct:pending===q.a};bumpCombo(pending===q.a);pending=null;sheetOpen=true;render();return}
   const text=$("txt").value.trim();if(!text){$("txt").focus();toast("พิมพ์คำตอบก่อน หรือกด “ดูเฉลยเลย”");return}
-  const hits=q.k.map(p=>kwHit(text,p[1]));const prev=st.ans[cur]||{};st.ans[cur]={text,hits,kw:hits.filter(Boolean).length/q.k.length,peek:true,self:prev.text===text?prev.self:null};bumpCombo(st.ans[cur].kw>=0.7);sheetOpen=true;render()}
+  const hits=q.k.map(p=>kwHit(text,p[1]));const prev=st.ans[cur]||{};st.ans[cur]={text,hits,kw:hits.filter(Boolean).length/q.k.length,peek:true,self:prev.text===text?prev.self:null};sheetOpen=true;render()}
 function qClick(e){
   if(e.target.closest("[data-rp]")){rpShow();return}
   if(set&&afterClick(e))return;
@@ -1024,7 +1175,7 @@ function qClick(e){
   if(e.target.closest("#peek")){st.ans[cur]={...(st.ans[cur]||{}),text:$("txt").value,peek:true};sheetOpen=true;render();return}
   if(e.target.closest("#aiBtn")){aiGrade();return}
   if(e.target.closest("#shToggle")||e.target.closest("#sheetHandle")){sheetOpen=!sheetOpen;render();return}
-  const s=e.target.closest("[data-s]");if(s){const r=st.ans[cur]||{};r.self=+s.dataset.s;r.peek=true;st.ans[cur]=r;render()}
+  const s=e.target.closest("[data-s]");if(s){const r=st.ans[cur]||{},first=scoreOf(r)==null;r.self=+s.dataset.s;r.peek=true;st.ans[cur]=r;if(first)bumpCombo(r.self===1);render()}
 }
 ["qBox","sheet"].forEach(id=>$(id).addEventListener("click",qClick));
 $("qBox").addEventListener("input",e=>{if(e.target.id==="txt"){const r=st.ans[cur]||{};r.text=e.target.value;st.ans[cur]=r;save()}});
@@ -1063,8 +1214,7 @@ ${q.k.map((p,i)=>`${i+1}. ${p[0]}`).join("\n")}
     const m=(res.text||"").match(/\{[\s\S]*\}/);const j=JSON.parse(m?m[0]:res.text);
     const score=Math.max(0,Math.min(10,Math.round(+j.score||0)));
     r.ai={score,max:10,verdict:String(j.verdict||""),missed:[...(j.missed||[]),...(j.wrong||[]).map(w=>"ผิด: "+w)].map(String).slice(0,8),feedback:String(j.feedback||"")};
-    r.self=null;
-  }catch(err){r.aiErr=err&&err.code==="rate_limited"?"เรียก Claude ถี่เกินไป รอสักครู่แล้วลองใหม่":err&&err.code==="not_granted"?"ยังไม่ได้อนุญาตให้หน้านี้ใช้ Claude":"Claude ตรวจไม่สำเร็จ ใช้ผลตรวจเร็วหรือให้คะแนนตัวเองแทน";if(err&&err.code==="not_granted")sample=null}
+  }catch(err){r.aiErr=err&&err.code==="rate_limited"?"เรียก Claude ถี่เกินไป รอสักครู่แล้วลองใหม่":err&&err.code==="not_granted"?"ยังไม่ได้อนุญาตให้หน้านี้ใช้ Claude":"Claude ตรวจไม่สำเร็จ เทียบกับเฉลยเองได้เลย";if(err&&err.code==="not_granted")sample=null}
   aiBusy=false;st.ans[cur]=r;if(set)render();
 }
 
@@ -1072,24 +1222,21 @@ ${q.k.map((p,i)=>`${i+1}. ${p[0]}`).join("\n")}
 function summary(){
   $("quiz").hidden=true;$("sum").hidden=false;$("homeBtn").hidden=false;$("homeBtn").textContent="← หน้าวิชา";const t=totals(set,st);
   $("sTitle").textContent="สรุปคะแนน · "+set.title;$("sFile").textContent=(set.lecture?"Lecture: ":"ไฟล์โพย: ")+set.file;
-  const by=key=>{const m=new Map();set.qs.forEach((q,i)=>{const k=q[key]||"อื่น ๆ";if(!m.has(k))m.set(k,[0,0,0]);const v=scoreOf(st.ans[i]);const a=m.get(k);a[2]++;if(v!=null){a[0]+=v;a[1]++}});return[...m.entries()]};
-  const mq=set.qs.map((q,i)=>[q,i]).filter(([q])=>q.t==="m"),wq=set.qs.map((q,i)=>[q,i]).filter(([q])=>q.t!=="m");
-  const part=a=>{let d=0,s=0;a.forEach(([q,i])=>{const v=scoreOf(st.ans[i]);if(v!=null){d++;s+=v}});return`${s.toFixed(1)}/${a.length} (ทำ ${d})`};
-  $("sPct").textContent=Math.round(t.sum/t.n*100)+"%";$("sRing").style.setProperty("--p",Math.round(t.sum/t.n*100));try{leaveQuiz()}catch(e){};$("sum").hidden=false;if(t.done===t.n&&t.sum/t.n>=0.8)confetti();else if(XM&&t.done===t.n)xmRain(26);xmGreet(document.querySelector("#sum .big"));
-  const key=set.modes?set.modes[0][0]:set.lecture||set.final?"tag":"part";
-  $("sDetail").innerHTML=`คะแนน <b>${t.sum.toFixed(1)}</b> จาก ${t.n} ข้อ<br>ปรนัย ${part(mq)} · ข้อเขียน ${part(wq)}<br>ยังไม่ได้ทำ ${t.n-t.done} ข้อ`+
-    `<br>`+by(key).map(([k,[s,d,n]])=>`${esc(k)} ${s.toFixed(1)}/${n}`).join(" · ");
-  $("sBar").style.width=(t.sum/t.n*100)+"%";
-  const weak=set.qs.map((q,i)=>i).filter(i=>{const v=scoreOf(st.ans[i]);return v==null||v<0.7});
-  $("sRows").innerHTML=weak.length?weak.map(i=>{const v=scoreOf(st.ans[i]);return`<button data-g="${i}"><em style="color:var(--${v==null?"mute":cls(v)==="mid"?"mid":"bad"})">ข้อ ${i+1}</em><span>${esc(set.qs[i].q.slice(0,90))}${set.qs[i].q.length>90?"…":""}</span></button>`}).join(""):`<p>ตอบถูกครบทุกข้อแล้ว</p>`;
+  const useM=t.m>0,ok=useM?t.mOk:t.wOk,tot=useM?t.mDone:t.wOk+t.wNo,pct=tot?Math.round(ok/tot*100):0,wait=t.wDone-t.wOk-t.wNo;
+  $("sPct").textContent=tot?pct+"%":"–";$("sRing").style.setProperty("--p",pct);$("sRing").dataset.l=useM?"ปรนัย":"ข้อเขียน";try{leaveQuiz()}catch(e){};$("sum").hidden=false;if(t.done===t.n&&pct>=80)confetti();else if(XM&&t.done===t.n)xmRain(26);xmGreet(document.querySelector("#sum .big"));
+  $("sDetail").innerHTML=(t.m?`<p><b>ปรนัย</b> ถูก <b>${t.mOk}</b> จาก ${t.mDone} ข้อที่ทำ</p>`:"")+(t.w?`<p><b>ข้อเขียน</b> ตอบได้ <b>${t.wOk}</b> · ยังไม่ได้ ${t.wNo}${wait?` · ยังไม่ได้บอกผล ${wait}`:""}</p>`:"")+`<p>ทำแล้ว ${t.done}/${t.n} ข้อ</p>`;
+  $("sum").dataset.uj=ujId(subjOf(set));$("ujWeak").innerHTML=ujWeakHtml(t.done);
+  $("sBar").style.width=(t.done/t.n*100)+"%";
+  const weak=set.qs.map((q,i)=>i).filter(i=>didOf(st.ans[i])&&scoreOf(st.ans[i])!==1);
+  $("sRows").innerHTML=weak.length?weak.map(i=>{const v=scoreOf(st.ans[i]);return`<button data-g="${i}"><em style="color:var(--${v==null?"mid":"bad"})">ข้อ ${i+1}</em><span>${esc(set.qs[i].q.slice(0,90))}${set.qs[i].q.length>90?"…":""}</span></button>`}).join(""):`<p>${t.done?"ยังไม่มีข้อที่ผิด":"ยังไม่ได้ทำข้อไหน"}</p>`;
   window.scrollTo(0,0);
 }
 function backToQuiz(){$("sum").hidden=true;$("quiz").hidden=false;document.body.classList.add("inquiz");pending=null;sheetOpen=false;closeNav();render();window.scrollTo(0,0)}
 $("sRows").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){filter=null;cur=+b.dataset.g;backToQuiz()}});
 $("sBack").onclick=backToQuiz;
-function retryWeak(){const weak=set.qs.map((q,i)=>i).filter(i=>{const v=scoreOf(st.ans[i]);return v!=null&&v<0.7});if(!weak.length){toast("ยังไม่มีข้อที่ผิดในชุดนี้");return}
-  weak.forEach(i=>{const q=set.qs[i];if(q.t==="m"){delete st.ans[i];st.order[i]=ordFor(q)}else{const r=st.ans[i]||{};st.ans[i]={text:r.text}}});filter=weak;filterName="ทวนข้อที่ผิด";cur=weak[0];backToQuiz()}
-$("sRetry").onclick=retryWeak;$("wrongBtn").onclick=()=>{if(filter){filter=null;filterName="";closeNav();render();return}retryWeak()};
+function retryWeak(only,name){const weak=Array.isArray(only)?only:set.qs.map((q,i)=>i).filter(i=>{const v=scoreOf(st.ans[i]);return v!=null&&v<0.7});if(!weak.length){toast("ยังไม่มีข้อที่ผิดในชุดนี้");return}
+  weak.forEach(i=>{const q=set.qs[i];if(q.t==="m"){delete st.ans[i];st.order[i]=ordFor(q)}else{const r=st.ans[i]||{};st.ans[i]={text:r.text}}});filter=weak;filterName=name?"ทวน: "+name:"ทวนข้อที่ผิด";cur=weak[0];backToQuiz()}
+$("sRetry").onclick=()=>retryWeak();$("ujWeak").addEventListener("click",e=>{const b=e.target.closest("[data-ujk]");if(!b)return;const x=ujTopics().L.find(y=>y.k===b.dataset.ujk);if(x)retryWeak(x.bad,x.k)});$("wrongBtn").onclick=()=>{if(filter){filter=null;filterName="";closeNav();render();return}retryWeak()};
 $("sumBtn").onclick=()=>{closeNav();summary()};
 function askReset(){$("dlgText").textContent=`ล้างคำตอบทั้งหมดของชุด “${set.title}” แล้วเริ่มใหม่?`;$("dlg").hidden=false;$("dlgYes").focus()}
 $("resetBtn").onclick=()=>{closeNav();askReset()};$("sReset").onclick=askReset;$("dlgNo").onclick=()=>$("dlg").hidden=true;
@@ -1281,7 +1428,7 @@ $("rpScrim").onclick=rpHide;
 document.addEventListener("keydown",e=>{if(RP.open&&e.key==="Escape"){rpHide();e.stopPropagation()}},true);
 // ช่องคัดกรอง (เฉพาะผู้ดูแล)
 function rpGroups(){const m=new Map();RP.list.forEach(r=>{const k=r.sid+"|"+(r.xk||"")+"|"+r.qid;if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return[...m.entries()].map(([k,rs])=>({k,rs:rs.sort(rpRank),t:Math.max(...rs.map(r=>r.at))})).sort((a,b)=>b.t-a.t)}
-function rpQueue(){const b=$("rpQueue");if(!b)return;if(!DATA||!rpAdmin()){b.hidden=true;b.innerHTML="";return}const G=rpGroups();b.hidden=false;
+function rpQueue(){const b=$("rpQueue");if(!b)return;if(!DATA||!rpAdmin()||zone!=="phoy"){b.hidden=true;b.innerHTML="";return}const G=rpGroups();b.hidden=false;
   b.innerHTML=`<button class="rpq-h" id="rpqT" aria-expanded="${RP.qopen}">${RP_FLAG}<span>ช่องคัดกรองรีพอร์ต</span><b class="${G.length?"on":""}">${G.length} ข้อ</b></button>`+(RP.qopen?(RP.state==="err"?`<p class="note">${esc(RP.err)}</p>`:"")+(G.length?`<ul class="rpq-l">${G.map(g=>{const r=g.rs[0];return `<li><button class="rpq-go" data-rpgo="${esc(g.k)}"><span class="rpq-m">${esc(r.subj)} · ${esc(r.st)}${r.xk?" · นอกโพย":""} · ข้อ ${r.qi+1}<em>${g.rs.length}</em></span><strong>${esc(r.q)}</strong><span>${r.n?`เห็นด้วย ${r.n} · `:""}${esc(r.name)}: ${esc(r.text.slice(0,140))}</span></button></li>`}).join("")}</ul>`:RP.state==="err"?"":`<p class="hint">ไม่มีข้อที่ถูกรีพอร์ต</p>`)+`<div class="rpq-b"><button data-rpre="1">โหลดใหม่</button>${G.length?`<button data-rpcp="1">คัดลอกทั้งหมด</button>`:""}</div>`:"")}
 async function rpGo(k){const g=rpGroups().find(x=>x.k===k);if(!g)return;const r=g.rs[0],S=DATA.subjects.find(x=>x.id===r.subj);if(!S){toast("ไม่พบวิชานี้");return}
   try{await ensureLoaded(S)}catch(e){toast("โหลดวิชานี้ไม่สำเร็จ");return}
@@ -1344,6 +1491,146 @@ if(XM){
   $("wsPanel").addEventListener("input",e=>{if(e.target.id==="wsText"){WS.draft=e.target.value;$("wsN").textContent=WS.draft.length+"/"+WS_MAX}if(e.target.id==="wsNm")store.set("rp-name",{own:true,name:e.target.value.slice(0,30)})});
   $("wsScrim").onclick=wsHide;$("wsOpen").onclick=wsShow;document.addEventListener("keydown",e=>{if(WS.open&&e.key==="Escape"){wsHide();e.stopPropagation()}},true)}
 
+// ---------- v16 หน้าเลือก + ปฏิทินสอบและงาน (โค้ดขึ้นต้น ca/CA)
+// รายการของชั้นอยู่ใน Firestore เอกสารเดียว quiz/calendar {items:[…]} (อ่านครั้งเดียวได้ครบ) · ข้อเสนอของเพื่อนอยู่ใน proposals รอผู้ดูแลอนุมัติ · ของส่วนตัวอยู่ในเบราว์เซอร์
+let zone=null;
+const CA={items:[],prop:[],at:0,state:"idle",err:"",ym:null,day:"",kind:"",form:null,open:false,drafts:[],arm:"",busy:false,back:null,old:false};
+const CA_KIND={exam:"สอบ",quiz:"ควิซ",work:"งานส่ง",other:"อื่น ๆ"};
+const CA_REM=[[0,"ปิด"],[1,"1 วันก่อน"],[3,"3 วันก่อน"],[7,"7 วันก่อน"]];
+const caPad=n=>String(n).padStart(2,"0"),caIso=d=>d.getFullYear()+"-"+caPad(d.getMonth()+1)+"-"+caPad(d.getDate()),caDate=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)},caToday=()=>caIso(new Date());
+const caLeft=s=>Math.round((caDate(s)-caDate(caToday()))/864e5);
+const caWhen=n=>n===0?"วันนี้":n===1?"พรุ่งนี้":n>1?`อีก ${n} วัน`:`ผ่านมา ${-n} วัน`;
+const caDay=(s,o)=>caDate(s).toLocaleDateString("th-TH",o||{weekday:"short",day:"numeric",month:"short"});
+const caOk=x=>x&&typeof x.title==="string"&&x.title.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")&&caIso(caDate(x.date))===x.date&&CA_KIND[x.kind];
+const caMine=()=>(store.get("ca-me")||[]).filter(caOk).map(x=>({...x,me:1})),caDone=()=>store.get("ca-done")||[],caRem=()=>+store.get("ca-rem")||0;
+const caId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const caSort=(a,b)=>(a.date+(a.time||"99")).localeCompare(b.date+(b.time||"99"));
+const caAll=()=>[...CA.items,...caMine()].sort(caSort);
+// ที่เก็บ: โหมดไฟล์ใช้เครื่องนี้ · โหมดล็อกอินใช้ Firebase
+const caLocal={async doc(){return store.get("ca-doc")||{items:[]}},async put(d){store.set("ca-doc",d)},async list(){return store.get("ca-prop")||[]},async add(d){const id=caId();store.set("ca-prop",[...(store.get("ca-prop")||[]),{...d,id,at:Date.now()}]);return id},async remove(id){store.set("ca-prop",(store.get("ca-prop")||[]).filter(x=>x.id!==id))},async alive(id){return(store.get("ca-prop")||[]).some(x=>x.id===id)}};
+function caBack(){return FBC?(FB?{doc:()=>FB.get("calendar").then(d=>d||{items:[]}),put:d=>FB.put("calendar",d),...(FB.ca||{})}:null):caLocal}
+function caErr(e){const c=String(e&&(e.code||e.message)||e);return/permission/.test(c)?"ส่วนนี้ยังไม่เปิดใช้ ผู้ดูแลต้องวาง Firestore Rules ชุดใหม่ก่อน":/unavailable|network|offline/i.test(c)?"เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"ทำรายการไม่สำเร็จ ("+c.slice(0,60)+")"}
+async function caLoad(force){const B=caBack();if(!B||(!force&&CA.state==="ok"&&Date.now()-CA.at<60000))return;if(CA.state!=="ok")CA.state="load";
+  try{const d=await B.doc();CA.items=(d.items||[]).filter(caOk);CA.state="ok";CA.at=Date.now();CA.err=""}catch(e){CA.state="err";CA.err=caErr(e)}
+  if(rpAdmin()&&B.list)try{CA.prop=(await B.list()).filter(caOk).sort(caSort)}catch(e){CA.prop=[];CA.perr=caErr(e)}
+  await caCheckOwn(B);if(!set)zone==="cal"?caDraw():zone?0:caChoose()}
+// ข้อเสนอของฉัน: ลงปฏิทินแล้ว = เอาออกจากรายการรอ · ถูกลบ = แจ้งว่าไม่ผ่าน
+async function caCheckOwn(B){const own=store.get("ca-own")||[];if(!own.length||CA.state!=="ok")return;const keep=[];
+  for(const x of own){if(CA.items.some(i=>i.from===x.id))continue;if(x.no){keep.push(x);continue}let ok=true;try{ok=B.alive?await B.alive(x.id):true}catch(e){ok=true}keep.push(ok?x:{...x,no:1})}store.set("ca-own",keep)}
+async function caSave(fn){const B=caBack(),d=await B.doc(),lim=caIso(new Date(Date.now()-200*864e5));const items=fn((d.items||[]).filter(caOk)).filter(x=>x.date>=lim).sort(caSort);await B.put({items,prev:(d.items||[]).filter(caOk),updated:new Date().toISOString()});CA.items=items;CA.undo=true;CA.state="ok";CA.at=Date.now()}
+// ---------- หน้าเลือก
+const CA_ART='<svg class="uj-art" viewBox="0 0 160 134" aria-hidden="true" focusable="false"><rect x="22" y="20" width="116" height="104" rx="16" fill="#fffdf6"/><path d="M22 36q0-16 16-16h84q16 0 16 16v14H22Z" fill="#ffc94d"/><path d="M52 10v20M108 10v20" stroke="#8a5a00" stroke-width="9" stroke-linecap="round"/><g fill="#e4e1d4"><rect x="36" y="62" width="18" height="16" rx="5"/><rect x="62" y="62" width="18" height="16" rx="5"/><rect x="88" y="62" width="18" height="16" rx="5"/><rect x="114" y="62" width="12" height="16" rx="5"/><rect x="36" y="90" width="18" height="16" rx="5"/><rect x="88" y="90" width="18" height="16" rx="5"/></g><circle cx="71" cy="98" r="17" fill="#e0435c"/><path d="m63 98 6 6 11-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function caSoon(n){const D=caDone();return caAll().filter(x=>{const l=caLeft(x.date);return l>=0&&l<=n&&!D.includes(x.id)})}
+function caZone(on){$("cal").hidden=on!=="cal";$("choose").hidden=on!=="choose";$("sets").hidden=!!on;document.querySelectorAll("#home .info").forEach(x=>x.hidden=!!on);if(on){$("ujFind").hidden=true;$("tabWrap").hidden=true;$("rpQueue").hidden=true;$("admin").hidden=true}else $("admin").hidden=!(FBC&&isAdmin(FBUSER))}
+function caChoose(){caZone("choose");$("heroH").textContent="วันนี้จะทำอะไร";$("heroP").textContent="";$("homeBtn").hidden=true;
+  const nx=caSoon(400)[0],r=caRem(),S=r&&store.get("ca-hide")!==caToday()?caSoon(r):[],p=rpAdmin()?CA.prop.length:0;
+  $("choose").innerHTML=(S.length?`<section class="ca-rem" aria-label="ใกล้ถึงกำหนด"><h3>ใกล้ถึงกำหนด</h3><ul>${S.slice(0,4).map(x=>`<li><b>${esc(x.title)}</b><span>${caWhen(caLeft(x.date))}${x.time?" "+esc(x.time)+" น.":""}</span></li>`).join("")}</ul>${S.length>4?`<p>และอีก ${S.length-4} รายการ</p>`:""}<button data-cahide="1">ปิดของวันนี้</button></section>`:"")+
+    `<div class="ca-two"><button class="ca-pick" data-zone="phoy" data-uj="665-213">${ujArt("660-211",0)}<span><b>ทำโพย</b><small>${DATA.subjects.length} วิชา ${DATA.subjects.reduce((n,s)=>n+(s.sets||[]).reduce((t,x)=>t+x.n,0),0)} ข้อ</small></span></button><button class="ca-pick" data-zone="cal" data-uj="665-212">${CA_ART}<span><b>ปฏิทินสอบ</b><small>${nx?`${esc(nx.title)} ${caWhen(caLeft(nx.date))}`:CA.state==="load"?"กำลังโหลด…":"ดูวันสอบ ควิซ และงานที่ต้องส่ง"}</small>${p?`<em>รออนุมัติ ${p}</em>`:""}</span></button></div>`}
+// ---------- หน้าปฏิทิน
+function caMonth(L){const[y,m]=CA.ym,f=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),lead=f.getDay(),T=caToday(),by={};L.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));let h="";
+  for(let i=0;i<lead;i++)h+="<span></span>";
+  for(let d=1;d<=n;d++){const s=y+"-"+caPad(m+1)+"-"+caPad(d),E=by[s]||[];h+=`<button data-cad="${s}" class="${s===T?"now":""}" aria-pressed="${CA.day===s}" aria-label="${esc(caDay(s,{day:"numeric",month:"long"}))}${E.length?` มี ${E.length} รายการ`:""}">${d}<i>${E.slice(0,3).map(x=>`<u class="k-${x.kind}"></u>`).join("")}</i></button>`}
+  return `<section class="ca-m"><div class="ca-mh"><button data-cam="-1" aria-label="เดือนก่อน">‹</button><h3>${f.toLocaleDateString("th-TH",{month:"long",year:"numeric"})}</h3><button data-cam="1" aria-label="เดือนถัดไป">›</button></div><div class="ca-w" aria-hidden="true">${["อา","จ","อ","พ","พฤ","ศ","ส"].map(x=>`<span>${x}</span>`).join("")}</div><div class="ca-g">${h}</div></section>`}
+function caRow(x){const l=caLeft(x.date),done=caDone().includes(x.id),S=DATA&&DATA.subjects.find(s=>s.id===x.subj),can=x.me||rpAdmin();
+  return `<li class="ca-i${done?" done":""}"><div class="ca-d k-${x.kind}"><b>${caDate(x.date).getDate()}</b><span>${caDay(x.date,{month:"short"})}</span></div><div class="ca-b"><div class="ca-t"><span class="ca-k k-${x.kind}">${CA_KIND[x.kind]}</span>${x.me?'<span class="ca-me">เฉพาะฉัน</span>':""}<span class="ca-l${l>=0&&l<=3&&!done?" near":""}">${done?"เสร็จแล้ว":caWhen(l)}</span></div><h4>${esc(x.title)}</h4><p>${caDay(x.date,{weekday:"long"})}${x.time?` ${esc(x.time)} น.`:""}${S?` · ${esc(S.code)}`:""}</p>${x.note?`<p class="ca-n">${esc(x.note)}</p>`:""}
+  <div class="ca-a">${S?`<button data-cago="${esc(S.id)}">ทำโพยวิชานี้</button>`:""}<button data-cadone="${esc(x.id)}" aria-pressed="${done}">${done?"ยังไม่เสร็จ":"เสร็จแล้ว"}</button>${l>=0?`<button data-caics="${esc(x.id)}">ใส่ปฏิทินเครื่อง</button>`:""}${can?`<button data-caedit="${esc(x.id)}">แก้ไข</button><button class="ca-del" data-cadel="${esc(x.id)}">${CA.arm===x.id?"ยืนยันลบ":"ลบ"}</button>`:""}</div></div></li>`}
+function caDraw(){if(zone!=="cal"||set)return;caZone("cal");const now=new Date();if(!CA.ym)CA.ym=[now.getFullYear(),now.getMonth()];
+  $("heroH").textContent="ปฏิทินสอบและงาน";$("heroP").textContent="";$("topTitle").textContent="ปฏิทินสอบและงาน";$("homeBtn").hidden=false;$("homeBtn").textContent="← หน้าแรก";if(XM)$("wsOpen").hidden=true;
+  const A=caAll(),L=A.filter(x=>!CA.kind||(CA.kind==="me"?x.me:x.kind===CA.kind)),T=caToday(),N=CA.day?L.filter(x=>x.date===CA.day):L.filter(x=>x.date>=T),O=CA.day?[]:L.filter(x=>x.date<T).reverse(),own=store.get("ca-own")||[],r=caRem();
+  $("cal").innerHTML=(FBC?"":`<p class="note ca-note">โหมดตัวอย่าง: รายการเก็บในเครื่องนี้เท่านั้น</p>`)+(CA.state==="err"?`<p class="note ca-note">${esc(CA.err)}</p>`:"")+
+  `<div class="ca-top"><button class="go" data-caform="new">+ เพิ่มรายการ</button><button data-caform="paste">วางข้อความประกาศ</button>${CA.undo&&rpAdmin()?`<button data-caundo="1">เลิกทำล่าสุด</button>`:""}</div>`+
+  (rpAdmin()&&(CA.prop.length||CA.perr)?`<section class="ca-p"><h3>รออนุมัติ ${CA.prop.length||""}</h3>${CA.perr&&!CA.prop.length?`<p>${esc(CA.perr)}</p>`:""}<ul>${CA.prop.map(x=>`<li><div><b>${esc(x.title)}</b><span>${CA_KIND[x.kind]} · ${caDay(x.date)}${x.time?" "+esc(x.time)+" น.":""}${x.subj?" · "+esc(x.subj):""}</span>${x.note?`<span>${esc(x.note)}</span>`:""}</div><div class="ca-a"><button class="ca-yes" data-cayes="${esc(x.id)}">อนุมัติ</button><button data-caedit="${esc(x.id)}">แก้ก่อน</button><button class="ca-del" data-cano="${esc(x.id)}">${CA.arm===x.id?"ยืนยันไม่เอา":"ไม่เอา"}</button></div></li>`).join("")}</ul></section>`:"")+
+  (own.length?`<section class="ca-p own"><h3>ที่ฉันเสนอไว้</h3><ul>${own.map(x=>`<li><div><b>${esc(x.title)}</b><span>${caDay(x.date)} · ${x.no?"ไม่ได้ลงปฏิทิน":"รอผู้ดูแลอนุมัติ"}</span></div><div class="ca-a"><button class="ca-del" data-caown="${esc(x.id)}">${x.no?"รับทราบ":CA.arm===x.id?"ยืนยันยกเลิก":"ยกเลิก"}</button></div></li>`).join("")}</ul></section>`:"")+
+  `<div class="ca-cols"><div>${caMonth(L)}<fieldset class="ca-set"><legend>เตือนในเว็บ</legend><div class="seg">${CA_REM.map(([v,t])=>`<button data-carem="${v}" aria-pressed="${r===v}">${t}</button>`).join("")}</div><p>${r?"ขึ้นที่หน้าแรกหลังเข้าเว็บเท่านั้น ไม่ขึ้นตอนทำข้อสอบ":"ปิดอยู่ จะไม่มีอะไรขึ้นเตือน"}</p></fieldset></div>
+  <div><div class="ca-f" role="group" aria-label="กรองรายการ">${[["","ทั้งหมด"],["exam","สอบ"],["quiz","ควิซ"],["work","งานส่ง"],["other","อื่น ๆ"],["me","ของฉัน"]].map(([k,t])=>`<button data-cak="${k}" aria-pressed="${CA.kind===k}">${t}</button>`).join("")}</div>
+  <div class="ca-lh"><h3>${CA.day?caDay(CA.day,{weekday:"long",day:"numeric",month:"long"}):"กำลังจะถึง"}</h3>${CA.day?`<button class="linkbtn" data-cad="">ดูทั้งหมด</button>`:""}</div>
+  ${N.length?`<ul class="ca-list">${N.map(caRow).join("")}</ul>`:`<p class="ca-none">${CA.state==="load"?"กำลังโหลด…":CA.day?"วันนี้ไม่มีรายการ":"ยังไม่มีรายการ กด “เพิ่มรายการ” ได้เลย"}</p>`}
+  ${O.length?`<details class="ca-old"${CA.old?" open":""}><summary>ผ่านไปแล้ว ${O.length} รายการ</summary><ul class="ca-list">${O.slice(0,40).map(caRow).join("")}</ul></details>`:""}</div></div>`}
+// ---------- แผงเพิ่ม/แก้ไข/วางข้อความ
+function caShow(mode,x,src){CA.back=document.activeElement;CA.open=true;CA.busy=false;CA.form={mode,x:x||null,src:src||"",kind:x?x.kind:"quiz",who:x?(x.me?"me":"all"):FBC&&!FBUSER?"me":"all"};CA.drafts=[];$("caScrim").hidden=false;$("caPanel").hidden=false;caForm();$("caPanel").querySelector(".rp-in").scrollTop=0;$("caX").focus()}
+function caHide(){CA.open=false;$("caScrim").hidden=true;$("caPanel").hidden=true;if(CA.back&&CA.back.isConnected)CA.back.focus()}
+const caWho=()=>rpAdmin()?"ลงให้ทั้งชั้น":"เสนอให้ทั้งชั้น";
+function caSubj(v){return `<option value="">ไม่ระบุ</option>`+DATA.subjects.map(s=>`<option value="${esc(s.id)}"${s.id===v?" selected":""}>${esc(s.code)} ${esc(s.name)}</option>`).join("")}
+function caWhoHtml(){const F=CA.form;return F.src==="prop"||(F.x&&F.x.id&&F.mode==="edit")?"":`<div class="ca-q"><span>ใครเห็น</span><div class="seg" role="group" aria-label="ใครเห็น"><button data-cawho="all" aria-pressed="${F.who==="all"}">${caWho()}</button><button data-cawho="me" aria-pressed="${F.who==="me"}">เฉพาะฉัน</button></div><p class="hint">${F.who==="me"?"เก็บในเครื่องนี้ เปลี่ยนเครื่องแล้วไม่ตามไป":rpAdmin()?"เพื่อนเห็นทันที":"ผู้ดูแลตรวจก่อน แล้วเพื่อนทุกคนจะเห็น"}</p></div>`}
+function caForm(){const F=CA.form,x=F.x||{};$("caTitle").textContent=F.mode==="paste"?"วางข้อความประกาศ":F.mode==="edit"?"แก้ไขรายการ":"เพิ่มรายการ";
+  if(F.mode==="paste"){$("caBody").innerHTML=`<div class="rpf ca-fm"><label for="caPaste">ก๊อปข้อความจาก LINE หรือประกาศมาวาง</label><textarea id="caPaste" rows="5" placeholder="เช่น&#10;ควิซ Oral Micro วันที่ 5 ม.ค. 13.00 น.&#10;ส่งรายงาน OB2 12/1/2570">${esc(F.text||"")}</textarea><button id="caRead">อ่านวันที่ให้</button>${F.read?(CA.drafts.length?`<h4>เจอ ${CA.drafts.length} รายการ ตรวจก่อนเพิ่ม</h4><ul class="ca-dr">${CA.drafts.map((d,i)=>`<li><input data-dt="${i}" value="${esc(d.title)}" maxlength="80" aria-label="ชื่อรายการที่ ${i+1}"><div><select data-dk="${i}" aria-label="ประเภท">${Object.entries(CA_KIND).map(([k,t])=>`<option value="${k}"${k===d.kind?" selected":""}>${t}</option>`).join("")}</select><input type="date" data-dd="${i}" value="${d.date}" aria-label="วันที่"><input type="time" data-dh="${i}" value="${d.time}" aria-label="เวลา"><button data-dx="${i}" aria-label="เอารายการนี้ออก">เอาออก</button></div></li>`).join("")}</ul>${caWhoHtml()}<button class="cta" id="caAddAll">เพิ่ม ${CA.drafts.length} รายการ</button>`:`<p class="note">ไม่เจอวันที่ในข้อความ ลองใส่แบบ 5 ม.ค. หรือ 5/1/2570</p>`):""}</div>`;return}
+  $("caBody").innerHTML=`<div class="rpf ca-fm"><div class="ca-q"><span>ประเภท</span><div class="seg" role="group" aria-label="ประเภท">${Object.entries(CA_KIND).map(([k,t])=>`<button data-cafk="${k}" aria-pressed="${F.kind===k}">${t}</button>`).join("")}</div></div>
+  <label for="caT">ชื่อรายการ</label><input id="caT" maxlength="80" value="${esc(x.title||"")}" placeholder="เช่น ควิซ Biofilm">
+  <div class="ca-2"><div><label for="caD">วันที่</label><input id="caD" type="date" value="${esc(x.date||CA.day||"")}"></div><div><label for="caH">เวลา (ไม่ใส่ก็ได้)</label><input id="caH" type="time" value="${esc(x.time||"")}"></div></div>
+  <label for="caS">วิชา</label><select id="caS">${caSubj(x.subj)}</select>
+  <label for="caN">รายละเอียด (ไม่ใส่ก็ได้)</label><textarea id="caN" rows="2" maxlength="300" placeholder="เช่น ห้องสอบ ขอบเขตเนื้อหา">${esc(x.note||"")}</textarea>${caWhoHtml()}
+  <button class="cta" id="caSend">${F.src==="prop"?"บันทึกและอนุมัติ":F.mode==="edit"?"บันทึก":F.who==="me"||rpAdmin()?"เพิ่มลงปฏิทิน":"ส่งให้ผู้ดูแล"}</button></div>`}
+// อ่านวันที่ภาษาไทย/อังกฤษจากข้อความที่วาง
+const CA_MON=[["มกราคม","ม.ค.","มค","january","jan"],["กุมภาพันธ์","ก.พ.","กพ","february","feb"],["มีนาคม","มี.ค.","มีค","march","mar"],["เมษายน","เม.ย.","เมย","april","apr"],["พฤษภาคม","พ.ค.","พค","may"],["มิถุนายน","มิ.ย.","มิย","june","jun"],["กรกฎาคม","ก.ค.","กค","july","jul"],["สิงหาคม","ส.ค.","สค","august","aug"],["กันยายน","ก.ย.","กย","september","sept","sep"],["ตุลาคม","ต.ค.","ตค","october","oct"],["พฤศจิกายน","พ.ย.","พย","november","nov"],["ธันวาคม","ธ.ค.","ธค","december","dec"]];
+function caYear(y,m,d){const t=new Date();if(!y){let Y=t.getFullYear();if(new Date(Y,m,d)<new Date(t.getFullYear(),t.getMonth(),t.getDate()-30))Y++;return Y}y=+y;if(y<100)y+=y>=60?2500:2000;return y>2400?y-543:y}
+function caParse(text){const names=CA_MON.flatMap((a,i)=>a.map(n=>[n,i])).sort((a,b)=>b[0].length-a[0].length),re=new RegExp("(\\d{1,2})\\s*(?:st|nd|rd|th)?\\s*("+names.map(n=>n[0].replace(/\./g,"\\.?\\s?")).join("|")+")(?![a-z])\\.?\\s*(?:พ\\.?ศ\\.?\\s*)?(\\d{4}|\\d{2}(?![\\d.:]))?","i"),num=/(?<![\d/.])(\d{1,2})[/-](\d{1,2})(?:[/-](\d{4}|\d{2}))?(?![\d/])/,out=[];let last="";
+  String(text||"").replace(/[๐-๙]/g,c=>"๐๑๒๓๔๕๖๗๘๙".indexOf(c)).split(/\n+/).forEach(line=>{line=line.trim();if(!line)return;let m=line.match(re),d,mo,y;
+    if(m){const k=m[2].toLowerCase().replace(/[.\s]/g,"");mo=names.find(n=>n[0].replace(/\./g,"")===k);mo=mo?mo[1]:-1;d=+m[1];y=m[3]}else if(m=line.match(num)){d=+m[1];mo=+m[2]-1;y=m[3]}
+    if(!m||mo<0){last=line;return}const iso=caIso(new Date(caYear(y,mo,d),mo,d));if(+iso.slice(8)!==d||+iso.slice(5,7)!==mo+1){last=line;return}
+    let rest=line.replace(m[0]," ");const h=rest.match(/(\d{1,2})[.:](\d{2})(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?\s*(?:น\.?|นาฬิกา)?/);let time="";if(h&&+h[1]<24&&+h[2]<60){time=caPad(+h[1])+":"+h[2];rest=rest.replace(h[0]," ")}
+    let t=rest.replace(/(วัน)?(จันทร์|อังคาร|พุธ|พฤหัสบดี|พฤหัสฯ?|ศุกร์|เสาร์|อาทิตย์)(ที่)?/g," ").replace(/วันที่|เวลา|ภายใน|\(\s*\)/g," ").replace(/\s+/g," ").replace(/\s(on|at|by)\s*$/i,"").replace(/^[\s\-–•*:,.)\d]+(?=\D)|[\s\-–:,(]+$/g,"").trim();if(!t){t=last}last="";
+    const k=/ควิซ|quiz|สอบย่อย|เก็บคะแนน/i.test(line)?"quiz":/ส่ง|รายงาน|งาน|report|assignment|due|deadline/i.test(line)?"work":/สอบ|exam|midterm|final|มิดเทอม|ไฟนอล/i.test(line)?"exam":"other",z=ujNorm(line),S=DATA.subjects.find(s=>z.includes(ujNorm(s.code))||z.includes(ujNorm(s.name)))||DATA.subjects.find(s=>(UJ_ALIAS[s.id]||"").split(" ").some(a=>a.length>2&&z.includes(ujNorm(a))));
+    out.push({title:(t||CA_KIND[k]).slice(0,80),date:iso,time,kind:k,subj:S?S.id:"",note:""})});return out.slice(0,30)}
+function caClean(x){return{title:x.title.trim().slice(0,80),kind:x.kind,date:x.date,time:/^\d{2}:\d{2}$/.test(x.time||"")?x.time:"",subj:x.subj||"",note:(x.note||"").trim().slice(0,300)}}
+async function caPut(L,who){L=L.map(caClean);if(who==="me"){store.set("ca-me",[...(store.get("ca-me")||[]),...L.map(x=>({...x,id:"me"+caId()}))]);return"เพิ่มแล้ว เห็นเฉพาะเครื่องนี้"}
+  if(rpAdmin()){await caSave(a=>[...a,...L.map(x=>({...x,id:caId()}))]);return`ลงปฏิทินแล้ว ${L.length} รายการ`}
+  const B=caBack();if(!B||!B.add)throw new Error("unavailable");for(const x of L){const id=await B.add(x);store.set("ca-own",[...(store.get("ca-own")||[]),{...x,id}])}return"ส่งให้ผู้ดูแลแล้ว"}
+async function caDo(fn){if(CA.busy)return;CA.busy=true;const b=$("caBody").querySelector(".cta");if(b&&CA.open)b.disabled=true;try{const m=await fn();if(m)toast(m);CA.busy=false;return true}catch(e){CA.busy=false;if(b)b.disabled=false;toast(caErr(e));return false}}
+async function caSend(){const F=CA.form,x=caClean({title:$("caT").value,kind:F.kind,date:$("caD").value,time:$("caH").value,subj:$("caS").value,note:$("caN").value});
+  if(!x.title){toast("ใส่ชื่อรายการก่อน");$("caT").focus();return}if(!caOk(x)){toast("เลือกวันที่ก่อน");$("caD").focus();return}
+  const id=F.x&&F.x.id;let ok;
+  if(F.src==="prop")ok=await caDo(()=>caYes({...F.x,...x}));
+  else if(F.mode==="edit"&&F.x.me)ok=await caDo(async()=>{store.set("ca-me",(store.get("ca-me")||[]).map(o=>o.id===id?{...x,id}:o));return"บันทึกแล้ว"});
+  else if(F.mode==="edit")ok=await caDo(async()=>{await caSave(a=>a.map(o=>o.id===id?{...o,...x}:o));return"บันทึกแล้ว"});
+  else ok=await caDo(()=>caPut([x],F.who));
+  if(ok){CA.ym=[+x.date.slice(0,4),+x.date.slice(5,7)-1];caHide();caDraw()}}
+async function caYes(p){const x=caClean(p);await caSave(a=>a.some(o=>o.from===p.id)?a:[...a,{...x,id:caId(),from:p.id}]);await caBack().remove(p.id);CA.prop=CA.prop.filter(o=>o.id!==p.id);return"ลงปฏิทินแล้ว"}
+// ใส่ปฏิทินในเครื่อง: ให้เลือกเองว่าจะให้เครื่องเด้งไหม
+const caIcsT=s=>String(s).replace(/[\\;,]/g,c=>"\\"+c).replace(/\r?\n/g,"\\n");
+// เวลาไทย (UTC+7) → UTC ให้ทุกเครื่องอ่านตรงกัน
+const caUtc=(x,plus)=>{const[y,m,d]=x.date.split("-").map(Number),[h,n]=x.time.split(":").map(Number);return new Date(Date.UTC(y,m-1,d,h-7+plus,n)).toISOString().replace(/[-:]|\.\d+/g,"")};
+const caName=x=>x.title.includes(CA_KIND[x.kind])||x.kind==="other"?x.title:CA_KIND[x.kind]+": "+x.title;
+function caIcs(x,al){const d=x.date.replace(/-/g,""),nx=caIso(new Date(caDate(x.date).getTime()+129600000)).replace(/-/g,"");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PhoyDent//TH","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+x.id+"@phoydent","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),x.time?"DTSTART:"+caUtc(x,0):"DTSTART;VALUE=DATE:"+d,x.time?"DTEND:"+caUtc(x,1):"DTEND;VALUE=DATE:"+nx,"SUMMARY:"+caIcsT(caName(x))];
+  if(x.note)L.push("DESCRIPTION:"+caIcsT(x.note));if(al)L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+caIcsT(x.title),"TRIGGER:"+(x.time?`-P${al}D`:`-P${al-1}DT4H`),"END:VALARM");L.push("END:VEVENT","END:VCALENDAR","");return L.join("\r\n")}
+function caGoogle(x){const d=x.date.replace(/-/g,""),nx=caIso(new Date(caDate(x.date).getTime()+129600000)).replace(/-/g,"");let r=d+"/"+nx;if(x.time){const[h,m]=x.time.split(":").map(Number),e=new Date(caDate(x.date).getTime()+((h+1)*60+m)*60000);r=`${d}T${x.time.replace(":","")}00/${caIso(e).replace(/-/g,"")}T${caPad(e.getHours())}${caPad(e.getMinutes())}00`}
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Bangkok&text="+encodeURIComponent(caName(x))+"&dates="+r+"&details="+encodeURIComponent(x.note||"")}
+function caIcsShow(x){CA.back=document.activeElement;CA.open=true;CA.form={mode:"ics",x,al:0};$("caScrim").hidden=false;$("caPanel").hidden=false;$("caTitle").textContent="ใส่ปฏิทินเครื่อง";
+  $("caBody").innerHTML=`<div class="rpf ca-fm"><p><b>${esc(x.title)}</b><br>${caDay(x.date,{weekday:"long",day:"numeric",month:"long"})}${x.time?` ${esc(x.time)} น.`:""}</p><div class="ca-q"><span>ให้เครื่องเด้งเตือนไหม</span><div class="seg" role="group" aria-label="ให้เครื่องเด้งเตือนไหม">${[[0,"ไม่เด้ง"],[1,"1 วันก่อน"],[3,"3 วันก่อน"]].map(([v,t])=>`<button data-caal="${v}" aria-pressed="${v===0}">${t}</button>`).join("")}</div></div><button class="cta" id="caIcsGo">เปิดไฟล์ปฏิทิน (.ics)</button><a class="ca-gg" href="${esc(caGoogle(x))}" target="_blank" rel="noopener noreferrer">เปิดใน Google Calendar</a><p class="hint">Google Calendar ใช้การเตือนตามที่ตั้งไว้ในบัญชีของคุณ</p></div>`;$("caX").focus()}
+async function caIcsGo(){const x=CA.form.x,data=caIcs(x,CA.form.al),name="phoydent-"+x.date+".ics";
+  try{if(downloads){await downloads.save({filename:name,data});toast("บันทึกไฟล์แล้ว");return}}catch(e){if(e&&e.code==="declined")return}
+  try{const u=URL.createObjectURL(new Blob([data],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);toast("เปิดไฟล์แล้วกดเพิ่มลงปฏิทิน")}catch(e){toast("เปิดไฟล์ไม่ได้ ลองใช้ Google Calendar")}}
+function caFind(id){return caAll().find(x=>x.id===id)||CA.prop.find(x=>x.id===id)}
+$("choose").addEventListener("click",e=>{const z=e.target.closest("[data-zone]");if(z){zone=z.dataset.zone;CA.day="";home();return}if(e.target.closest("[data-cahide]")){store.set("ca-hide",caToday());caChoose()}});
+$("cal").addEventListener("toggle",e=>{if(e.target.classList.contains("ca-old"))CA.old=e.target.open},true);
+$("cal").addEventListener("click",async e=>{const g=s=>e.target.closest(s);let b;const focus=q=>{const n=$("cal").querySelector(q);if(n)n.focus({preventScroll:true})};
+  if(b=g("[data-caform]")){caShow(b.dataset.caform);return}
+  if(g("[data-caundo]")){await caDo(async()=>{const B=caBack(),d=await B.doc();if(!Array.isArray(d.prev))throw new Error("ไม่มีรายการก่อนหน้า");await B.put({items:d.prev,prev:d.items||[],updated:new Date().toISOString()});CA.items=d.prev.filter(caOk).sort(caSort);CA.undo=false;return"คืนรายการก่อนหน้าแล้ว"});caDraw();return}
+  if(b=g("[data-cam]")){const d=new Date(CA.ym[0],CA.ym[1]+ +b.dataset.cam,1);CA.ym=[d.getFullYear(),d.getMonth()];CA.day="";caDraw();focus(`[data-cam="${b.dataset.cam}"]`);return}
+  if(b=g("[data-cad]")){CA.day=CA.day===b.dataset.cad?"":b.dataset.cad;caDraw();if(CA.day)focus(`[data-cad="${CA.day}"]`);return}
+  if(b=g("[data-cak]")){CA.kind=b.dataset.cak;caDraw();focus(`[data-cak="${CA.kind}"]`);return}
+  if(b=g("[data-carem]")){store.set("ca-rem",+b.dataset.carem);store.del("ca-hide");caDraw();focus(`[data-carem="${b.dataset.carem}"]`);return}
+  if(b=g("[data-cago]")){zone="phoy";subj=b.dataset.cago;home();return}
+  if(b=g("[data-cadone]")){const D=caDone(),id=b.dataset.cadone;store.set("ca-done",D.includes(id)?D.filter(x=>x!==id):[...D,id].slice(-300));caDraw();return}
+  if(b=g("[data-caics]")){caIcsShow(caFind(b.dataset.caics));return}
+  if(b=g("[data-caedit]")){const x=caFind(b.dataset.caedit);caShow("edit",x,CA.prop.includes(x)?"prop":"");return}
+  if(b=g("[data-cayes]")){const p=CA.prop.find(x=>x.id===b.dataset.cayes);if(p){await caDo(()=>caYes(p));caDraw()}return}
+  const arm=id=>{if(CA.arm===id){CA.arm="";return true}CA.arm=id;caDraw();return false};
+  if(b=g("[data-cano]")){const id=b.dataset.cano;if(arm(id)){await caDo(async()=>{await caBack().remove(id);CA.prop=CA.prop.filter(x=>x.id!==id);return"เอาออกแล้ว"});caDraw()}return}
+  if(b=g("[data-caown]")){const id=b.dataset.caown,x=(store.get("ca-own")||[]).find(o=>o.id===id);if(x&&(x.no||arm(id))){await caDo(async()=>{if(!x.no)await caBack().remove(id);store.set("ca-own",(store.get("ca-own")||[]).filter(o=>o.id!==id));CA.prop=CA.prop.filter(o=>o.id!==id)});caDraw()}return}
+  if(b=g("[data-cadel]")){const id=b.dataset.cadel,x=caFind(id);if(x&&arm(id)){await caDo(async()=>{if(x.me)store.set("ca-me",(store.get("ca-me")||[]).filter(o=>o.id!==id));else await caSave(a=>a.filter(o=>o.id!==id));return"ลบแล้ว"});caDraw()}}});
+$("caPanel").addEventListener("click",async e=>{const t=e.target,g=s=>t.closest(s);let b;const press=(sel,v,k)=>$("caPanel").querySelectorAll(sel).forEach(x=>x.setAttribute("aria-pressed",x.dataset[k]===v));
+  if(g("#caX")){caHide();return}if(b=g("[data-cafk]")){CA.form.kind=b.dataset.cafk;press("[data-cafk]",b.dataset.cafk,"cafk");return}
+  if(b=g("[data-cawho]")){CA.form.who=b.dataset.cawho;const q=b.closest(".ca-q");q.outerHTML=caWhoHtml();const s=$("caSend");if(s)s.textContent=CA.form.who==="me"||rpAdmin()?"เพิ่มลงปฏิทิน":"ส่งให้ผู้ดูแล";return}
+  if(b=g("[data-caal]")){CA.form.al=+b.dataset.caal;press("[data-caal]",b.dataset.caal,"caal");return}
+  if(g("#caIcsGo")){caIcsGo();return}if(g("#caSend")){caSend();return}
+  if(g("#caRead")){CA.form.text=$("caPaste").value;CA.form.read=true;CA.drafts=caParse(CA.form.text);caForm();return}
+  if(b=g("[data-dx]")){CA.drafts.splice(+b.dataset.dx,1);caForm();return}
+  if(g("#caAddAll")){const L=CA.drafts;if(L.some(x=>!caOk(caClean(x)))){toast("มีรายการที่ยังไม่มีชื่อหรือวันที่");return}if(await caDo(()=>caPut(L,CA.form.who))){CA.ym=[+L[0].date.slice(0,4),+L[0].date.slice(5,7)-1];caHide();caDraw()}}});
+$("caPanel").addEventListener("input",e=>{const d=e.target.dataset;for(const[k,f]of[["dt","title"],["dk","kind"],["dd","date"],["dh","time"]])if(d[k]!=null&&CA.drafts[+d[k]])CA.drafts[+d[k]][f]=e.target.value;if(e.target.id==="caPaste")CA.form.text=e.target.value});
+$("caScrim").onclick=caHide;document.addEventListener("keydown",e=>{if(CA.open&&e.key==="Escape"){caHide();e.stopPropagation()}},true);
+// ---------- จบ v16
+
 // ---------- Firebase login (เฉพาะเมื่อมี firebase-config.js)
 const STUDENT_RE=/^[0-9]{2}10810[0-9]{3}@psu\.ac\.th$/i;
 
@@ -1359,6 +1646,14 @@ async function fbInit(){
     onUser(cb){return authM.onAuthStateChanged(au,cb)},
     async get(id){const d=await fsM.getDoc(fsM.doc(db,"quiz",id));return d.exists()?d.data():null},
     put(id,data){return fsM.setDoc(fsM.doc(db,"quiz",id),data)},
+    // เขียนหลายเอกสารพร้อมกัน: สำเร็จทั้งหมดหรือไม่เปลี่ยนเลย
+    multi(sets,dels){const b=fsM.writeBatch(db);sets.forEach(([id,d])=>b.set(fsM.doc(db,"quiz",id),d));(dels||[]).forEach(id=>b.delete(fsM.doc(db,"quiz",id)));return b.commit()},
+    ca:(()=>{const F=fsM,ref=id=>F.doc(db,"proposals",id);return{
+      async list(){return(await F.getDocs(F.collection(db,"proposals"))).docs.map(d=>({...d.data(),id:d.id}))},
+      async add(d){const r=F.doc(F.collection(db,"proposals")),b=F.writeBatch(db);b.set(F.doc(db,"owners",r.id),{uid:au.currentUser.uid});b.set(r,{...d,at:F.serverTimestamp()});await b.commit();return r.id},
+      async remove(id){const b=F.writeBatch(db);b.delete(ref(id));b.delete(F.doc(db,"owners",id));await b.commit()},
+      async alive(id){try{return(await F.getDoc(ref(id))).exists()}catch(e){if(/permission/.test(String(e&&e.code)))return false;throw e}}
+    }})(),
     ws:(()=>{const F=fsM,me=()=>au.currentUser.uid;return{
       async list(){return(await F.getDocs(F.query(F.collection(db,"wishes"),F.orderBy("at","desc"),F.limit(88)))).docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return{...x,id:d.id,at:x.at&&x.at.toMillis?x.at.toMillis():Date.now()}})},
       async mine(){const m={};(await F.getDocs(F.query(F.collection(db,"wishlikes"),F.where("uid","==",me())))).docs.forEach(d=>{const x=d.data();m[x.wid]=x.e});return m},
@@ -1382,18 +1677,56 @@ async function fbInit(){
 async function fbJSON(u){
   const id=u==="data/subjects.json"?"index":(u.match(/^data\/(.+)\.json$/)||[])[1];
   if(!id)throw new Error("bad path");
-  const meta=await FB.get(id);if(!meta)throw new Error("ยังไม่มีข้อมูล "+id+" ใน Firebase");
-  let s="";for(let i=0;i<meta.parts;i++){const c=await FB.get(id+"__"+i);if(!c)throw new Error("ข้อมูลไม่ครบ");s+=c.s}
-  return JSON.parse(s);
+  const t=await sfRaw(id);if(t==null)throw new Error("ยังไม่มีข้อมูล "+id+" ใน Firebase");return JSON.parse(t);
 }
-async function fbPutJSON(id,text){
-  JSON.parse(text);
-  const parts=Math.max(1,Math.ceil(text.length/CHUNK));
-  for(let i=0;i<parts;i++)await FB.put(id+"__"+i,{s:text.slice(i*CHUNK,(i+1)*CHUNK)});
-  await FB.put(id,{parts,updated:new Date().toISOString(),size:text.length});
-}
+// ---------- v16.2 กันพลาดตอนอัปข้อสอบ (โค้ดขึ้นต้น sf/SF): ตรวจและเทียบก่อน → สำรองของเดิม → เขียนครั้งเดียว → อ่านกลับมาเทียบ
+const SF={plan:[],arm:"",busy:false,list:[]},SF_KEEP=5;
+async function sfRaw(id,soft){const m=await FB.get(id);if(!m)return null;let s="";for(let i=0;i<m.parts;i++){const c=await FB.get(id+"__"+i);if(!c&&!soft)throw new Error("ข้อมูลไม่ครบ");s+=c?c.s:""}return s}
+function sfParts(id,text,extra){const n=Math.max(1,Math.ceil(text.length/CHUNK)),W=[];for(let i=0;i<n;i++)W.push([id+"__"+i,{s:text.slice(i*CHUNK,(i+1)*CHUNK)}]);W.push([id,{parts:n,updated:new Date().toISOString(),size:text.length,...extra}]);return W}
+const sfSets=d=>[...(d.recall||[]),...(d.lectures||[])],sfAns=q=>q.t==="m"?String((q.o||[])[q.a]):String(q.m||""),sfCut=(t,n)=>{t=String(t||"").replace(/\s+/g," ");return t.length>n?t.slice(0,n)+"…":t};
+// คืน {stop:[] ห้ามอัป, risk:[] ต้องยืนยัน, diff:[] ข้อที่เปลี่ยน, same}
+function sfCheck(id,old,text){const R={stop:[],risk:[],diff:[],same:old===text,fresh:old==null,n:0};let d,o=null;
+  try{d=JSON.parse(text)}catch(e){R.stop.push("ไฟล์เสียหรือไม่ครบ เปิดอ่านไม่ได้");return R}
+  try{o=old==null?null:JSON.parse(old)}catch(e){R.risk.push("ของเดิมในระบบเสีย เทียบไม่ได้")}
+  if(!d||typeof d!=="object"){R.stop.push("ไม่ใช่ไฟล์ข้อสอบ");return R}
+  if(id==="index"){if(!Array.isArray(d.subjects)||!d.subjects.length||d.subjects.some(x=>!x||!x.id||!x.name)){R.stop.push("ไม่ใช่ไฟล์รายชื่อวิชา");return R}
+    R.n=d.subjects.length;if(o)(o.subjects||[]).forEach(x=>{const y=d.subjects.find(z=>z.id===x.id);if(!y)R.risk.push(`วิชา ${x.code} ${x.name} จะหายไปจากเว็บ`);else if(y.name!==x.name)R.diff.push([x.code,x.name,y.name])});return R}
+  if(d.id!==id){R.stop.push(`ชื่อไฟล์คือ ${id} แต่ข้างในเป็นวิชา ${d.id||"อื่น"}`);return R}
+  const S=sfSets(d);if(!S.length){R.stop.push("ไม่มีชุดข้อสอบในไฟล์");return R}
+  const seen=new Set();S.forEach(x=>{if(!x||!x.id||seen.has(x.id)||!Array.isArray(x.qs)||!x.qs.length){R.stop.push(`ชุด ${x&&x.title||"ไม่มีชื่อ"} ว่างหรือซ้ำ`);return}seen.add(x.id);R.n+=x.qs.length;x.qs.forEach((q,i)=>{if(!q||!String(q.q||"").trim()||(q.t==="m"?!Array.isArray(q.o)||!(q.a>=0&&q.a<q.o.length):!Array.isArray(q.k)||!q.m))R.stop.push(`${x.title} ข้อ ${i+1} ข้อมูลไม่ครบ`)})});
+  if(R.stop.length||!o)return R;
+  sfSets(o).forEach(x=>{const y=S.find(z=>z.id===x.id);if(!y){R.risk.push(`ชุด “${x.title}” ${x.qs.length} ข้อ จะหายไป`);return}
+    if(y.qs.length!==x.qs.length)R.risk.push(`“${x.title}” จาก ${x.qs.length} เป็น ${y.qs.length} ข้อ คะแนนที่เพื่อนทำไว้ในชุดนี้จะเริ่มใหม่`);
+    let mv=0,an=0;const lost={e:0,n:0,img:0,vr:0};x.qs.forEach((q,i)=>{const w=y.qs[i];if(!w)return;const at=x.title+" ข้อ "+(i+1);if(q.q!==w.q){mv++;R.diff.push([at+" โจทย์",q.q,w.q])}if(JSON.stringify(q.o||0)!==JSON.stringify(w.o||0))R.diff.push([at+" ตัวเลือก",(q.o||[]).join(" / "),(w.o||[]).join(" / ")]);Object.keys(lost).forEach(k=>{const has=v=>Array.isArray(v)?v.length>0:!!v;if(has(q[k])&&!has(w[k]))lost[k]++});if(sfAns(q)!==sfAns(w)&&++an)R.diff.push([at+" เฉลย",sfAns(q),sfAns(w)]);
+      const rest=z=>JSON.stringify({...z,q:0,o:0,a:0,m:0});if(rest(q)!==rest(w))R.etc=(R.etc||0)+1});
+    [["e","คำอธิบาย"],["n","หมายเหตุ"],["img","รูป"],["vr","ป้ายแหล่งอ้างอิง"]].forEach(([k,t])=>{if(lost[k])R.risk.push(`“${x.title}” ${t}หายไป ${lost[k]} ข้อ`)});if(mv<=Math.max(3,x.qs.length*.1)&&an>Math.max(3,x.qs.length*.1))R.risk.push(`“${x.title}” เฉลยเปลี่ยนถึง ${an} ข้อ`);
+    if(mv>Math.max(3,x.qs.length*.1))R.risk.push(`“${x.title}” โจทย์ไม่ตรงของเดิม ${mv} ข้อ ลำดับข้ออาจสลับ`)});return R}
+async function sfBackups(){const b=await FB.get("backups");SF.list=b&&Array.isArray(b.items)?b.items:[];return SF.list}
+// เขียนของใหม่ + สำรองของเดิมในครั้งเดียว แล้วอ่านกลับมาเทียบทุกตัวอักษร
+async function sfWrite(id,text){const old=await sfRaw(id,1),L=(await sfBackups()).slice(),sets=[],dels=[];
+  if(old!=null&&old!==text){const at=Date.now(),key="bak-"+id+"-"+at;sets.push(...sfParts(key,old));L.unshift({id,key,at,parts:Math.max(1,Math.ceil(old.length/CHUNK)),size:old.length});
+    L.filter(x=>x.id===id).slice(SF_KEEP).forEach(x=>{dels.push(x.key);for(let i=0;i<x.parts;i++)dels.push(x.key+"__"+i);L.splice(L.indexOf(x),1)});sets.push(["backups",{items:L}])}
+  sets.push(...sfParts(id,text));await FB.multi(sets,dels);SF.list=L;
+  let now=null;try{now=await sfRaw(id)}catch(e){}
+  if(now!==text){if(old==null)throw new Error("อ่านกลับมาแล้วไม่ตรง ลองอัปไฟล์นี้อีกครั้ง");try{await FB.multi(sfParts(id,old))}catch(e){throw new Error("ตรวจซ้ำไม่ได้และคืนของเดิมไม่สำเร็จ ของเดิมอยู่ในเวอร์ชันสำรอง กดย้อนกลับได้")}throw new Error("อ่านกลับมาแล้วไม่ตรง คืนของเดิมให้แล้ว")}}
+const sfName=id=>id==="index"?"subjects.json":id+".json";
+function sfDraw(){const box=$("sfOut"),P=SF.plan,ok=P.filter(p=>!p.r.stop.length&&!p.r.same),risk=ok.some(p=>p.r.risk.length),stop=P.some(p=>p.r.stop.length);
+  box.innerHTML=P.map(p=>{const r=p.r,k=r.stop.length?"bad":r.same?"same":r.risk.length?"risk":"ok";return `<section class="sf sf-${k}"><h5>${esc(sfName(p.id))} <span>${k==="bad"?"อัปไม่ได้":k==="same"?"เหมือนของเดิม":k==="risk"?"ต้องดูก่อน":r.fresh?"ของใหม่":"พร้อมอัป"}</span></h5>
+    ${r.stop.length?`<ul>${r.stop.slice(0,6).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${r.risk.length?`<ul>${r.risk.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${k==="ok"||k==="risk"?`<p>${r.n} ${p.id==="index"?"วิชา":"ข้อ"}${r.fresh?"":` · โจทย์/ตัวเลือก/เฉลยเปลี่ยน ${r.diff.length} จุด${r.etc?` · คำอธิบาย ป้าย หรือหมายเหตุเปลี่ยน ${r.etc} ข้อ`:""}`}</p>`:""}
+    ${r.diff.length?`<details><summary>ดูจุดที่เปลี่ยน</summary><ol>${r.diff.slice(0,60).map(([a,b,c])=>`<li><b>${esc(a)}</b><del>${esc(sfCut(b,160))}</del><ins>${esc(sfCut(c,160))}</ins></li>`).join("")}</ol>${r.diff.length>60?`<p>และอีก ${r.diff.length-60} จุด</p>`:""}</details>`:""}</section>`}).join("")+
+    (stop?`<p class="note">มีไฟล์ที่ใช้ไม่ได้ จึงยังไม่อัปอะไรเลย เลือกไฟล์ใหม่อีกครั้ง</p>`:ok.length?(risk?`<label class="sf-ok"><input type="checkbox" id="sfTick"> อ่านคำเตือนแล้ว และต้องการอัปจริง</label>`:"")+`<button id="sfGo" class="gatebtn"${risk?" disabled":""}>ยืนยันอัป ${ok.length} ไฟล์</button>`:P.length?`<p>ทุกไฟล์เหมือนของเดิม ไม่ต้องอัป</p>`:"")}
+function sfBakDraw(){$("sfBak").innerHTML=SF.list.length?`<details><summary>เวอร์ชันสำรอง ${SF.list.length} รายการ</summary><p class="hint">เก็บอัตโนมัติก่อนทับทุกครั้ง ไฟล์ละ ${SF_KEEP} เวอร์ชันล่าสุด</p><ul class="sf-bl">${SF.list.slice().sort((a,b)=>b.at-a.at).map(x=>`<li><span><b>${esc(sfName(x.id))}</b> ก่อนอัปเมื่อ ${esc(rpWhen(x.at))}</span><button data-sfback="${esc(x.key)}">${SF.arm===x.key?"ยืนยันย้อนกลับ":"ย้อนกลับ"}</button></li>`).join("")}</ul></details>`:""}
+async function sfLoad(){if(!FBC||!isAdmin(FBUSER))return;try{await sfBackups();sfBakDraw()}catch(e){}}
+async function sfPick(){const fs=[...$("admFiles").files],msg=$("admMsg");SF.plan=[];sfDraw();if(!fs.length){msg.textContent="ยังไม่ได้เลือกไฟล์";return}msg.textContent="กำลังเทียบกับของเดิม ยังไม่มีอะไรเปลี่ยน…";
+  try{const P=[];for(const f of fs){const id=f.name==="subjects.json"?"index":f.name.replace(/( \(?\d+\)?)?\.json$/i,"");const text=await f.text();if(id!=="index"&&!/^\d{3}-\d{3}$/.test(id)){P.push({id,text,r:{stop:["ชื่อไฟล์ต้องเป็นรหัสวิชา เช่น 685-221.json"],risk:[],diff:[]}});continue}P.push({id,text,r:sfCheck(id,await sfRaw(id,1),text)})}SF.plan=P;msg.textContent="ตรวจแล้ว ยังไม่ได้อัป";sfDraw()}catch(e){msg.textContent="ตรวจไม่สำเร็จ ยังไม่มีอะไรเปลี่ยน: "+(e&&e.message||e)}}
+async function sfGo(){if(SF.busy)return;const P=SF.plan.filter(p=>!p.r.stop.length&&!p.r.same),msg=$("admMsg"),done=[];if(!P.length||SF.plan.some(p=>p.r.stop.length))return;SF.busy=true;$("sfGo").disabled=true;
+  try{for(const p of P){msg.textContent="กำลังสำรองและอัป "+sfName(p.id)+"…";await sfWrite(p.id,p.text);done.push(sfName(p.id))}SF.plan=[];$("admFiles").value="";sfDraw();msg.textContent="อัปแล้วและตรวจซ้ำตรงกันทุกตัวอักษร: "+done.join(", ");loadData()}
+  catch(e){msg.textContent=(done.length?"สำเร็จแล้ว: "+done.join(", ")+" · ":"")+"หยุดไว้: "+(e&&e.message||e);const b=$("sfGo");if(b)b.disabled=false}SF.busy=false;sfBakDraw()}
+async function sfBack(key){if(SF.arm!==key){SF.arm=key;sfBakDraw();$("sfBak").querySelector("details").open=true;return}SF.arm="";if(SF.busy)return;SF.busy=true;const x=SF.list.find(o=>o.key===key),msg=$("admMsg");
+  try{const t=await sfRaw(key);if(t==null)throw new Error("ไม่พบเวอร์ชันนี้");JSON.parse(t);await sfWrite(x.id,t);msg.textContent="ย้อนกลับ "+sfName(x.id)+" แล้ว";loadData()}catch(e){msg.textContent="ย้อนกลับไม่สำเร็จ: "+(e&&e.message||e)}SF.busy=false;sfBakDraw()}
 function isAdmin(u){return !!(u&&FBC&&FBC.admin&&u.email&&u.email.toLowerCase()===String(FBC.admin).toLowerCase())}
-function showGate(msg,signedIn){try{leaveQuiz()}catch(e){}set=null;subj=null;DATA=null;$("home").hidden=false;showImgNote(null);$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("gate").hidden=false;$("loading").hidden=true;$("acct").hidden=true;$("admin").hidden=true;$("sets").innerHTML="";$("tabWrap").hidden=true;RP.list=[];RP.at=0;RP.state="idle";if(RP.open)rpHide();rpQueue();if(XM){WS.list=[];WS.my={};WS.state="idle";WS.sel=null;$("wsOpen").hidden=true;if(WS.open)wsHide()}
+function showGate(msg,signedIn){try{leaveQuiz()}catch(e){}set=null;subj=null;DATA=null;zone=null;CA.items=[];CA.prop=[];CA.at=0;CA.state="idle";if(CA.open)caHide();$("choose").hidden=true;$("cal").hidden=true;$("home").hidden=false;showImgNote(null);$("quiz").hidden=true;$("sum").hidden=true;$("homeBtn").hidden=true;$("gate").hidden=false;$("loading").hidden=true;$("acct").hidden=true;$("admin").hidden=true;$("sets").innerHTML="";$("tabWrap").hidden=true;RP.list=[];RP.at=0;RP.state="idle";if(RP.open)rpHide();rpQueue();if(XM){WS.list=[];WS.my={};WS.state="idle";WS.sel=null;$("wsOpen").hidden=true;if(WS.open)wsHide()}
   $("heroH").textContent="โพยDent";$("heroP").textContent="";$("gateMsg").innerHTML=msg;$("gateBtn").hidden=!!signedIn;$("gateOut").hidden=!signedIn;xmGreet($("gate"))}
 function showImgNote(d){const P=d&&d.imagesPdf,b=$("imgNote");if(!b)return;b.innerHTML=P&&/^[\w\-]+\.pdf$/.test(P.file)?`<h4>รูปที่ใช้ในเว็บ</h4><p>รวมรูปทั้งหมดที่ใช้ในเว็บ ${+P.n} รูป แยกตามวิชาและหมวด</p><a class="pdflink" href="${esc(P.file)}?n=${+P.n}" target="_blank" rel="noopener">เปิดดูรูปทั้งหมด (PDF)</a>`:""}
 function loadData(){$("loading").hidden=false;$("loading").textContent="กำลังโหลดคำถาม…";
@@ -1405,16 +1738,15 @@ async function boot(){
     $("gateMsg").innerHTML=c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"?"เบราว์เซอร์นี้เปิดหน้าล็อกอินไม่ได้ — กด ⋮ แล้วเลือก <b>เปิดใน Safari</b>":c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"ยกเลิกการล็อกอิน ลองใหม่ได้เลย":"ล็อกอินไม่สำเร็จ ("+esc(c||e)+")"}};
   const out=async()=>{try{await FB.signOut()}catch(e){}DATA=null;subj=null;set=null;};
   $("gateOut").onclick=out;$("acctOut").onclick=out;
-  $("admUp").onclick=async()=>{const fs=[...$("admFiles").files];if(!fs.length){$("admMsg").textContent="ยังไม่ได้เลือกไฟล์";return}
-    $("admMsg").textContent="กำลังอัปโหลด…";
-    try{for(const f of fs){const t=await f.text();const id=f.name==="subjects.json"?"index":f.name.replace(/\.json$/,"");await fbPutJSON(id,t);$("admMsg").textContent="อัปโหลดแล้ว: "+f.name}
-      $("admMsg").textContent="อัปโหลดครบ "+fs.length+" ไฟล์ — กำลังโหลดใหม่";loadData()}catch(e){$("admMsg").textContent="อัปโหลดไม่สำเร็จ: "+(e&&e.message||e)}};
+  $("admFiles").addEventListener("change",sfPick);$("admUp").onclick=sfPick;
+  $("admin").addEventListener("click",e=>{if(e.target.closest("#sfGo"))sfGo();const b=e.target.closest("[data-sfback]");if(b)sfBack(b.dataset.sfback)});
+  $("admin").addEventListener("change",e=>{if(e.target.id==="sfTick")$("sfGo").disabled=!e.target.checked});
   $("loading").textContent="กำลังตรวจสอบการเข้าสู่ระบบ…";
   FB.onUser(u=>{FBUSER=u;
     if(!u){showGate("เว็บนี้ใช้ได้เฉพาะนักศึกษาคณะทันตแพทยศาสตร์ (อีเมลรูปแบบ <b>xx10810xxx@psu.ac.th</b>)",false);return}
     const ok=STUDENT_RE.test(u.email||"")||isAdmin(u)||((FBC&&FBC.allow)||[]).map(x=>String(x).toLowerCase()).includes((u.email||"").toLowerCase());
     if(!ok){showGate("บัญชี <b>"+esc(u.email||"")+"</b> ใช้เว็บนี้ไม่ได้ — ต้องเป็นอีเมลนักศึกษาคณะทันตแพทยศาสตร์ รูปแบบ <b>xx10810xxx@psu.ac.th</b>",true);return}
-    $("gate").hidden=true;$("acct").hidden=false;$("acctMail").textContent=u.email;$("admin").hidden=!isAdmin(u);
+    $("gate").hidden=true;$("acct").hidden=false;$("acctMail").textContent=u.email;$("admin").hidden=!isAdmin(u);sfLoad();
     loadData()});
 }
 home();
