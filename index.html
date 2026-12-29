@@ -1573,7 +1573,29 @@ const caLeft=s=>Math.round((caDate(s)-caDate(caToday()))/864e5);
 const caWhen=n=>n===0?"วันนี้":n===1?"พรุ่งนี้":n>1?`อีก ${n} วัน`:`ผ่านมา ${-n} วัน`;
 const caDay=(s,o)=>caDate(s).toLocaleDateString("th-TH",o||{weekday:"short",day:"numeric",month:"short"});
 const caOk=x=>x&&typeof x.title==="string"&&x.title.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")&&caIso(caDate(x.date))===x.date&&CA_KIND[x.kind];
-const caMine=()=>(store.get("ca-me")||[]).filter(caOk).map(x=>({...x,me:1})),caDone=()=>store.get("ca-done")||[],caRem=()=>+store.get("ca-rem")||0;
+// ---------- v17.0 "เสร็จแล้ว" และรายการ "เฉพาะฉัน" ตามบัญชี (โค้ดขึ้นต้น cm/CM) คลาวด์อยู่ที่ mine/<uid> เจ้าของบัญชีอ่านและเขียนได้คนเดียว
+// base = ของล่าสุดจากบัญชี · ops = ที่แก้ในเครื่องนี้และยังไม่ได้ส่ง ส่งทีละรายการลงบนของล่าสุดในบัญชี เครื่องอื่นที่แก้ไว้จึงไม่ถูกทับ
+const CM={key:"",base:{done:[],me:[]},ops:[],state:"device",at:0,busy:null};
+const cmNorm=d=>({done:[...new Set((d&&Array.isArray(d.done)?d.done:[]).filter(x=>typeof x==="string"))].slice(-300),me:(d&&Array.isArray(d.me)?d.me:[]).filter(x=>caOk(x)&&x.id).sort(caSort).slice(-300)});
+function cmApply(b,ops){let done=[...b.done],me=[...b.me];for(const o of ops){if(o.t==="done"){done=done.filter(x=>x!==o.id);if(o.on)done.push(o.id)}else{const i=me.findIndex(x=>x.id===o.id);if(o.t==="del"){if(i>=0)me.splice(i,1)}else if(i>=0)me[i]=o.x;else me.push(o.x)}}return cmNorm({done,me})}
+const cmView=()=>cmApply(CM.base,CM.ops);
+function cmKeep(){if(!CM.key)return false;store.set(CM.key,{...CM.base,ops:CM.ops});const v=store.get(CM.key);return !!v&&JSON.stringify(v.ops)===JSON.stringify(CM.ops)}
+function cmAdd(L){for(const o of L){const same=p=>p.id===o.id&&(p.t==="done")===(o.t==="done");CM.ops=[...CM.ops.filter(p=>!same(p)),o]}}
+function cmDo(L){if(!L.length)return;cmAdd(L);cmKeep();cmSync()}
+function cmSetMe(L){const old=cmView().me,c=x=>{const{me,...y}=x;return JSON.parse(JSON.stringify(y))};cmDo([...old.filter(o=>!L.some(x=>x.id===o.id)).map(o=>({t:"del",id:o.id})),...L.map(c).filter(x=>{const o=old.find(o=>o.id===x.id);return !o||JSON.stringify(c(o))!==JSON.stringify(x)}).map(x=>({t:"me",id:x.id,x}))])}
+function cmOpen(u){const key="cm-"+(u?u.uid||u.email:"me"),L=store.get(key)||{};Object.assign(CM,{key,base:cmNorm(L),ops:Array.isArray(L.ops)?L.ops:[],state:"device",at:0,busy:null});
+  // ของเดิมที่เคยจำตามเครื่อง ย้ายเข้าบัญชีแรกที่เปิด แล้วค่อยลบของเดิม
+  const d=store.get("ca-done"),m=store.get("ca-me");if(d||m){cmAdd([...(Array.isArray(d)?d:[]).map(id=>({t:"done",id,on:true})),...cmNorm({me:m}).me.map(x=>({t:"me",id:x.id,x}))]);if(cmKeep()){store.del("ca-done");store.del("ca-me")}}
+  cmSync()}
+function cmClose(){Object.assign(CM,{key:"",base:cmNorm(),ops:[],state:"device",at:0,busy:null})}
+function cmSync(){if(!FBC||!FB||!FB.mine||!CM.key)return Promise.resolve();if(CM.busy)return CM.busy;const key=CM.key;
+  const run=(async()=>{const was=JSON.stringify(cmView());try{do{const sent=[...CM.ops],d=sent.length?await FB.mine.tx(d=>cmApply(cmNorm(d),sent)):await FB.mine.get();if(CM.key!==key)return;CM.base=cmNorm(d);CM.ops=CM.ops.filter(o=>!sent.includes(o));CM.state="ok";CM.at=Date.now();cmKeep()}while(CM.ops.length)}catch(e){if(CM.key===key)CM.state="off"}
+    if(CM.key===key&&JSON.stringify(cmView())!==was&&DATA&&!set&&!$("home").hidden){if(zone==="cal")caDraw();else if(!zone)caChoose()}})();
+  CM.busy=run;run.finally(()=>{if(CM.busy===run)CM.busy=null});return run}
+const cmFresh=()=>{if(CM.key&&(CM.ops.length||Date.now()-CM.at>60000))cmSync()};
+addEventListener("online",cmFresh);document.addEventListener("visibilitychange",()=>{if(!document.hidden)cmFresh()});
+const cmNote=()=>!FBC?"เก็บในเครื่องนี้":CM.state==="off"?"จำไว้ในเครื่องนี้ก่อน ยังบันทึกเข้าบัญชีไม่ได้":"เก็บในบัญชีของคุณ เห็นทุกเครื่องที่ล็อกอิน เพื่อนไม่เห็น";
+const caMine=()=>cmView().me.map(x=>({...x,me:1})),caDone=()=>cmView().done,caRem=()=>+store.get("ca-rem")||0;
 const caId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const caSort=(a,b)=>(a.date+(a.time||"99")).localeCompare(b.date+(b.time||"99"));
 const caAll=()=>[...CA.items,...caMine()].sort(caSort);
@@ -1581,7 +1603,7 @@ const caAll=()=>[...CA.items,...caMine()].sort(caSort);
 const caLocal={async doc(){return store.get("ca-doc")||{items:[]}},async put(d){store.set("ca-doc",d)},async list(){return store.get("ca-prop")||[]},async add(d){const id=caId();store.set("ca-prop",[...(store.get("ca-prop")||[]),{...d,id,at:Date.now()}]);return id},async remove(id){store.set("ca-prop",(store.get("ca-prop")||[]).filter(x=>x.id!==id))},async alive(id){return(store.get("ca-prop")||[]).some(x=>x.id===id)}};
 function caBack(){return FBC?(FB?{doc:()=>FB.get("calendar").then(d=>d||{items:[]}),put:d=>FB.put("calendar",d),...(FB.ca||{})}:null):caLocal}
 function caErr(e){const c=String(e&&(e.code||e.message)||e);return/permission/.test(c)?"ส่วนนี้ยังไม่เปิดใช้ ผู้ดูแลต้องวาง Firestore Rules ชุดใหม่ก่อน":/unavailable|network|offline/i.test(c)?"เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่":"ทำรายการไม่สำเร็จ ("+c.slice(0,60)+")"}
-async function caLoad(force){const B=caBack();if(!B||(!force&&CA.state==="ok"&&Date.now()-CA.at<60000))return;if(CA.state!=="ok")CA.state="load";
+async function caLoad(force){const B=caBack();if(!B||(!force&&CA.state==="ok"&&Date.now()-CA.at<60000))return;if(CA.state!=="ok")CA.state="load";cmFresh();
   try{const d=await B.doc();CA.items=(d.items||[]).filter(caOk);CA.state="ok";CA.at=Date.now();CA.err=""}catch(e){CA.state="err";CA.err=caErr(e)}
   if(B.list){const who=FBUSER&&FBUSER.email;try{const L=await B.list();if((FBUSER&&FBUSER.email)===who){CA.prop=L.filter(caOk).sort(caSort);CA.ed=who;CA.perr=""}}catch(e){if(/permission/.test(String(e&&(e.code||e.message)||e)))CA.ed="";CA.prop=[];CA.perr=caErr(e)}}
   await caCheckOwn(B);if(!set)zone==="cal"?caDraw():zone?0:caChoose()}
@@ -1625,7 +1647,7 @@ function caHide(){CA.open=false;$("caScrim").hidden=true;$("caPanel").hidden=tru
 const caWho=()=>caAdmin()?"ลงให้ทั้งชั้น":"เสนอให้ทั้งชั้น";
 function caSubj(v){const use=new Set([...DATA.subjects.map(x=>x.id),...CA_PIN,...caAll().map(x=>x.subj),...CA.prop.map(x=>x.subj),v||""]),L=caSubs().filter(c=>use.has(c[0])).sort((a,b)=>a[0]<b[0]?-1:1);
   return `<option value="">ไม่ระบุ</option>`+L.map(c=>{const S=DATA.subjects.find(x=>x.id===c[0]);return`<option value="${esc(c[0])}"${c[0]===v?" selected":""}>${esc(c[0])} ${esc(S?S.name:c[1])}</option>`}).join("")}
-function caWhoHtml(){const F=CA.form;return F.src==="prop"||(F.x&&F.x.id&&F.mode==="edit")?"":`<div class="ca-q"><span>ใครเห็น</span><div class="seg" role="group" aria-label="ใครเห็น"><button data-cawho="all" aria-pressed="${F.who==="all"}">${caWho()}</button><button data-cawho="me" aria-pressed="${F.who==="me"}">เฉพาะฉัน</button></div><p class="hint">${F.who==="me"?"เก็บในเครื่องนี้ เปลี่ยนเครื่องแล้วไม่ตามไป":caAdmin()?"เพื่อนเห็นทันที":"ผู้ดูแลตรวจก่อน แล้วเพื่อนทุกคนจะเห็น"}</p></div>`}
+function caWhoHtml(){const F=CA.form;return F.src==="prop"||(F.x&&F.x.id&&F.mode==="edit")?"":`<div class="ca-q"><span>ใครเห็น</span><div class="seg" role="group" aria-label="ใครเห็น"><button data-cawho="all" aria-pressed="${F.who==="all"}">${caWho()}</button><button data-cawho="me" aria-pressed="${F.who==="me"}">เฉพาะฉัน</button></div><p class="hint">${F.who==="me"?cmNote():caAdmin()?"เพื่อนเห็นทันที":"ผู้ดูแลตรวจก่อน แล้วเพื่อนทุกคนจะเห็น"}</p></div>`}
 function caForm(){const F=CA.form,x=F.x||{};$("caTitle").textContent=F.mode==="paste"?"วางข้อความประกาศ":F.mode==="edit"?"แก้ไขรายการ":"เพิ่มรายการ";
   if(F.mode==="paste"){$("caBody").innerHTML=`<div class="rpf ca-fm"><label for="caPaste">ก๊อปข้อความจาก LINE หรือประกาศมาวาง</label><textarea id="caPaste" rows="5" placeholder="เช่น&#10;ควิซ Oral Micro วันที่ 5 ม.ค. 13.00 น.&#10;ส่งรายงาน OB2 12/1/2570">${esc(F.text||"")}</textarea><button id="caRead">อ่านวันที่ให้</button>${F.read?(CA.drafts.length?`<h4>เจอ ${CA.drafts.length} รายการ ตรวจก่อนเพิ่ม</h4><ul class="ca-dr">${CA.drafts.map((d,i)=>`<li><input data-dt="${i}" value="${esc(d.title)}" maxlength="80" aria-label="ชื่อรายการที่ ${i+1}"><div><select data-dk="${i}" aria-label="ประเภท">${Object.entries(CA_KIND).map(([k,t])=>`<option value="${k}"${k===d.kind?" selected":""}>${t}</option>`).join("")}</select><input type="date" data-dd="${i}" value="${d.date}" aria-label="วันที่"><input type="time" data-dh="${i}" value="${d.time}" aria-label="เวลา"><button data-dx="${i}" aria-label="เอารายการนี้ออก">เอาออก</button></div>${d.note?`<input class="ca-dn" data-dn="${i}" value="${esc(d.note)}" maxlength="300" aria-label="รายละเอียด">`:""}</li>`).join("")}</ul>${caWhoHtml()}<button class="cta" id="caAddAll">เพิ่ม ${CA.drafts.length} รายการ</button>`:`<p class="note">ไม่เจอวันที่ในข้อความ ลองใส่แบบ 5 ม.ค. หรือ 5/1/2570</p>`):""}</div>`;return}
   $("caBody").innerHTML=`<div class="rpf ca-fm"><div class="ca-q"><span>ประเภท</span><div class="seg" role="group" aria-label="ประเภท">${Object.entries(CA_KIND).map(([k,t])=>`<button data-cafk="${k}" aria-pressed="${F.kind===k}">${t}</button>`).join("")}</div></div>
@@ -1713,11 +1735,11 @@ function caPlan(base,L){const U=[];L.forEach(x=>{const u=U.find(o=>caSame(o.x,x)
   const t=x=>caDate(x.date).getTime();U.forEach(u=>{if(u.how)return;const o=base.filter(b=>!used.has(b.id)&&caFit(b,u.x)).sort((a,b)=>Math.abs(t(a)-t(u.x))-Math.abs(t(b)-t(u.x)))[0];if(o){u.how="ask";u.old=o;used.add(o.id)}else u.how="new"});return U}
 function caApply(base,U,from,pre){base=base.slice();U.forEach(u=>{const i=u.old&&u.pick!=="add"?base.findIndex(o=>o.id===u.old.id):-1,x=u.x;if(i>=0){const o=base[i];base[i]={...o,...(u.how==="ask"?{date:x.date,time:x.time}:{}),note:caNote(o.note,x.note),...caFrom(o,from)}}else base.push({...x,id:pre+caId(),...caFrom({},from)})});return base}
 async function caCommit(U,who,from){const k=h=>U.filter(h).length,add=k(u=>u.how==="new"||u.pick==="add"),mv=k(u=>u.pick==="mv"),same=k(u=>u.how==="same")+U.reduce((n,u)=>n+u.n-1,0);
-  if(who==="me")store.set("ca-me",caApply(store.get("ca-me")||[],U,null,"me"));
+  if(who==="me")cmSetMe(caApply(cmView().me,U,null,"me"));
   else{if(from||add||mv||U.some(u=>u.how==="same"&&caNote(u.old.note,u.x.note)!==(u.old.note||"")))await caSave(a=>caApply(a,U,from,""));if(from)for(const id of from){await caBack().remove(id);CA.prop=CA.prop.filter(o=>o.id!==id)}}
-  return[add&&`เพิ่ม ${add} รายการ`,mv&&`แก้วันเดิม ${mv} รายการ`,same&&`ซ้ำ ${same} รายการ รวมเป็นอันเดียวแล้ว`].filter(Boolean).join(" · ")+(who==="me"&&add?" เห็นเฉพาะเครื่องนี้":"")}
+  return[add&&`เพิ่ม ${add} รายการ`,mv&&`แก้วันเดิม ${mv} รายการ`,same&&`ซ้ำ ${same} รายการ รวมเป็นอันเดียวแล้ว`].filter(Boolean).join(" · ")+(who==="me"&&add?" เห็นเฉพาะคุณ":"")}
 async function caPut(L,who,from){L=L.map(caClean);
-  if(who==="me"||caAdmin()){const base=who==="me"?store.get("ca-me")||[]:((await caBack().doc()).items||[]).filter(caOk),U=caPlan(base,L);if(U.some(u=>u.how==="ask")){caAsk(U,who,from);return}return caCommit(U,who,from)}
+  if(who==="me"||caAdmin()){const base=who==="me"?cmView().me:((await caBack().doc()).items||[]).filter(caOk),U=caPlan(base,L);if(U.some(u=>u.how==="ask")){caAsk(U,who,from);return}return caCommit(U,who,from)}
   const B=caBack();if(!B||!B.add)throw new Error("unavailable");let n=0,has=0,mine=0;
   for(const{x}of caPlan([],L)){const o=CA.items.find(i=>caSame(i,x));if(o&&caNote(o.note,x.note)===(o.note||"")){has++;continue}if((store.get("ca-own")||[]).some(i=>!i.no&&caSame(i,x))){mine++;continue}const id=await B.add(x);store.set("ca-own",[...(store.get("ca-own")||[]),{...x,id}]);n++}
   return[n&&`ส่งให้ผู้ดูแลแล้ว ${n} รายการ`,has&&`มีในปฏิทินแล้ว ${has} รายการ`,mine&&`เสนอไว้แล้ว ${mine} รายการ`].filter(Boolean).join(" · ")}
@@ -1730,7 +1752,7 @@ async function caSend(){const F=CA.form;let x=caClean({title:$("caT").value,kind
   if(F.mode==="new")x=caTidyX(x);
   const id=F.x&&F.x.id;let ok;
   if(F.src==="prop")ok=await caDo(()=>caYes({...F.x,...x}));
-  else if(F.mode==="edit"&&F.x.me)ok=await caDo(async()=>{store.set("ca-me",(store.get("ca-me")||[]).map(o=>o.id===id?{...x,id}:o));return"บันทึกแล้ว"});
+  else if(F.mode==="edit"&&F.x.me)ok=await caDo(async()=>{cmSetMe(cmView().me.map(o=>o.id===id?{...x,id}:o));return"บันทึกแล้ว"});
   else if(F.mode==="edit")ok=await caDo(async()=>{await caSave(a=>{if(!a.some(o=>o.id===id))throw new Error("รายการนี้ถูกลบไปแล้ว");return a.map(o=>o.id===id?{...o,...x}:o)});return"บันทึกแล้ว"});
   else ok=await caDo(()=>caPut([x],F.who));
   if(ok&&CA.form.mode!=="dup"){CA.ym=[+x.date.slice(0,4),+x.date.slice(5,7)-1];caHide();caDraw()}}
@@ -1764,14 +1786,14 @@ $("cal").addEventListener("click",async e=>{const g=s=>e.target.closest(s);let b
   if(b=g("[data-cak]")){CA.kind=b.dataset.cak;caDraw();focus(`[data-cak="${CA.kind}"]`);return}
   if(b=g("[data-carem]")){store.set("ca-rem",+b.dataset.carem);store.del("ca-hide");caDraw();focus(`[data-carem="${b.dataset.carem}"]`);return}
   if(b=g("[data-cago]")){zone="phoy";subj=b.dataset.cago;home();return}
-  if(b=g("[data-cadone]")){const D=caDone(),id=b.dataset.cadone;store.set("ca-done",D.includes(id)?D.filter(x=>x!==id):[...D,id].slice(-300));caDraw();return}
+  if(b=g("[data-cadone]")){const id=b.dataset.cadone;cmDo([{t:"done",id,on:!caDone().includes(id)}]);caDraw();return}
   if(b=g("[data-caics]")){caIcsShow(caFind(b.dataset.caics));return}
   if(b=g("[data-caedit]")){const x=caFind(b.dataset.caedit);caShow("edit",x,CA.prop.includes(x)?"prop":"");return}
   if(b=g("[data-cayes]")){const p=CA.prop.find(x=>x.id===b.dataset.cayes);if(p){await caDo(()=>caYes(caTidyX(p)));caDraw()}return}
   const arm=id=>{if(CA.arm===id){CA.arm="";return true}CA.arm=id;caDraw();return false};
   if(b=g("[data-cano]")){const id=b.dataset.cano;if(arm(id)){await caDo(async()=>{const p=CA.prop.find(x=>x.id===id);for(const o of CA.prop.filter(x=>p&&caSame(x,p))){await caBack().remove(o.id);CA.prop=CA.prop.filter(x=>x.id!==o.id)}return"เอาออกแล้ว"});caDraw()}return}
   if(b=g("[data-caown]")){const id=b.dataset.caown,x=(store.get("ca-own")||[]).find(o=>o.id===id);if(x&&(x.no||arm(id))){await caDo(async()=>{if(!x.no)await caBack().remove(id);store.set("ca-own",(store.get("ca-own")||[]).filter(o=>o.id!==id));CA.prop=CA.prop.filter(o=>o.id!==id)});caDraw()}return}
-  if(b=g("[data-cadel]")){const id=b.dataset.cadel,x=caFind(id);if(x&&arm(id)){await caDo(async()=>{if(x.me)store.set("ca-me",(store.get("ca-me")||[]).filter(o=>o.id!==id));else await caSave(a=>a.filter(o=>o.id!==id));return"ลบแล้ว"});caDraw()}}});
+  if(b=g("[data-cadel]")){const id=b.dataset.cadel,x=caFind(id);if(x&&arm(id)){await caDo(async()=>{if(x.me)cmDo([{t:"del",id}]);else await caSave(a=>a.filter(o=>o.id!==id));return"ลบแล้ว"});caDraw()}}});
 $("caPanel").addEventListener("click",async e=>{const t=e.target,g=s=>t.closest(s);let b;const press=(sel,v,k)=>$("caPanel").querySelectorAll(sel).forEach(x=>x.setAttribute("aria-pressed",x.dataset[k]===v));
   if(g("#caX")){caHide();return}if(b=g("[data-cafk]")){CA.form.kind=b.dataset.cafk;CA.form.kset=true;press("[data-cafk]",b.dataset.cafk,"cafk");return}
   if(b=g("[data-cawho]")){CA.form.who=b.dataset.cawho;const q=b.closest(".ca-q");q.outerHTML=caWhoHtml();const s=$("caSend");if(s)s.textContent=CA.form.who==="me"||caAdmin()?"เพิ่มลงปฏิทิน":"ส่งให้ผู้ดูแล";return}
@@ -1810,6 +1832,7 @@ async function fbInit(){
       tx(fn){const r=F.doc(db,"quiz","calendar");return F.runTransaction(db,async t=>{const d=await t.get(r),n=fn(d.exists()?d.data():null);t.set(r,n);return n})},
       async alive(id){try{return(await F.getDoc(ref(id))).exists()}catch(e){if(/permission/.test(String(e&&e.code)))return false;throw e}}
     }})(),
+    mine:{async get(){const d=await fsM.getDoc(fsM.doc(db,"mine",au.currentUser.uid));return d.exists()?d.data():null},tx(fn){const r=fsM.doc(db,"mine",au.currentUser.uid);return fsM.runTransaction(db,async t=>{const d=await t.get(r),n=fn(d.exists()?d.data():null);t.set(r,{done:n.done,me:n.me,at:fsM.serverTimestamp()});return n})}},
     pf:{async get(){const d=await fsM.getDoc(fsM.doc(db,"prefs",au.currentUser.uid));return d.exists()?d.data():null},put(p){return fsM.setDoc(fsM.doc(db,"prefs",au.currentUser.uid),{star:p.star,order:p.order,at:fsM.serverTimestamp()})}},
     ws:(()=>{const F=fsM,me=()=>au.currentUser.uid;return{
       async list(){return(await F.getDocs(F.query(F.collection(db,"wishes"),F.orderBy("at","desc"),F.limit(88)))).docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return{...x,id:d.id,at:x.at&&x.at.toMillis?x.at.toMillis():Date.now()}})},
@@ -1889,11 +1912,11 @@ function showImgNote(d){const P=d&&d.imagesPdf,b=$("imgNote");if(!b)return;b.inn
 function loadData(){$("loading").hidden=false;$("loading").textContent="กำลังโหลดคำถาม…";
   getJSON("data/subjects.json").then(d=>{DATA=d;$("loading").hidden=true;showImgNote(d);home()}).catch(e=>{$("loading").hidden=false;$("loading").textContent=FB?("โหลดข้อสอบไม่สำเร็จ: "+(e&&e.message||e)+" — ถ้าเพิ่งตั้งระบบ ผู้ดูแลต้องอัปโหลดข้อมูลก่อน"):"โหลดคำถามไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง"})}
 async function boot(){
-  if(!FBC){pfOpen(null);loadData();return}
+  if(!FBC){pfOpen(null);cmOpen(null);loadData();return}
   try{await fbInit()}catch(e){$("loading").textContent="โหลดระบบล็อกอินไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วรีเฟรช";return}
   $("gateBtn").onclick=async()=>{try{await FB.signIn()}catch(e){const c=e&&e.code||"";
     $("gateMsg").innerHTML=c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"?"เบราว์เซอร์นี้เปิดหน้าล็อกอินไม่ได้ — กด ⋮ แล้วเลือก <b>เปิดใน Safari</b>":c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"ยกเลิกการล็อกอิน ลองใหม่ได้เลย":"ล็อกอินไม่สำเร็จ ("+esc(c||e)+")"}};
-  const out=async()=>{if(PF.dirty&&PF.state==="ok"&&FBUSER){clearTimeout(PF.t);await Promise.race([pfPush(),new Promise(f=>setTimeout(f,1500))])}try{await FB.signOut()}catch(e){}pfClose();DATA=null;subj=null;set=null;};
+  const out=async()=>{if(PF.dirty&&PF.state==="ok"&&FBUSER){clearTimeout(PF.t);await Promise.race([pfPush(),new Promise(f=>setTimeout(f,1500))])}if(CM.ops.length&&CM.state==="ok")await Promise.race([cmSync(),new Promise(f=>setTimeout(f,1500))]);try{await FB.signOut()}catch(e){}pfClose();cmClose();DATA=null;subj=null;set=null;};
   $("gateOut").onclick=out;$("acctOut").onclick=out;
   $("admFiles").addEventListener("change",sfPick);$("admUp").onclick=sfPick;
   $("admin").addEventListener("click",e=>{if(e.target.closest("#sfGo"))sfGo();const b=e.target.closest("[data-sfback]");if(b)sfBack(b.dataset.sfback)});
@@ -1903,7 +1926,7 @@ async function boot(){
     if(!u){showGate("เว็บนี้ใช้ได้เฉพาะนักศึกษาคณะทันตแพทยศาสตร์ (อีเมลรูปแบบ <b>xx10810xxx@psu.ac.th</b>)",false);return}
     const ok=STUDENT_RE.test(u.email||"")||isAdmin(u)||((FBC&&FBC.allow)||[]).map(x=>String(x).toLowerCase()).includes((u.email||"").toLowerCase());
     if(!ok){showGate("บัญชี <b>"+esc(u.email||"")+"</b> ใช้เว็บนี้ไม่ได้ — ต้องเป็นอีเมลนักศึกษาคณะทันตแพทยศาสตร์ รูปแบบ <b>xx10810xxx@psu.ac.th</b>",true);return}
-    pfOpen(u);$("gate").hidden=true;$("acct").hidden=false;$("acctMail").textContent=u.email;$("admin").hidden=!isAdmin(u);sfLoad();
+    pfOpen(u);cmOpen(u);$("gate").hidden=true;$("acct").hidden=false;$("acctMail").textContent=u.email;$("admin").hidden=!isAdmin(u);sfLoad();
     loadData()});
 }
 home();
