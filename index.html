@@ -933,6 +933,20 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 .pf-l li.drag{position:relative;z-index:2;border-radius:14px;border-color:transparent;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.28)}
 #pfBody .cta{width:100%;margin-top:12px}
 </style><!--/pf-->
+<!--bn--><style>
+.ca-i.bn{position:relative;isolation:isolate}
+.bn-c{position:absolute;left:-12px;top:-74px;width:calc(100% + 24px);height:calc(100% + 82px);pointer-events:none;z-index:2;transition:opacity .3s}
+.ca-i.bn.bn-out{opacity:1}
+.bn-out:not(.bn-peek){background:transparent;box-shadow:none;transition:background-color 1.2s,box-shadow 1.2s}
+.bn-out:not(.bn-peek) .ca-d,.bn-out:not(.bn-peek) .ca-b{opacity:.5}
+.bn-peek .bn-c{opacity:0}
+.bn-re{display:none}.bn-peek .bn-re{display:inline-block}
+.bn-t{position:absolute;inset:0;z-index:3;width:100%;height:100%;min-height:0;padding:24px 16px;border:0!important;border-radius:20px;background:none!important;box-shadow:none!important;color:#ffc27a!important;font-weight:700;font-size:22px;line-height:1.5;text-align:center;text-shadow:0 0 2px #1a0a02,0 0 14px #ff6a1a,0 0 30px #d93a00;touch-action:manipulation;animation:bnin 1.4s both}
+.bn-t[hidden]{display:none}
+@keyframes bnin{from{opacity:0}}
+.bn-flat.bn-out:not(.bn-peek){background:#14100e}.bn-flat.bn-out:not(.bn-peek) .ca-d,.bn-flat.bn-out:not(.bn-peek) .ca-b{opacity:.06}
+@media (prefers-reduced-motion:reduce){.bn-t{animation:none}}
+</style><!--/bn-->
 <section id="sum" hidden><div class="wrap">
 <div class="file" id="sFile"></div>
 <h2 id="sTitle" style="margin:0;font-size:clamp(26px,5vw,36px);line-height:1.1">สรุปคะแนน</h2>
@@ -1598,7 +1612,7 @@ const cmNote=()=>!FBC?"เก็บในเครื่องนี้":CM.stat
 const caMine=()=>cmView().me.map(x=>({...x,me:1})),caDone=()=>cmView().done,caRem=()=>+store.get("ca-rem")||0;
 const caId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const caSort=(a,b)=>(a.date+(a.time||"99")).localeCompare(b.date+(b.time||"99"));
-const caAll=()=>[...CA.items,...caMine()].sort(caSort);
+const caAll=()=>[...CA.items,...caMine(),...bnDemo()].sort(caSort);
 // ที่เก็บ: โหมดไฟล์ใช้เครื่องนี้ · โหมดล็อกอินใช้ Firebase
 const caLocal={async doc(){return store.get("ca-doc")||{items:[]}},async put(d){store.set("ca-doc",d)},async list(){return store.get("ca-prop")||[]},async add(d){const id=caId();store.set("ca-prop",[...(store.get("ca-prop")||[]),{...d,id,at:Date.now()}]);return id},async remove(id){store.set("ca-prop",(store.get("ca-prop")||[]).filter(x=>x.id!==id))},async alive(id){return(store.get("ca-prop")||[]).some(x=>x.id===id)}};
 function caBack(){return FBC?(FB?{doc:()=>FB.get("calendar").then(d=>d||{items:[]}),put:d=>FB.put("calendar",d),...(FB.ca||{})}:null):caLocal}
@@ -1626,9 +1640,66 @@ function caMonth(L){const[y,m]=CA.ym,f=new Date(y,m,1),n=new Date(y,m+1,0).getDa
   for(let i=0;i<lead;i++)h+="<span></span>";
   for(let d=1;d<=n;d++){const s=y+"-"+caPad(m+1)+"-"+caPad(d),E=by[s]||[];h+=`<button data-cad="${s}" class="${s===T?"now":""}" aria-pressed="${CA.day===s}" aria-label="${esc(caDay(s,{day:"numeric",month:"long"}))}${E.length?` มี ${E.length} รายการ`:""}">${d}<i>${E.slice(0,3).map(x=>`<u class="k-${x.kind}"></u>`).join("")}</i></button>`}
   return `<section class="ca-m"><div class="ca-mh"><button data-cam="-1" aria-label="เดือนก่อน">‹</button><h3>${f.toLocaleDateString("th-TH",{month:"long",year:"numeric"})}</h3><button data-cam="1" aria-label="เดือนถัดไป">›</button></div><div class="ca-w" aria-hidden="true">${["อา","จ","อ","พ","พฤ","ศ","ส"].map(x=>`<span>${x}</span>`).join("")}</div><div class="ca-g">${h}</div></section>`}
-function caRow(x){const l=caLeft(x.date),done=caDone().includes(x.id),S=DATA&&DATA.subjects.find(s=>s.id===x.subj),cs=S?S.code:x.subj,can=x.me||caAdmin();
-  return `<li class="ca-i${done?" done":""}"><div class="ca-d k-${x.kind}"><b>${caDate(x.date).getDate()}</b><span>${caDay(x.date,{month:"short"})}</span></div><div class="ca-b"><div class="ca-t"><span class="ca-k k-${x.kind}">${CA_KIND[x.kind]}</span>${x.me?'<span class="ca-me">เฉพาะฉัน</span>':""}<span class="ca-l${l>=0&&l<=3&&!done?" near":""}">${done?"เสร็จแล้ว":caWhen(l)}</span></div><h4>${esc(x.title)}</h4><p>${caDay(x.date,{weekday:"long"})}${x.time?` ${esc(x.time)} น.`:""}${cs?` · ${esc(cs)}`:""}</p>${x.note?`<p class="ca-n">${esc(x.note)}</p>`:""}
-  <div class="ca-a">${S?`<button data-cago="${esc(S.id)}">ทำโพยวิชานี้</button>`:""}<button data-cadone="${esc(x.id)}" aria-pressed="${done}">${done?"ยังไม่เสร็จ":"เสร็จแล้ว"}</button>${l>=0?`<button data-caics="${esc(x.id)}">ใส่ปฏิทินเครื่อง</button>`:""}${can?`<button data-caedit="${esc(x.id)}">แก้ไข</button><button class="ca-del" data-cadel="${esc(x.id)}">${CA.arm===x.id?"ยืนยันลบ":"ลบ"}</button>`:""}</div></div></li>`}
+// ---------- v17.1 เผาอำลาท้ายปี (โค้ดขึ้นต้น bn/BN) เฉพาะ OB2 Final กับ ergo วันที่ 30 ธ.ค. 2026 · เอาออก = ลบบล็อกนี้กับจุดที่เรียก bn
+const BN={m:{},raf:0,last:0};
+const bnHit=x=>x.date==="2026-12-30"&&x.kind==="exam"&&(/^(660|675)-211$/.test(x.subj||"")||/\b(ob2|ergo)\b/i.test(x.title));
+// โหมดตัวอย่างไม่มีรายการของชั้น จึงใส่ 2 ใบให้ดูเอฟเฟกต์
+const bnDemo=()=>FBC?[]:[{id:"bnA",kind:"exam",title:"OB2 Final",date:"2026-12-30",time:"09:00",subj:"660-211",note:"OB2 Final"},{id:"bnB",kind:"exam",title:"ergo ท่านั่ง",date:"2026-12-30",time:"",subj:"",note:""}];
+const BN_FS=`precision highp float;uniform vec2 R,S,O;uniform float K,T,B,D,Q;
+vec4 ov(vec4 b,vec3 c,float a){return vec4(min(c,1.)*a+b.rgb*(1.-a),a+b.a*(1.-a));}
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float F(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+17.1;a*=.5;}return s/.9375;}
+vec3 fire(float x){return x<.5?mix(vec3(.55,.05,.0),vec3(1.,.38,.04),x*2.):mix(vec3(1.,.38,.04),vec3(1.,.9,.5),x*2.-1.);}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/K-O;
+ float a=F(p/46.+Q),g=F(p/11.+Q*3.);
+ float f=(S.y-p.y)/S.y*.66+(a-.5)*.75+.12,e=B-f;
+ vec2 c=abs(p-S*.5)-S*.5+18.;float sd=length(max(c,0.))+min(max(c.x,c.y),0.)-18.;
+ float torn=sd+D*(4.+13.*F(p/17.+Q*2.)+5.*(g-.5));
+ float in_=1.-smoothstep(-1.,.6,torn),in0=1.-smoothstep(-1.,.6,sd);
+ float ch=smoothstep(0.,.035,e)*in_;
+ vec3 coal=vec3(.043,.036,.033)+vec3(.075,.066,.06)*g*g;
+ coal=mix(coal,vec3(.3,.28,.265)*(.55+.6*g),smoothstep(-7.,0.,torn)*.55*D);
+ float rd=1.-abs(2.*F(p/27.+Q*5.)-1.),cr=smoothstep(.9,.995,rd),br=.35+.65*n(vec2(p.x/60.+T*.35,p.y/60.-T*.2));
+ float heat=exp(-max(e,0.)*7.);
+ coal+=fire(.35+.4*br)*cr*(br*br*.95+heat*1.6);
+ coal+=vec3(1.,.32,.05)*heat*.55*g;
+ coal+=vec3(1.,.36,.06)*smoothstep(-5.,-.5,torn)*D*br*br*.8;
+ vec4 X=vec4(0.);
+ float sc=smoothstep(-.17,0.,e)*(1.-ch)*in0*(1.-D);X=ov(X,vec3(.13,.06,.02),sc*.8);X=ov(X,coal,ch*mix(.985,.95,D));
+ float em=smoothstep(-.012,.004,e)*(1.-smoothstep(.01,.06,e))*in0;X=ov(X,fire(.62+.4*g)*1.25,em);
+ float da=max((f-B)*S.y/.66,-p.y),pk=smoothstep(.36,.68,n(vec2(p.x/52.+Q*9.,T*.33)));
+ float H=mix(78.,30.*pk+7.,D);
+ float w=F(vec2(p.x/19.+.5*sin(T*1.3+p.y/30.),p.y/36.+T*2.3)+Q),w2=F(vec2(p.x/8.,p.y/17.+T*3.6));
+ float sx=smoothstep(-6.,12.,p.x)*smoothstep(-6.,12.,S.x-p.x)*step(p.y,S.y+4.);
+ float fl=(w*.75+w2*.35)*1.45-max(da,0.)/H*.95-.32;fl*=smoothstep(-26.,3.,da)*sx*smoothstep(-.12,.0,B)*mix(1.,.35+.65*pk,D);
+ float fa=smoothstep(.02,.3,fl);X=ov(X,fire(clamp(fl*1.5,0.,1.)),fa*.96);
+ for(int i=0;i<2;i++){float z=float(i),cs=24.+z*13.;vec2 q=vec2(p.x+7.*sin(p.y/23.+T+z*2.),p.y+T*(46.+z*22.));vec2 id=floor(q/cs),u=fract(q/cs)-.5;float r0=h(id+Q+z*7.);u+=(vec2(h(id+3.),h(id+9.))-.5)*.6;
+  float sp=step(mix(.72,.9,D),r0)*smoothstep(1.7/cs,.5/cs,length(u))*smoothstep(-30.,6.,da)*(1.-smoothstep(35.,95.,da))*smoothstep(0.,.1,B)*sx;X=ov(X,vec3(1.,.62,.2),sp);}
+ gl_FragColor=X*smoothstep(0.,14.,p.y+O.y);}`;
+function bnGL(q){const c=document.createElement("canvas");c.className="bn-c";c.setAttribute("aria-hidden","true");const g=c.getContext("webgl",{premultipliedAlpha:true,antialias:false,powerPreference:"low-power"});if(!g)return null;
+  const P=g.createProgram();for(const[t,x]of[[g.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"],[g.FRAGMENT_SHADER,BN_FS]]){const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){console.warn(g.getShaderInfoLog(o));return null}g.attachShader(P,o)}
+  g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return null;g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(P,"a");g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+  const U={};for(const k of"RSOKTBDQ")U[k]=g.getUniformLocation(P,k);return{c,g,U,q}}
+const BN_T=4600,BN_X=12,BN_Y=74,BN_Z=8; // เวลาไหม้ และขอบที่ให้ไฟเลยการ์ดออกไป
+const bnCalm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function bnPaint(o,now){const el=o.el,w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;const t=o.t0?Math.min(1,(now-o.t0)/BN_T):0,z=Math.min(1,Math.max(0,o.t0?(now-o.t0-BN_T)/1300:0)),d=z*z*(3-2*z);
+  if(t>=1&&!el.classList.contains("bn-out")){el.classList.add("bn-out");bnLock(o)}
+  const V=o.gl;if(!V||V.g.isContextLost())return;const k=Math.min(devicePixelRatio||1,1.3),W=Math.round((w+2*BN_X)*k),H=Math.round((h+BN_Y+BN_Z)*k),g=V.g,U=V.U;if(V.c.width!==W||V.c.height!==H){V.c.width=W;V.c.height=H}
+  g.viewport(0,0,W,H);g.uniform2f(U.R,W,H);g.uniform2f(U.S,w,h);g.uniform2f(U.O,BN_X,BN_Y);g.uniform1f(U.K,k);g.uniform1f(U.T,(now/1000)%900);g.uniform1f(U.B,-.3+t*1.75);g.uniform1f(U.D,d);g.uniform1f(U.Q,V.q);g.drawArrays(g.TRIANGLES,0,3)}
+function bnLoop(now){BN.raf=0;const L=Object.values(BN.m).filter(o=>o.el&&o.el.isConnected&&!o.peek&&o.vis);if(!L.length||document.hidden)return;if(now-BN.last>30){BN.last=now;L.forEach(o=>{if(!o.t0)o.t0=now+350;bnPaint(o,now)})}BN.raf=requestAnimationFrame(bnLoop)}
+const bnGo=()=>{if(!BN.raf&&!bnCalm())BN.raf=requestAnimationFrame(bnLoop)};
+const BN_IO="IntersectionObserver"in window?new IntersectionObserver(E=>{E.forEach(e=>{const o=BN.m[e.target.dataset.bn];if(o&&o.el===e.target)o.vis=o.t0?e.isIntersecting:e.intersectionRatio>=.5});bnGo()},{threshold:[0,.5]}):null;
+function bnLock(o){const b=o.el.querySelector(".ca-b"),on=!o.peek&&o.el.classList.contains("bn-out");b.inert=on;o.el.querySelector(".bn-t").hidden=!on;o.el.classList.toggle("bn-peek",!!o.peek)}
+function bnMount(){if(BN_IO)BN_IO.disconnect();let i=0;$("cal").querySelectorAll("[data-bn]").forEach(el=>{const id=el.dataset.bn,o=BN.m[id]||(BN.m[id]={t0:0,peek:false,gl:bnGL(1.7+3.1*i)});i++;o.el=el;o.vis=!BN_IO;if(o.gl)el.append(o.gl.c);el.classList.toggle("bn-flat",!o.gl);
+    if(bnCalm()){o.t0=1;el.classList.add("bn-out");bnPaint(o,BN_T+9999)}else if(o.t0&&performance.now()-o.t0>=BN_T)el.classList.add("bn-out");bnLock(o);if(BN_IO)BN_IO.observe(el)});bnGo()}
+function bnReset(){for(const o of Object.values(BN.m)){o.t0=0;o.peek=false}}
+function bnPeek(id,on){const o=BN.m[id];if(!o)return;o.peek=on;if(!on){o.t0=bnCalm()?1:0;o.el.classList.toggle("bn-out",bnCalm());o.vis=true}bnLock(o);bnGo();const n=o.el.querySelector(on?".bn-re":".bn-t:not([hidden])");if(n)n.focus({preventScroll:true})}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)bnGo()});
+// ---------- จบ v17.1
+function caRow(x){const bn=bnHit(x);const l=caLeft(x.date),done=caDone().includes(x.id),S=DATA&&DATA.subjects.find(s=>s.id===x.subj),cs=S?S.code:x.subj,can=x.me||caAdmin();
+  return `<li class="ca-i${done?" done":""}${bn?" bn":""}"${bn?` data-bn="${esc(x.id)}"`:""}><div class="ca-d k-${x.kind}"><b>${caDate(x.date).getDate()}</b><span>${caDay(x.date,{month:"short"})}</span></div><div class="ca-b"><div class="ca-t"><span class="ca-k k-${x.kind}">${CA_KIND[x.kind]}</span>${x.me?'<span class="ca-me">เฉพาะฉัน</span>':""}<span class="ca-l${l>=0&&l<=3&&!done?" near":""}">${done?"เสร็จแล้ว":caWhen(l)}</span></div><h4>${esc(x.title)}</h4><p>${caDay(x.date,{weekday:"long"})}${x.time?` ${esc(x.time)} น.`:""}${cs?` · ${esc(cs)}`:""}</p>${x.note?`<p class="ca-n">${esc(x.note)}</p>`:""}
+  <div class="ca-a">${S?`<button data-cago="${esc(S.id)}">ทำโพยวิชานี้</button>`:""}<button data-cadone="${esc(x.id)}" aria-pressed="${done}">${done?"ยังไม่เสร็จ":"เสร็จแล้ว"}</button>${l>=0?`<button data-caics="${esc(x.id)}">ใส่ปฏิทินเครื่อง</button>`:""}${can?`<button data-caedit="${esc(x.id)}">แก้ไข</button><button class="ca-del" data-cadel="${esc(x.id)}">${CA.arm===x.id?"ยืนยันลบ":"ลบ"}</button>`:""}${bn?`<button class="bn-re" data-bnre="${esc(x.id)}">เผาอีกรอบ</button>`:""}</div></div>${bn?`<button class="bn-t" data-bnpk="${esc(x.id)}" aria-label="${esc(x.title)} ทิ้งไว้กับปีเก่า แตะเพื่อดูรายการเดิม" hidden>ทิ้งไว้กับปีเก่า</button>`:""}</li>`}
 function caDraw(){if(zone!=="cal"||set)return;caZone("cal");const now=new Date();if(!CA.ym)CA.ym=[now.getFullYear(),now.getMonth()];
   $("heroH").textContent="ปฏิทินสอบและงาน";$("heroP").textContent="";$("topTitle").textContent="ปฏิทินสอบและงาน";$("homeBtn").hidden=false;$("homeBtn").textContent="← หน้าแรก";if(XM)$("wsOpen").hidden=true;
   const A=caAll(),L=A.filter(x=>!CA.kind||(CA.kind==="me"?x.me:x.kind===CA.kind)),T=caToday(),N=CA.day?L.filter(x=>x.date===CA.day):L.filter(x=>x.date>=T),O=CA.day?[]:L.filter(x=>x.date<T).reverse(),own=store.get("ca-own")||[],r=caRem();
@@ -1640,7 +1711,7 @@ function caDraw(){if(zone!=="cal"||set)return;caZone("cal");const now=new Date()
   <div><div class="ca-f" role="group" aria-label="กรองรายการ">${[["","ทั้งหมด"],["exam","สอบ"],["quiz","ควิซ"],["work","งานส่ง"],["other","อื่น ๆ"],["me","ของฉัน"]].map(([k,t])=>`<button data-cak="${k}" aria-pressed="${CA.kind===k}">${t}</button>`).join("")}</div>
   <div class="ca-lh"><h3>${CA.day?caDay(CA.day,{weekday:"long",day:"numeric",month:"long"}):"กำลังจะถึง"}</h3>${CA.day?`<button class="linkbtn" data-cad="">ดูทั้งหมด</button>`:""}</div>
   ${N.length?`<ul class="ca-list">${N.map(caRow).join("")}</ul>`:`<p class="ca-none">${CA.state==="load"?"กำลังโหลด…":CA.day?"วันนี้ไม่มีรายการ":"ยังไม่มีรายการ กด “เพิ่มรายการ” ได้เลย"}</p>`}
-  ${O.length?`<details class="ca-old"${CA.old?" open":""}><summary>ผ่านไปแล้ว ${O.length} รายการ</summary><ul class="ca-list">${O.slice(0,40).map(caRow).join("")}</ul></details>`:""}</div></div>`}
+  ${O.length?`<details class="ca-old"${CA.old?" open":""}><summary>ผ่านไปแล้ว ${O.length} รายการ</summary><ul class="ca-list">${O.slice(0,40).map(caRow).join("")}</ul></details>`:""}</div></div>`;bnMount()}
 // ---------- แผงเพิ่ม/แก้ไข/วางข้อความ
 function caShow(mode,x,src){CA.back=document.activeElement;CA.open=true;CA.busy=false;CA.form={mode,x:x||null,src:src||"",kind:x?x.kind:"quiz",who:x?(x.me?"me":"all"):FBC&&!FBUSER?"me":"all"};CA.drafts=[];$("caScrim").hidden=false;$("caPanel").hidden=false;caForm();$("caPanel").querySelector(".rp-in").scrollTop=0;$("caX").focus()}
 function caHide(){CA.open=false;$("caScrim").hidden=true;$("caPanel").hidden=true;if(CA.back&&CA.back.isConnected)CA.back.focus()}
@@ -1776,7 +1847,7 @@ async function caIcsGo(){const x=CA.form.x,data=caIcs(x,CA.form.al),name="phoyde
   try{if(downloads){await downloads.save({filename:name,data});toast("บันทึกไฟล์แล้ว");return}}catch(e){if(e&&e.code==="declined")return}
   try{const u=URL.createObjectURL(new Blob([data],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);toast("เปิดไฟล์แล้วกดเพิ่มลงปฏิทิน")}catch(e){toast("เปิดไฟล์ไม่ได้ ลองใช้ Google Calendar")}}
 function caFind(id){return caAll().find(x=>x.id===id)||CA.prop.find(x=>x.id===id)}
-$("choose").addEventListener("click",e=>{const z=e.target.closest("[data-zone]");if(z){zone=z.dataset.zone;CA.day="";home();return}if(e.target.closest("[data-cahide]")){store.set("ca-hide",caToday());caChoose()}});
+$("choose").addEventListener("click",e=>{const z=e.target.closest("[data-zone]");if(z){zone=z.dataset.zone;CA.day="";bnReset();home();return}if(e.target.closest("[data-cahide]")){store.set("ca-hide",caToday());caChoose()}});
 $("cal").addEventListener("toggle",e=>{if(e.target.classList.contains("ca-old"))CA.old=e.target.open},true);
 $("cal").addEventListener("click",async e=>{const g=s=>e.target.closest(s);let b;const focus=q=>{const n=$("cal").querySelector(q);if(n)n.focus({preventScroll:true})};
   if(b=g("[data-caform]")){caShow(b.dataset.caform);return}
@@ -1786,6 +1857,7 @@ $("cal").addEventListener("click",async e=>{const g=s=>e.target.closest(s);let b
   if(b=g("[data-cak]")){CA.kind=b.dataset.cak;caDraw();focus(`[data-cak="${CA.kind}"]`);return}
   if(b=g("[data-carem]")){store.set("ca-rem",+b.dataset.carem);store.del("ca-hide");caDraw();focus(`[data-carem="${b.dataset.carem}"]`);return}
   if(b=g("[data-cago]")){zone="phoy";subj=b.dataset.cago;home();return}
+  if(b=g("[data-bnpk]")){bnPeek(b.dataset.bnpk,true);return}if(b=g("[data-bnre]")){bnPeek(b.dataset.bnre,false);return}
   if(b=g("[data-cadone]")){const id=b.dataset.cadone;cmDo([{t:"done",id,on:!caDone().includes(id)}]);caDraw();return}
   if(b=g("[data-caics]")){caIcsShow(caFind(b.dataset.caics));return}
   if(b=g("[data-caedit]")){const x=caFind(b.dataset.caedit);caShow("edit",x,CA.prop.includes(x)?"prop":"");return}
