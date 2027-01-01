@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th" data-season="xmas">
+<html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,6 +51,9 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid va
 .gate{max-width:520px;margin:0 auto 24px;padding:22px;border-radius:18px;background:var(--bg);color:var(--ink);border:1px solid var(--line);text-align:center}
 .gate p{color:var(--mute)}
 .gate .gnote{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:14px;line-height:1.55;text-align:left}
+.gh button{white-space:nowrap;flex:none}
+.card h3{overflow-wrap:anywhere;min-width:0}
+.qcard .qtop .chip.from{display:inline-block;max-width:100%;white-space:normal}
 .qcard .qtop .chip.dup{background:#c2410c;color:#fff;font-weight:700}
 .pdflink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin:4px 0 16px;border:1.5px solid var(--edge);border-radius:14px;background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none}
 .gate h3{margin:0 0 8px}.gate p{margin:6px 0 14px}
@@ -651,6 +654,8 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 [data-uj="665-212"]{--uj:#2563c9;--main:light-dark(#2563c9,#8ab8ff);--mainlip:light-dark(#19479a,#5686cf);--onmain:light-dark(#fff,#04193a);--ujt:light-dark(#e1ebfd,#14294a)}
 [data-uj="685-221"]{--uj:#6d4bc3;--main:light-dark(#6d4bc3,#c0a8ff);--mainlip:light-dark(#4e3396,#8e74d6);--onmain:light-dark(#fff,#1d0d47);--ujt:light-dark(#ece6fb,#2a2048)}
 [data-uj="660-211"]{--uj:#c94a2b;--main:light-dark(#bf4425,#ff9e80);--mainlip:light-dark(#8f2f17,#cc6b4c);--onmain:light-dark(#fff,#3a0f02);--ujt:light-dark(#fde7e0,#43201a)}
+[data-uj="311-220"]{--uj:#b02a72;--main:light-dark(#b02a72,#ff9ccb);--mainlip:light-dark(#7d1a4f,#cc6a98);--onmain:light-dark(#fff,#3d0523);--ujt:light-dark(#fbe3ef,#41172d)}
+[data-uj="311-219"]{--uj:#8f5a0a;--main:light-dark(#8f5a0a,#f5bd5c);--mainlip:light-dark(#663f05,#b98a35);--onmain:light-dark(#fff,#2c1a00);--ujt:light-dark(#fbeed6,#3a2a10)}
 .subjcard{overflow:hidden;padding-top:0}
 .uj-band{display:flex;align-items:center;gap:12px;margin:0 -20px 6px;padding:18px 20px;min-height:158px;background:var(--uj);color:#fff}
 .uj-band>div{flex:1;min-width:0}
@@ -760,6 +765,32 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 @keyframes ujmiss{25%{transform:translateX(-4px)}65%{transform:translateX(3px)}}
 .opt.right{animation:ujhit .2s ease-out}
 .opt.wrong{animation:ujmiss .2s ease-out}
+/* เลือก Midterm / Final */
+.termsw{margin-bottom:18px}
+.termrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.termrow button{min-height:64px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;font-weight:800;line-height:1.25;cursor:pointer}
+.termrow small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.termrow button[aria-pressed=true]{background:var(--uj)!important;border-color:var(--uj)!important;color:#fff!important;box-shadow:0 4px 0 color-mix(in srgb,var(--uj) 70%,#000)!important}
+.termrow button[aria-pressed=true] small{color:#fff}
+/* แท็บ Lecture / Lab กริ๊ง: รูปหนังสือกับกระดิ่ง */
+.tabs.labtabs button{position:relative;gap:12px;min-height:76px;border:2px solid transparent!important}
+.labtabs button>i{position:absolute;top:8px;right:8px;width:20px;height:20px}
+.labtabs button[aria-selected=false]>i{display:none}
+.labtabs button>span{padding-right:14px}
+.lt-ic{flex:none;width:44px;height:44px;display:block}.lt-ic svg{display:block;width:100%;height:100%}
+.tabs.labtabs button[aria-selected=true]{border-color:var(--main)!important}
+.labtabs button[aria-selected=false] .lt-ic{opacity:.75}
+@media (max-width:420px){.labtabs .lt-ic{width:36px;height:36px}.tabs.labtabs button{gap:8px;padding-left:10px;padding-right:8px}.labtabs button>span{padding-right:0}}
+/* Lab กริ๊ง: ป้ายปิดบนรูป + ช่องพิมพ์ */
+.occw{position:relative;display:inline-block!important;max-width:100%;line-height:0;overflow:visible}
+.occw .qimg{display:block;width:auto;height:auto;max-width:100%;max-height:min(54vh,600px)}
+.occ{position:absolute;transform:translate(-50%,-50%);min-width:26px;min-height:26px;display:grid;place-items:center;border-radius:7px;background:#ffc800;color:#241a00;font-weight:800;font-size:16px;line-height:1;box-shadow:0 0 0 2px #241a00;pointer-events:none}
+.occ.on{width:max-content;max-width:70%;padding:6px 10px;background:#fff;color:#14532d;font-size:14px;line-height:1.25;box-shadow:0 0 0 2px #2b8a3e}
+.labl{font-weight:700;font-size:15px}
+.labin{box-sizing:border-box;width:100%;min-height:56px;padding:12px 16px;font:inherit;font-size:18px;font-weight:600;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:var(--r-md)}
+.labin:focus{outline:0;background:var(--bg);border-color:var(--main)}
+.labin.ok{border-color:#2b8a3e;background:var(--bg)}.labin.bad{border-color:#d6336c;background:var(--bg)}
+.labh{margin:0;font-size:14px;color:var(--mute)}
 </style><!--/ui-->
 <!--xmas--><style>
 /* ---------- รีพอร์ต ---------- */
@@ -939,13 +970,10 @@ header .wrap{gap:6px}header #homeBtn{order:2}header .themebtn{order:3}
 .bn-p{position:absolute;inset:0;z-index:-1;border-radius:18px;background:radial-gradient(120% 90% at 30% 25%,#f6e8c6,#ead4a2 60%,#d9bb80)}
 .bn .ca-d{background:rgba(150,40,20,.13);color:#9c2a1c}.bn .ca-k,.bn .ca-l{color:#9c2a1c}.bn .ca-a button{color:#1f4d99!important}.bn .ca-a .ca-del{color:#a63a12!important}
 .bn-c{position:absolute;left:-12px;top:-74px;width:calc(100% + 24px);height:calc(100% + 82px);pointer-events:none;z-index:2;transition:opacity .3s}
-.bn-peek .bn-c{opacity:0}.bn-peek .bn-p{-webkit-mask:none!important;mask:none!important}
-.bn-re{display:none}.bn-peek .bn-re{display:inline-block}
-.bn-t{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;min-height:0;padding:0 16px 22px;border:0!important;border-radius:20px;background:none!important;box-shadow:none!important;color:#ffc27a!important;font-weight:700;font-size:18px;line-height:1.5;text-align:center;text-shadow:0 0 3px #1a0a02,0 0 6px #1a0a02,0 0 16px #ff6a1a;touch-action:manipulation;animation:bnin 1.4s both}
-.bn-t[hidden]{display:none}
-@keyframes bnin{from{opacity:0}}
-.bn-flat.bn-out:not(.bn-peek) .bn-p{background:linear-gradient(200deg,#ead4a2 35%,#5a3413 52%,#14100e 62%)}
-@media (prefers-reduced-motion:reduce){.bn-t{animation:none}}
+.bn-char .bn-p,.bn-char .ca-d,.bn-char .ca-b{visibility:hidden}
+.bn-flat{transition:opacity .6s}.bn-flat.bn-char{opacity:.35}.bn-flat.bn-char .bn-p{visibility:visible;background:#14100e}
+.ca-i.bn-fold{height:0!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;min-height:0;border:0;transition:height .45s cubic-bezier(.3,0,.2,1),padding .45s,margin .45s}
+.bn-sky{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 </style><!--/bn-->
 <section id="sum" hidden><div class="wrap">
 <div class="file" id="sFile"></div>
@@ -987,8 +1015,23 @@ function scoreOf(r){if(!r)return null;if(r.pick!=null)return r.correct?1:0;retur
 function didOf(r){return!!r&&(r.pick!=null||r.kw!=null||!!r.peek||r.self!=null)}
 function ansCls(r){return didOf(r)&&scoreOf(r)==null?"mid":cls(scoreOf(r))}
 function cls(v){return v==null?"":v>=0.7?"ok":v>=0.4?"mid":"bad"}
-function totals(s,x){const t={done:0,n:s.qs.length,m:0,mDone:0,mOk:0,w:0,wDone:0,wOk:0,wNo:0};s.qs.forEach((q,i)=>{const r=x.ans[i],v=scoreOf(r),d=didOf(r);if(d)t.done++;if(q.t==="m"){t.m++;if(d){t.mDone++;t.mOk+=v}}else{t.w++;if(d)t.wDone++;if(v===1)t.wOk++;else if(v===0)t.wNo++}});return t}
+function totals(s,x){const t={done:0,n:s.qs.length,m:0,mDone:0,mOk:0,w:0,wDone:0,wOk:0,wNo:0};s.qs.forEach((q,i)=>{const r=x.ans[i],v=scoreOf(r),d=didOf(r);if(d)t.done++;if(q.t!=="w"){t.m++;if(d){t.mDone++;t.mOk+=v}}else{t.w++;if(d)t.wDone++;if(v===1)t.wOk++;else if(v===0)t.wNo++}});return t}
 function allSets(){return DATA?DATA.subjects.filter(s=>s.loaded).flatMap(s=>[...s.recall,...s.lectures]):[]}
+// Lab กริ๊ง (t:"x"): รูปปิดป้าย พิมพ์ชื่อ ต้องสะกดตรงกับคำใน k เท่านั้น ไม่สนตัวพิมพ์เล็กใหญ่ ช่องว่างซ้ำ และขีด
+// เลือก Midterm / Final (ใช้เฉพาะวิชาที่ชุดมีช่อง term) จำแยกตามวิชา
+const TERMS=[["mid","Midterm"],["fin","Final"]];
+function termOf(S){const v=store.get("term-"+S.id);return v==="fin"?"fin":"mid"}
+function termDraw(on,v,S){let e=$("termSw");if(!on){if(e)e.hidden=true;return}if(!e){e=document.createElement("div");e.id="termSw";e.className="termsw";$("tabWrap").prepend(e)}e.hidden=false;
+  e.innerHTML=`<div class="tablabel" id="termLb">สอบรอบไหน</div><div class="termrow" role="group" aria-labelledby="termLb">${TERMS.map(([k,l])=>{const n=[...S.recall,...S.lectures].filter(s=>s.term===k).reduce((a,s)=>a+s.qs.length,0);return`<button data-term="${k}" aria-pressed="${k===v}">${l}<small>${n} ข้อ</small></button>`}).join("")}</div>`;
+  e.onclick=ev=>{const b=ev.target.closest("[data-term]");if(!b||b.dataset.term===v)return;store.set("term-"+S.id,b.dataset.term);const y=scrollY;home();window.scrollTo(0,y);const n=e.querySelector(`[data-term="${b.dataset.term}"]`);if(n)n.focus({preventScroll:true})}}
+const LT_BOOK='<svg viewBox="0 0 48 48"><path d="M5 11c7-3 13-2 19 2v27c-6-4-12-5-19-2z" fill="#4dabf7"/><path d="M43 11c-7-3-13-2-19 2v27c6-4 12-5 19-2z" fill="#1c7ed6"/><path d="M9 14c5-1.500 9-1 13 1.500v19c-4-2.500-8-3-13-1.500z" fill="#fff"/><path d="M39 14c-5-1.500-9-1-13 1.500v19c4-2.500 8-3 13-1.500z" fill="#e7f5ff"/><path d="M12 19c3-.5 5 0 7 1M12 24c3-.5 5 0 7 1M29 20c2-1 4-1.500 7-1M29 25c2-1 4-1.500 7-1" fill="none" stroke="#74a9d8" stroke-width="2" stroke-linecap="round"/></svg>',
+LT_BELL='<svg viewBox="0 0 48 48"><circle cx="24" cy="39" r="5" fill="#e8590c"/><circle cx="24" cy="8" r="3.500" fill="#f08c00"/><path d="M24 9c-8 0-13 6-13 14v7l-4 6h34l-4-6v-7c0-8-5-14-13-14z" fill="#ffc800"/><path d="M24 9c8 0 13 6 13 14v7l4 6H27c3-9 2-20-3-27z" fill="#fab005"/><path d="M17 23c0-4 1.500-6.500 4-8" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/><path d="M5 13c1-3 2.500-5 5-7M43 13c-1-3-2.500-5-5-7" fill="none" stroke="#f08c00" stroke-width="2.500" stroke-linecap="round"/></svg>';
+const labSet=s=>!!s&&!!s.lab,mName=s=>labSet(s)?"พิมพ์ชื่อ":"ปรนัย",labNorm=t=>String(t||"").normalize("NFKC").toLowerCase().replace(/[\u2018\u2019`´]/g,"'").replace(/[-\u2010-\u2015]/g," ").replace(/\s+/g," ").trim().replace(/[\s.]+$/,"");
+const labOk=(q,t)=>{const v=labNorm(t);return!!v&&q.k.some(k=>labNorm(k)===v)};
+function labImg(q,done){const[x,y,w,h]=q.occ;return `<button class="qimgbtn occw" data-qimg="1" aria-label="ขยายรูป"><img class="qimg" src="${esc(q.img)}" alt="รูปข้อ ${cur+1} มีป้ายที่ปิดไว้"><span class="occ${done?" on":""}" style="left:${x}%;top:${y}%;${done?`transform:translate(-${x}%,-${y}%)`:`width:${w}%;height:${h}%`}">${done?esc(q.k[0]):"?"}</span></button>`}
+function labZoom(q,done){const im=document.querySelector("#qBox .occw img");if(done||!im||!im.naturalWidth){openLB([{src:q.img}],0);return}
+  try{const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement("canvas"),g=c.getContext("2d");c.width=W;c.height=H;g.drawImage(im,0,0);const[x,y,w,h]=q.occ,m=Math.max(W,H)*.06,bw=Math.max(w/100*W,m),bh=Math.max(h/100*H,m),cx=x/100*W,cy=y/100*H;
+    g.fillStyle="#ffc800";g.fillRect(cx-bw/2,cy-bh/2,bw,bh);g.fillStyle="#241a00";g.font=`800 ${Math.round(Math.min(bw,bh)*.8)}px sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText("?",cx,cy);openLB([{src:c.toDataURL("image/jpeg",.9)}],0)}catch(e){toast("ขยายรูปไม่ได้")}}
 const SITE=()=>(DATA&&DATA.site)||"โพยDent";
 const PRELOAD=window.PRELOAD||null;
 function getJSON(u){if(FB)return fbJSON(u);if(PRELOAD&&PRELOAD[u])return Promise.resolve(JSON.parse(JSON.stringify(PRELOAD[u])));return fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
@@ -1005,7 +1048,7 @@ try{const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener("cha
 applyTheme(curTheme(),false);
 // ---------- home
 // ค้นหาวิชา (รหัส / ชื่ออังกฤษ / ชื่อเล่นวิชา)
-const UJ_ALIAS={"665-213":"cd prosth1 prosthodontics 1 ฟันปลอมทั้งปาก ฟันเทียมทั้งปาก","665-212":"fund prosth funpros fundpros funlor","685-221":"om micro oralmicro จุลชีววิทยาช่องปาก","660-211":"ob2 oralbio ชีววิทยาช่องปาก"};
+const UJ_ALIAS={"665-213":"cd prosth1 prosthodontics 1 ฟันปลอมทั้งปาก ฟันเทียมทั้งปาก","665-212":"fund prosth funpros fundpros funlor","685-221":"om micro oralmicro จุลชีววิทยาช่องปาก","660-211":"ob2 oralbio ชีววิทยาช่องปาก","311-220":"neuro neuroanatomy integrate 3 บูรณาการ 3 ประสาท สมอง","311-219":"integrate 2 int2 บูรณาการ 2 ไต ทางเดินอาหาร ต่อมไร้ท่อ gi renal endocrine histology"};
 const ujNorm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9\u0e00-\u0e7f]+/g,"");
 function ujFind(){const box=$("ujFind"),raw=$("ujQ").value.trim();box.hidden=!!subj||!DATA;if(box.hidden)return[];
   const W=raw.split(/\s+/).map(ujNorm).filter(Boolean),hit=[];
@@ -1014,10 +1057,9 @@ function ujFind(){const box=$("ujFind"),raw=$("ujQ").value.trim();box.hidden=!!s
   $("ujMsg").textContent=!W.length?"":hit.length?`พบ ${hit.length} วิชา`:`ไม่พบวิชา “${raw}” ลองพิมพ์รหัส เช่น 685-221 หรือชื่ออังกฤษ`;return W.length?hit:[]}
 $("ujQ").addEventListener("input",ujFind);
 $("ujQ").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing)return;e.preventDefault();const L=ujFind();if(L.length===1){$("ujQ").blur();document.querySelector(`#sets [data-subj="${L[0]}"]`).click()}else $("ujQ").blur()});
-$("grpBar").addEventListener("click",e=>{if(!e.target.closest("[data-vr]"))return;filter=set.qs.map((q,i)=>i).filter(i=>vrOdd(set.qs[i]));filterName="ไม่ตรงแหล่งข้อมูล";cur=filter[0];pending=null;closeNav();render()});
 // ---------- v15 ภาพ + สีประจำวิชา (สร้างจาก mkui.py)
-const UJ_ART={denture:'<path d="M22 58C24 8 136 8 138 58L122 64C108 48 52 48 38 64Z" fill="#f48fa3"/><path d="M34 40C52 16 108 16 126 40" fill="none" stroke="#d9647c" stroke-width="4" stroke-linecap="round"/><g fill="#fffdf6"><rect x="-5.8" y="-7.9" width="11.5" height="15.8" rx="4.1" transform="translate(27.4 63.7) rotate(-21)"/><rect x="-6.4" y="-8.8" width="12.8" height="17.6" rx="4.6" transform="translate(37.1 54.7) rotate(-15)"/><rect x="-7" y="-9.7" width="14.1" height="19.4" rx="5.1" transform="translate(52 48) rotate(-9)"/><rect x="-7.7" y="-10.6" width="15.4" height="21.1" rx="5.5" transform="translate(70.3 44.5) rotate(-3)"/><rect x="-7.7" y="-10.6" width="15.4" height="21.1" rx="5.5" transform="translate(89.7 44.5) rotate(3)"/><rect x="-7" y="-9.7" width="14.1" height="19.4" rx="5.1" transform="translate(108 48) rotate(9)"/><rect x="-6.4" y="-8.8" width="12.8" height="17.6" rx="4.6" transform="translate(122.9 54.7) rotate(15)"/><rect x="-5.8" y="-7.9" width="11.5" height="15.8" rx="4.1" transform="translate(132.6 63.7) rotate(21)"/></g><path d="M28 78C30 128 130 128 132 78L118 74C106 92 54 92 42 74Z" fill="#f48fa3"/><path d="M42 102C58 120 102 120 118 102" fill="none" stroke="#d9647c" stroke-width="4" stroke-linecap="round"/><g fill="#fffdf6"><rect x="-5" y="-6.5" width="10.1" height="13" rx="3.6" transform="translate(33 75.6) rotate(21)"/><rect x="-5.6" y="-7.2" width="11.2" height="14.4" rx="4" transform="translate(41.7 84) rotate(15)"/><rect x="-6.2" y="-7.9" width="12.3" height="15.8" rx="4.4" transform="translate(55 90.2) rotate(9)"/><rect x="-6.7" y="-8.6" width="13.4" height="17.3" rx="4.8" transform="translate(71.3 93.6) rotate(3)"/><rect x="-6.7" y="-8.6" width="13.4" height="17.3" rx="4.8" transform="translate(88.7 93.6) rotate(-3)"/><rect x="-6.2" y="-7.9" width="12.3" height="15.8" rx="4.4" transform="translate(105 90.2) rotate(-9)"/><rect x="-5.6" y="-7.2" width="11.2" height="14.4" rx="4" transform="translate(118.3 84) rotate(-15)"/><rect x="-5" y="-6.5" width="10.1" height="13" rx="3.6" transform="translate(127 75.6) rotate(-21)"/></g>',tray:'<rect x="68" y="4" width="24" height="34" rx="7" fill="#9fb2bf"/><rect x="75" y="10" width="10" height="14" rx="5" fill="#6d818f"/><path d="M42 112V72a38 38 0 0 1 76 0v40" fill="none" stroke="#cfe3ee" stroke-width="38" stroke-linecap="round"/><path d="M42 110V72a38 38 0 0 1 76 0v38" fill="none" stroke="#ffc94d" stroke-width="22" stroke-linecap="round"/><path d="M42 108V72a38 38 0 0 1 76 0v36" fill="none" stroke="#e5a62a" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13"/>',rim:'<path d="M20 112V74a60 58 0 0 1 120 0v38q-10 10-22 4-38-16-76 0-12 6-22-4Z" fill="#f48fa3"/><path d="M80 30v70" stroke="#d9647c" stroke-width="4" stroke-linecap="round"/><path d="M36 102V74a44 42 0 0 1 88 0v28" fill="none" stroke="#e0632f" stroke-width="20" stroke-linecap="round"/><path d="M33 100V74a47 45 0 0 1 94 0v26" fill="none" stroke="#ff9a5c" stroke-width="7" stroke-linecap="round"/>',mirror:'<path d="M66 60 126 120" stroke="#9fb2bf" stroke-width="10" stroke-linecap="round"/><path d="M98 92 126 120" stroke="#ffc94d" stroke-width="10" stroke-linecap="round"/><circle cx="48" cy="42" r="32" fill="#cfe3ee"/><circle cx="48" cy="42" r="24" fill="#f7fcff"/><path d="M36 46 52 28M44 54 62 34" stroke="#a9cfe2" stroke-width="5" stroke-linecap="round"/><path d="M34 122 104 52q14-14 10-26-4-10-14-6" fill="none" stroke="#fffdf6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 122 58 98" stroke="#f48fa3" stroke-width="11" stroke-linecap="round"/>',arti:'<path d="M26 26H128" stroke="#dfe9f0" stroke-width="12" stroke-linecap="round"/><path d="M18 118H140" stroke="#dfe9f0" stroke-width="14" stroke-linecap="round"/><path d="M126 114V34" stroke="#a9bccb" stroke-width="12" stroke-linecap="round"/><circle cx="126" cy="36" r="13" fill="#ffc94d"/><circle cx="126" cy="36" r="5" fill="#8a5a00"/><path d="M28 14v92" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/><path d="M46 32H106L100 56H52Z" fill="#fffdf6"/><path d="M52 111H100L106 86H46Z" fill="#fffdf6"/><path d="M52 56H100V64H52Z" fill="#f48fa3"/><path d="M46 79H106V87H46Z" fill="#f48fa3"/><g fill="#fffdf6"><rect x="53.0" y="62" width="8" height="10" rx="3"/><rect x="53.0" y="71.5" width="8" height="10" rx="3"/><rect x="62.4" y="62" width="8" height="10" rx="3"/><rect x="62.4" y="71.5" width="8" height="10" rx="3"/><rect x="71.8" y="62" width="8" height="10" rx="3"/><rect x="71.8" y="71.5" width="8" height="10" rx="3"/><rect x="81.2" y="62" width="8" height="10" rx="3"/><rect x="81.2" y="71.5" width="8" height="10" rx="3"/><rect x="90.6" y="62" width="8" height="10" rx="3"/><rect x="90.6" y="71.5" width="8" height="10" rx="3"/></g>',crown:'<path d="M22 92q58-18 116 0v34H22Z" fill="#f48fa3"/><path d="M60 72q20-8 40 0l6 26q2 16-6 28H60q-8-12-6-28Z" fill="#fffdf6"/><path d="M92 74q6 26 4 52h4q8-12 6-28l-6-26Z" fill="#e4e1d4"/><path d="M46 28q2-16 18-14 8 1 16 5 8-4 16-5 16-2 18 14 1 16-6 30H52q-7-14-6-30Z" fill="#ffc94d"/><path d="M58 30q2-7 9-6" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/><path d="M80 19q0 8-7 12M80 19q0 8 7 12" fill="none" stroke="#d99a16" stroke-width="4" stroke-linecap="round"/>',petri:'<circle cx="80" cy="66" r="60" fill="#e9f4f8"/><circle cx="80" cy="66" r="51" fill="#ffb9a3"/><path d="M42 40A46 46 0 0 1 70 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><g fill="#5b34b5"><circle cx="52" cy="58" r="6.5"/><circle cx="62" cy="50" r="6.5"/><circle cx="74" cy="48" r="6.5"/><circle cx="85" cy="53" r="6.5"/><circle cx="93" cy="62" r="6.5"/><circle cx="104" cy="66" r="6.5"/></g><g fill="#5b34b5"><circle cx="56" cy="88" r="6.5"/><circle cx="66" cy="92" r="6.5"/><circle cx="61" cy="81" r="6.5"/></g><g stroke="#e0435c" stroke-width="10" stroke-linecap="round"><path d="M84 88 100 98M106 84 114 90M104 40 112 50"/></g><circle cx="82" cy="72" r="3.5" fill="#fffdf6"/><circle cx="50" cy="72" r="3.5" fill="#fffdf6"/><circle cx="90" cy="32" r="4" fill="#ffc94d"/><circle cx="82" cy="106" r="4" fill="#ffc94d"/>',tooth:'<path d="M14 74h132v44q0 12-12 12H26q-12 0-12-12Z" fill="#f3dcae"/><g fill="#e2bf80"><circle cx="30" cy="96" r="5"/><circle cx="40" cy="114" r="4"/><circle cx="128" cy="98" r="5"/><circle cx="118" cy="116" r="4"/><circle cx="26" cy="116" r="3"/><circle cx="136" cy="116" r="3"/></g><path d="M10 72Q12 56 34 58L52 62V82H10Z" fill="#f48fa3"/><path d="M150 72Q148 56 126 58L108 62V82H150Z" fill="#f48fa3"/><path d="M46 42Q44 14 62 14 72 14 80 20 88 14 98 14 116 14 114 42 113 56 108 68 106 98 98 120 92 130 88 116 85 88 80 86 75 88 72 116 68 130 62 120 54 98 52 68 47 56 46 42Z" fill="#ffc94d"/><path d="M46 42Q44 14 62 14 72 14 80 20 88 14 98 14 116 14 114 42 113 54 108 66 106 48 100 34 90 28 80 34 70 28 60 34 54 48 52 66 47 54 46 42Z" fill="#fffdf6"/><path d="M62 52Q64 42 72 48 80 54 88 48 96 42 98 52 98 66 96 78 95 100 92 114 90 90 84 76 76 76 70 90 68 114 65 100 64 78 62 66 62 52Z" fill="#e0435c"/>'};
-const UJ_SET={"665-213":["denture","tray","rim","mirror"],"665-212":["arti","crown"],"685-221":["petri"],"660-211":["tooth"]};
+const UJ_ART={brain:'<path d="M84 96q20 4 26-6l10 2-10 34q-8 6-14-2Z" fill="#e4a13a"/><path d="M16 66Q12 40 36 32 44 12 68 16 86 4 104 16 128 16 134 38 152 50 146 72 142 90 120 92 96 98 76 88 62 104 44 94 20 92 16 66Z" fill="#ffc2d2"/><path d="M108 90q24-6 34 4 2 20-20 24-18 0-20-14Z" fill="#ff8fab"/><path d="M110 99q14-4 28 0M111 107q13-3 24 0" fill="none" stroke="#c9466d" stroke-width="3.5" stroke-linecap="round"/><path d="M34 34q14 2 14 16M68 17q-4 14 8 20M104 17q-12 8-6 22M134 40q-16-2-20 12M18 62q14-6 22 6M44 94q-2-22 20-24 22 2 34-12M80 88q0-12 14-12 20 2 30-12" fill="none" stroke="#e0607f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="48" r="4" fill="#fff" opacity=".8"/>',denture:'<path d="M22 58C24 8 136 8 138 58L122 64C108 48 52 48 38 64Z" fill="#f48fa3"/><path d="M34 40C52 16 108 16 126 40" fill="none" stroke="#d9647c" stroke-width="4" stroke-linecap="round"/><g fill="#fffdf6"><rect x="-5.8" y="-7.9" width="11.5" height="15.8" rx="4.1" transform="translate(27.4 63.7) rotate(-21)"/><rect x="-6.4" y="-8.8" width="12.8" height="17.6" rx="4.6" transform="translate(37.1 54.7) rotate(-15)"/><rect x="-7" y="-9.7" width="14.1" height="19.4" rx="5.1" transform="translate(52 48) rotate(-9)"/><rect x="-7.7" y="-10.6" width="15.4" height="21.1" rx="5.5" transform="translate(70.3 44.5) rotate(-3)"/><rect x="-7.7" y="-10.6" width="15.4" height="21.1" rx="5.5" transform="translate(89.7 44.5) rotate(3)"/><rect x="-7" y="-9.7" width="14.1" height="19.4" rx="5.1" transform="translate(108 48) rotate(9)"/><rect x="-6.4" y="-8.8" width="12.8" height="17.6" rx="4.6" transform="translate(122.9 54.7) rotate(15)"/><rect x="-5.8" y="-7.9" width="11.5" height="15.8" rx="4.1" transform="translate(132.6 63.7) rotate(21)"/></g><path d="M28 78C30 128 130 128 132 78L118 74C106 92 54 92 42 74Z" fill="#f48fa3"/><path d="M42 102C58 120 102 120 118 102" fill="none" stroke="#d9647c" stroke-width="4" stroke-linecap="round"/><g fill="#fffdf6"><rect x="-5" y="-6.5" width="10.1" height="13" rx="3.6" transform="translate(33 75.6) rotate(21)"/><rect x="-5.6" y="-7.2" width="11.2" height="14.4" rx="4" transform="translate(41.7 84) rotate(15)"/><rect x="-6.2" y="-7.9" width="12.3" height="15.8" rx="4.4" transform="translate(55 90.2) rotate(9)"/><rect x="-6.7" y="-8.6" width="13.4" height="17.3" rx="4.8" transform="translate(71.3 93.6) rotate(3)"/><rect x="-6.7" y="-8.6" width="13.4" height="17.3" rx="4.8" transform="translate(88.7 93.6) rotate(-3)"/><rect x="-6.2" y="-7.9" width="12.3" height="15.8" rx="4.4" transform="translate(105 90.2) rotate(-9)"/><rect x="-5.6" y="-7.2" width="11.2" height="14.4" rx="4" transform="translate(118.3 84) rotate(-15)"/><rect x="-5" y="-6.5" width="10.1" height="13" rx="3.6" transform="translate(127 75.6) rotate(-21)"/></g>',tray:'<rect x="68" y="4" width="24" height="34" rx="7" fill="#9fb2bf"/><rect x="75" y="10" width="10" height="14" rx="5" fill="#6d818f"/><path d="M42 112V72a38 38 0 0 1 76 0v40" fill="none" stroke="#cfe3ee" stroke-width="38" stroke-linecap="round"/><path d="M42 110V72a38 38 0 0 1 76 0v38" fill="none" stroke="#ffc94d" stroke-width="22" stroke-linecap="round"/><path d="M42 108V72a38 38 0 0 1 76 0v36" fill="none" stroke="#e5a62a" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13"/>',rim:'<path d="M20 112V74a60 58 0 0 1 120 0v38q-10 10-22 4-38-16-76 0-12 6-22-4Z" fill="#f48fa3"/><path d="M80 30v70" stroke="#d9647c" stroke-width="4" stroke-linecap="round"/><path d="M36 102V74a44 42 0 0 1 88 0v28" fill="none" stroke="#e0632f" stroke-width="20" stroke-linecap="round"/><path d="M33 100V74a47 45 0 0 1 94 0v26" fill="none" stroke="#ff9a5c" stroke-width="7" stroke-linecap="round"/>',mirror:'<path d="M66 60 126 120" stroke="#9fb2bf" stroke-width="10" stroke-linecap="round"/><path d="M98 92 126 120" stroke="#ffc94d" stroke-width="10" stroke-linecap="round"/><circle cx="48" cy="42" r="32" fill="#cfe3ee"/><circle cx="48" cy="42" r="24" fill="#f7fcff"/><path d="M36 46 52 28M44 54 62 34" stroke="#a9cfe2" stroke-width="5" stroke-linecap="round"/><path d="M34 122 104 52q14-14 10-26-4-10-14-6" fill="none" stroke="#fffdf6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 122 58 98" stroke="#f48fa3" stroke-width="11" stroke-linecap="round"/>',arti:'<path d="M26 26H128" stroke="#dfe9f0" stroke-width="12" stroke-linecap="round"/><path d="M18 118H140" stroke="#dfe9f0" stroke-width="14" stroke-linecap="round"/><path d="M126 114V34" stroke="#a9bccb" stroke-width="12" stroke-linecap="round"/><circle cx="126" cy="36" r="13" fill="#ffc94d"/><circle cx="126" cy="36" r="5" fill="#8a5a00"/><path d="M28 14v92" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/><path d="M46 32H106L100 56H52Z" fill="#fffdf6"/><path d="M52 111H100L106 86H46Z" fill="#fffdf6"/><path d="M52 56H100V64H52Z" fill="#f48fa3"/><path d="M46 79H106V87H46Z" fill="#f48fa3"/><g fill="#fffdf6"><rect x="53.0" y="62" width="8" height="10" rx="3"/><rect x="53.0" y="71.5" width="8" height="10" rx="3"/><rect x="62.4" y="62" width="8" height="10" rx="3"/><rect x="62.4" y="71.5" width="8" height="10" rx="3"/><rect x="71.8" y="62" width="8" height="10" rx="3"/><rect x="71.8" y="71.5" width="8" height="10" rx="3"/><rect x="81.2" y="62" width="8" height="10" rx="3"/><rect x="81.2" y="71.5" width="8" height="10" rx="3"/><rect x="90.6" y="62" width="8" height="10" rx="3"/><rect x="90.6" y="71.5" width="8" height="10" rx="3"/></g>',crown:'<path d="M22 92q58-18 116 0v34H22Z" fill="#f48fa3"/><path d="M60 72q20-8 40 0l6 26q2 16-6 28H60q-8-12-6-28Z" fill="#fffdf6"/><path d="M92 74q6 26 4 52h4q8-12 6-28l-6-26Z" fill="#e4e1d4"/><path d="M46 28q2-16 18-14 8 1 16 5 8-4 16-5 16-2 18 14 1 16-6 30H52q-7-14-6-30Z" fill="#ffc94d"/><path d="M58 30q2-7 9-6" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/><path d="M80 19q0 8-7 12M80 19q0 8 7 12" fill="none" stroke="#d99a16" stroke-width="4" stroke-linecap="round"/>',petri:'<circle cx="80" cy="66" r="60" fill="#e9f4f8"/><circle cx="80" cy="66" r="51" fill="#ffb9a3"/><path d="M42 40A46 46 0 0 1 70 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><g fill="#5b34b5"><circle cx="52" cy="58" r="6.5"/><circle cx="62" cy="50" r="6.5"/><circle cx="74" cy="48" r="6.5"/><circle cx="85" cy="53" r="6.5"/><circle cx="93" cy="62" r="6.5"/><circle cx="104" cy="66" r="6.5"/></g><g fill="#5b34b5"><circle cx="56" cy="88" r="6.5"/><circle cx="66" cy="92" r="6.5"/><circle cx="61" cy="81" r="6.5"/></g><g stroke="#e0435c" stroke-width="10" stroke-linecap="round"><path d="M84 88 100 98M106 84 114 90M104 40 112 50"/></g><circle cx="82" cy="72" r="3.5" fill="#fffdf6"/><circle cx="50" cy="72" r="3.5" fill="#fffdf6"/><circle cx="90" cy="32" r="4" fill="#ffc94d"/><circle cx="82" cy="106" r="4" fill="#ffc94d"/>',tooth:'<path d="M14 74h132v44q0 12-12 12H26q-12 0-12-12Z" fill="#f3dcae"/><g fill="#e2bf80"><circle cx="30" cy="96" r="5"/><circle cx="40" cy="114" r="4"/><circle cx="128" cy="98" r="5"/><circle cx="118" cy="116" r="4"/><circle cx="26" cy="116" r="3"/><circle cx="136" cy="116" r="3"/></g><path d="M10 72Q12 56 34 58L52 62V82H10Z" fill="#f48fa3"/><path d="M150 72Q148 56 126 58L108 62V82H150Z" fill="#f48fa3"/><path d="M46 42Q44 14 62 14 72 14 80 20 88 14 98 14 116 14 114 42 113 56 108 68 106 98 98 120 92 130 88 116 85 88 80 86 75 88 72 116 68 130 62 120 54 98 52 68 47 56 46 42Z" fill="#ffc94d"/><path d="M46 42Q44 14 62 14 72 14 80 20 88 14 98 14 116 14 114 42 113 54 108 66 106 48 100 34 90 28 80 34 70 28 60 34 54 48 52 66 47 54 46 42Z" fill="#fffdf6"/><path d="M62 52Q64 42 72 48 80 54 88 48 96 42 98 52 98 66 96 78 95 100 92 114 90 90 84 76 76 76 70 90 68 114 65 100 64 78 62 66 62 52Z" fill="#e0435c"/>',gi:'<path d="M58 6q14-2 16 10 2 16 14 20 34-10 46 20 10 34-18 56-24 20-52 10-16-6-26 2-8 8-18 2-8-8 0-18 16-18 34-12 18 4 20-16-2-16-12-30-12-18-4-44Z" fill="#ff9fb0"/><path d="M98 54q20 0 20 20 0 20-18 30" fill="none" stroke="#ffd3db" stroke-width="7" stroke-linecap="round"/><path d="M78 68q8 14 0 30M92 74q4 12-2 24" fill="none" stroke="#e0667f" stroke-width="5" stroke-linecap="round"/><path d="M128 88q24-8 26 16-2 24-24 22-10-4-4-14 4-6 0-12-4-8 2-12Z" fill="#c9483c"/><path d="M128 112q-10 4-10 18" fill="none" stroke="#ffd36b" stroke-width="5" stroke-linecap="round"/>'};
+const UJ_SET={"665-213":["denture","tray","rim","mirror"],"665-212":["arti","crown"],"685-221":["petri"],"660-211":["tooth"],"311-220":["brain"],"311-219":["gi"]};
 function ujId(s){return s&&UJ_SET[s.id]?s.id:"other"}
 function ujArt(id,i){const L=UJ_SET[id]||["crown"];return `<svg class="uj-art" viewBox="0 0 160 134" aria-hidden="true" focusable="false">${UJ_ART[L[i%L.length]]}</svg>`}
 // หัวข้อที่ผิดบ่อย (หน้าสรุปคะแนน)
@@ -1097,15 +1139,17 @@ function home(){
     ensureLoaded(S0).then(()=>{if(subj===S0.id&&!set)home()}).catch(()=>{$("heroP").textContent="โหลดวิชานี้ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง"});return}
   const S=curSubj();$("topTitle").textContent=S.code+" "+S.name;
   $("homeBtn").hidden=false;$("homeBtn").textContent="← เลือกวิชา";$("tabWrap").hidden=false;
-  $("heroH").textContent=S.code+" "+S.name;$("heroP").textContent=S.lectures.length?"เลือกชุดตามไฟล์โพย หรือทำ quiz ที่แต่งจากสไลด์ lecture ข้อปรนัยตรวจทันทีที่กด ส่วนข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนถูกบันทึกไว้ในเบราว์เซอร์นี้":"เลือกชุดตามไฟล์โพย ข้อปรนัยตรวจทันทีที่กด ส่วนข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนถูกบันทึกไว้ในเบราว์เซอร์นี้";
+  $("heroH").textContent=S.code+" "+S.name;$("heroP").textContent=S.lectures.some(labSet)?"เลือก Midterm หรือ Final ก่อน แล้วเลือก Lecture (โพยแยกตามไฟล์) หรือ Lab กริ๊ง (ดูรูปแล้วพิมพ์ชื่อ)":S.lectures.length?"เลือกชุดตามไฟล์โพย หรือทำ quiz ที่แต่งจากสไลด์ lecture ข้อปรนัยตรวจทันทีที่กด ส่วนข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนถูกบันทึกไว้ในเบราว์เซอร์นี้":"เลือกชุดตามไฟล์โพย ข้อปรนัยตรวจทันทีที่กด ส่วนข้อเขียนพิมพ์ตอบแล้วกดตรวจ คะแนนถูกบันทึกไว้ในเบราว์เซอร์นี้";
   const hasLec=S.lectures.length>0;if(!hasLec)tab="recall";
-  $("tabLec").hidden=!hasLec;$("tabs").classList.toggle("one",!hasLec);$("tabLabel").textContent=hasLec?"เลือกชุดที่จะทำ — แตะเพื่อสลับ":"ชุดข้อสอบของวิชานี้";
-  $("tabRecallSub").textContent=`แยกตามไฟล์โพย ${S.recall.length} ชุด`;$("tabLecSub").textContent=`แต่งจากสไลด์ ${S.lectures.length} บท`;
+  const TM=S.recall.some(s=>s.term),TV=termOf(S),RL=S.recall.filter(s=>!TM||s.term===TV),LL=S.lectures.filter(s=>!TM||s.term===TV),LB=S.lectures.some(labSet);termDraw(TM,TV,S);$("tabLec").hidden=!hasLec;$("tabs").classList.toggle("one",!hasLec);$("tabLabel").textContent=LB?"เลือกว่าจะทำ Lecture หรือ Lab":hasLec?"เลือกชุดที่จะทำ — แตะเพื่อสลับ":"ชุดข้อสอบของวิชานี้";
+  $("tabs").classList.toggle("labtabs",LB);[["tabRecall",LT_BOOK],["tabLec",LT_BELL]].forEach(([id,v])=>{const b=$(id);let g=b.querySelector(".lt-ic");if(!LB){if(g)g.remove();return}if(!g){g=document.createElement("b");g.className="lt-ic";g.setAttribute("aria-hidden","true");g.innerHTML=v;b.prepend(g)}});
+  $("tabRecall").querySelector("span").firstChild.nodeValue=LB?"Lecture":"โพยข้อสอบ";$("tabLec").querySelector("span").firstChild.nodeValue=LB?"Lab กริ๊ง":"Quiz จาก lecture";
+  $("tabRecallSub").textContent=`แยกตามไฟล์โพย ${RL.length} ชุด`;$("tabLecSub").textContent=LB?`ดูรูปแล้วพิมพ์ชื่อ ${LL.reduce((a,s)=>a+s.qs.length,0)} ข้อ`:`แต่งจากสไลด์ ${S.lectures.length} บท`;
   $("tabRecall").setAttribute("aria-selected",tab==="recall");$("tabLec").setAttribute("aria-selected",tab==="lec");
-  const list=tab==="recall"?S.recall:S.lectures;
-  $("sets").innerHTML=list.map((s,ix)=>{const x=load(s),t=totals(s,x),m=s.qs.filter(q=>q.t==="m").length,w=s.qs.length-m;
-    return `<article class="card" data-uj="${ujId(S)}"><div class="uj-head"><div><h3>${esc(s.title)}</h3><div class="file">${s.lecture?"Lecture":"ไฟล์โพย"}: ${esc(s.file)}</div></div><div class="uj-tile">${ujArt(S.id,ix)}</div></div><div>${esc(s.desc)}</div>
-    <div class="meta"><span class="pill">${s.qs.length} ข้อ</span><span class="pill">ปรนัย ${m}</span><span class="pill">ข้อเขียน ${w}</span><span class="pill">ทำแล้ว ${t.done}/${t.n}</span>${t.mDone?`<span class="pill">ปรนัยถูก ${t.mOk}/${t.mDone}</span>`:""}</div>
+  const list=tab==="recall"?RL:LL;
+  $("sets").innerHTML=list.map((s,ix)=>{const x=load(s),t=totals(s,x),m=s.qs.filter(q=>q.t!=="w").length,w=s.qs.length-m;
+    return `<article class="card" data-uj="${ujId(S)}"><div class="uj-head"><div><h3>${esc(s.title)}</h3><div class="file">${s.lecture?"Lecture":s.fl||"ไฟล์โพย"}: ${esc(s.file)}</div></div><div class="uj-tile">${ujArt(S.id,ix)}</div></div><div>${esc(s.desc)}</div>
+    <div class="meta"><span class="pill">${s.qs.length} ข้อ</span><span class="pill">${mName(s)} ${m}</span>${w?`<span class="pill">ข้อเขียน ${w}</span>`:""}<span class="pill">ทำแล้ว ${t.done}/${t.n}</span>${t.mDone?`<span class="pill">${labSet(s)?"พิมพ์":"ปรนัย"}ถูก ${t.mOk}/${t.mDone}</span>`:""}</div>
     <div class="bar"><i style="width:${t.done/t.n*100}%"></i></div>
     <button class="go" data-id="${esc(s.id)}">${t.done?"ทำต่อ":"เริ่มทำชุดนี้"} →</button></article>`}).join("");
   window.scrollTo(0,0);
@@ -1117,12 +1161,14 @@ $("homeBtn").onclick=()=>{if(!set&&$("quiz").hidden&&$("sum").hidden){if(subj)su
 
 // ---------- grouping
 // แหล่งโพยมาก่อน = เรียงข้อ 1 2 3 … ตามไฟล์โพย
-function grpModes(s){const has=k=>s.qs.some(q=>q[k]);const L=(s.modes||(s.lecture||s.final?[["tag","หัวข้อ"]]:[["deck","สไลด์"]])).filter(m=>m[0]!=="rep"&&m[0]!=="src");return !s.lecture&&has("src")?[["src","แหล่งโพย"],...L]:L}
+function grpModes(s){const has=k=>s.qs.some(q=>q[k]);const L=(s.modes||(s.lecture||s.final?[["tag","หัวข้อ"]]:[["deck","สไลด์"]])).filter(m=>m[0]!=="rep"&&m[0]!=="src");return !s.lecture&&has("src")?[["src",s.srcl||"แหล่งโพย"],...L]:L}
 function groups(){
   const MS=grpModes(set).map(m=>m[0]);const mode=MS.includes(st.grp)?st.grp:MS[0];const map=new Map();
-  idxList().forEach(i=>{const q=set.qs[i];const k=(mode==="deck"?q.deck:mode==="src"?q.src:mode==="rep"?q.rep:q.tag)||"อื่น ๆ";if(!map.has(k))map.set(k,[]);map.get(k).push(i)});
+  idxList().forEach(i=>{const q=set.qs[i];const k=(mode==="deck"?q.deck:mode==="src"?q.src:mode==="rep"?q.rep:q[mode])||"อื่น ๆ";if(!map.has(k))map.set(k,[]);map.get(k).push(i)});
   // แหล่งโพย: แบ่งเป็นช่วงตามลำดับข้อ เลขจึงเรียง 1 2 3 … เสมอ แม้แหล่งสลับกันไปมา
   if(mode==="src"){const R=[];idxList().forEach(i=>{const k=set.qs[i].src||"อื่น ๆ",l=R[R.length-1];if(l&&l[0]===k)l[1].push(i);else R.push([k,[i]])});return{mode,list:R.map(([k,ids])=>[R.length>1?`${k} · ข้อ ${ids[0]+1}${ids.length>1?"–"+(ids[ids.length-1]+1):""}`:k,ids])}}
+  // โหมดที่กำหนดลำดับกลุ่มไว้ (ช่องที่ 3 ของ modes)
+  const O=((set.modes||[]).find(m=>m[0]===mode)||[])[2];if(O)return{mode,list:[...map.entries()].sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]))};
   return{mode,list:[...map.entries()]};
 }
 
@@ -1130,16 +1176,16 @@ function groups(){
 let pending=null,sheetOpen=false,askOpen=false,soundOn=store.get("sound")!==false,actx=null;
 function openSet(s){if(!s)return;set=s;st=load(s);cur=st.cur||0;filter=null;filterName="";pending=null;sheetOpen=false;combo=st.streak||0;
   $("home").hidden=true;$("sum").hidden=true;$("quiz").hidden=false;document.body.classList.add("inquiz");
-  const SS=subjOf(s);$("topTitle").textContent=(SS?SS.code+" · ":"")+s.title;$("qTitle").textContent=(SS?SS.code+" · ":"")+s.title;$("qFile").textContent=(s.lecture?"Lecture: ":"ไฟล์โพย: ")+s.file;render();window.scrollTo(0,0)}
+  const SS=subjOf(s);$("topTitle").textContent=(SS?SS.code+" · ":"")+s.title;$("qTitle").textContent=(SS?SS.code+" · ":"")+s.title;$("qFile").textContent=(s.lecture?"Lecture: ":(s.fl||"ไฟล์โพย")+": ")+s.file;render();window.scrollTo(0,0)}
 function leaveQuiz(){document.body.classList.remove("inquiz");closeNav();$("sheet").hidden=true}
 function idxList(){return filter||set.qs.map((_,i)=>i)}
-function answered(q,r){return q.t==="m"?r.pick!=null:(r.kw!=null||!!r.peek)}
+function answered(q,r){return q.t!=="w"?r.pick!=null:(r.kw!=null||!!r.peek)}
 function renderNav(){
   const t=totals(set,st);
-  $("qStat").innerHTML=`ทำแล้ว <b>${t.done}</b>/${t.n} ข้อ ${t.mDone?`· ปรนัยถูก <b>${t.mOk}</b>/${t.mDone} `:""}${t.wOk+t.wNo?`· ข้อเขียนตอบได้ <b>${t.wOk}</b>/${t.wOk+t.wNo} `:""}· ถูกติดกันสูงสุด <b>${st.best||0}</b>${filter?`<br><span class="fmode">โหมด${esc(filterName)} ${filter.length} ข้อ</span>`:""}`;
-  const G=groups(),modes=grpModes(set),vrN=set.qs.filter(vrOdd).length;
-  $("grpBar").innerHTML=(modes.length>1?`<span class="gl">จัดกลุ่มตาม</span>`+modes.map(([k,l])=>`<button data-gm="${k}" aria-pressed="${G.mode===k}">${l}</button>`).join(""):"")+(vrN&&!filter?`<button data-vr="1" class="vrf">ข้อที่ไม่ตรงแหล่งข้อมูล (${vrN})</button>`:"")+(filter?`<button data-clear="1" class="clr">แสดงทุกข้อ</button>`:"");
-  $("grpBar").hidden=modes.length<2&&!filter&&!vrN;
+  $("qStat").innerHTML=`ทำแล้ว <b>${t.done}</b>/${t.n} ข้อ ${t.mDone?`· ${labSet(set)?"พิมพ์":"ปรนัย"}ถูก <b>${t.mOk}</b>/${t.mDone} `:""}${t.wOk+t.wNo?`· ข้อเขียนตอบได้ <b>${t.wOk}</b>/${t.wOk+t.wNo} `:""}· ถูกติดกันสูงสุด <b>${st.best||0}</b>${filter?`<br><span class="fmode">โหมด${esc(filterName)} ${filter.length} ข้อ</span>`:""}`;
+  const G=groups(),modes=grpModes(set);
+  $("grpBar").innerHTML=(modes.length>1?`<span class="gl">จัดกลุ่มตาม</span>`+modes.map(([k,l])=>`<button data-gm="${k}" aria-pressed="${G.mode===k}">${l}</button>`).join(""):"")+(filter?`<button data-clear="1" class="clr">แสดงทุกข้อ</button>`:"");
+  $("grpBar").hidden=modes.length<2&&!filter;
   $("qGrid").innerHTML=G.list.map(([name,ids])=>{const d=ids.filter(i=>didOf(st.ans[i])).length;
     return `<div class="gh"><span>${esc(name)} <small>${d}/${ids.length}</small></span>${ids.length<idxList().length?`<button data-only="${esc(name)}">ทำเฉพาะกลุ่มนี้</button>`:""}</div><div class="grid">`+ids.map(i=>`<button data-q="${i}" class="${ansCls(st.ans[i])}${i===cur?" cur":""}${rpOf(set,i).length?" rp":""}${vrOdd(set.qs[i])?" vrq":""}" aria-label="ข้อ ${i+1}${vrOdd(set.qs[i])?" เฉลยไม่ตรงแหล่งข้อมูล":""}${rpOf(set,i).length?" มีรีพอร์ต":""}${({"":" ยังไม่ได้ทำ",ok:" ถูก",mid:" ทำแล้ว ยังไม่ได้บอกผล",bad:" ผิด"})[ansCls(st.ans[i])]}"${i===cur?' aria-current="true"':""}>${i+1}</button>`).join("")+`</div>`}).join("");
 }
@@ -1151,12 +1197,15 @@ function render(){
   $("soundBtn").setAttribute("aria-pressed",soundOn);$("soundBtn").classList.toggle("off",!soundOn);$("soundBtn2").setAttribute("aria-pressed",soundOn);$("soundBtn2").textContent="เสียงเอฟเฟกต์: "+(soundOn?"เปิด":"ปิด");
   if(!$("navDrawer").hidden)renderNav();
   const q=set.qs[cur],r=st.ans[cur]||{},done=answered(q,r);
-  let h=`<article class="qcard"><div class="qtop"><span class="kind">${q.bank?"จับคู่":q.t==="m"?"ปรนัย":"ข้อเขียน"}</span>${q.x?`<span class="chip part">นอกโพย</span>`:""}${q.deck&&!set.lecture?`<span class="chip deck" title="${esc(q.deck)}">${esc(q.deck)}</span>`:""}${q.tag?`<span class="chip">${esc(q.tag)}</span>`:""}${q.dup?`<span class="chip dup">ข้อซ้ำ</span>`:""}${q.ai?`<span class="chip ai">AI gen เอง</span>`:""}${q.src&&!set.lecture?`<span class="chip src">${esc(q.src)}</span>`:""}${done&&vrOdd(q)?`<span class="chip vrchip">ไม่ตรงแหล่งข้อมูล</span>`:""}${rpBtn()}</div>${rpLine()}<h2 class="qtext">${esc(fmtQ(q.q))}</h2>`;
-  if(q.img)h+=`<button class="qimgbtn" data-qimg="1" aria-label="ขยายรูปประกอบโจทย์"><img class="qimg" src="${esc(q.img)}" alt="รูปประกอบคำถามข้อ ${cur+1}" loading="lazy"></button>`;
+  let h=`<article class="qcard"><div class="qtop"><span class="kind">${q.bank?"จับคู่":q.t==="m"?"ปรนัย":q.t==="x"?"Lab กริ๊ง":"ข้อเขียน"}</span>${q.x?`<span class="chip part">นอกโพย</span>`:""}${q.deck&&!set.lecture?`<span class="chip deck" title="${esc(q.deck)}">${esc(q.deck)}</span>`:""}${q.tag?`<span class="chip">${esc(q.tag)}</span>`:""}${q.dup?`<span class="chip dup">ข้อซ้ำ</span>`:""}${q.ai?`<span class="chip ai">AI gen เอง</span>`:""}${q.src&&!set.lecture&&!q.from?`<span class="chip src">${esc(q.src)}</span>`:""}${(q.from||[]).map(f=>`<span class="chip from">${esc(f)}</span>`).join("")}${done&&vrOdd(q)?`<span class="chip vrchip">ไม่ตรงแหล่งข้อมูล</span>`:""}${rpBtn()}</div>${rpLine()}<h2 class="qtext">${esc(fmtQ(q.q))}</h2>`;
+  if(q.t==="x")h+=labImg(q,done);else if(q.img)h+=`<button class="qimgbtn" data-qimg="1" aria-label="ขยายรูปประกอบโจทย์"><img class="qimg" src="${esc(q.img)}" alt="รูปประกอบคำถามข้อ ${cur+1}" loading="lazy"></button>`;
   if(q.t==="m"){
     const ord=st.order[cur];
     h+=(q.bank?`<div class="bankh">กรอบคำตอบ</div>`:"")+`<div class="opts${q.bank?" bank":""}" role="radiogroup" aria-label="ตัวเลือก">`+ord.map((oi,k)=>{let c="";if(done){if(oi===q.a)c="right";else if(oi===r.pick)c="wrong";else c="dim"}else if(pending===oi)c="sel";
       return `<button class="opt ${c}" data-o="${oi}" role="radio" aria-checked="${done?oi===r.pick:pending===oi}" ${done?"disabled":""}><span class="ok">${optMark(q,k)}</span><div>${esc(q.o[oi])}</div></button>`}).join("")+`</div>`;
+  }else if(q.t==="x"){
+    h+=`<label class="labl" for="labTxt">พิมพ์ชื่อภาษาอังกฤษ</label><input id="labTxt" class="labin${done?(r.correct?" ok":" bad"):""}" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(r.text||"")}" ${done?"readonly":""}>`;
+    if(!done)h+=`<p class="labh">สะกดผิดคือผิด · ตัวพิมพ์เล็กใหญ่ไม่มีผล · อย่าใช้ตัวย่อ</p>`;
   }else{
     h+=`<label class="sr" for="txt">คำตอบของคุณ</label><textarea id="txt" placeholder="พิมพ์คำตอบที่นี่ (ไทย/อังกฤษปนกันได้)" ${done?"readonly":""}>${esc(r.text||"")}</textarea>`;
     if(!done)h+=`<button class="linkbtn" id="peek">ดูเฉลยเลย</button>`;
@@ -1181,6 +1230,7 @@ function vrHtml(q){const v=q.vr;if(!v||!VR_T[v.s])return"";const L=v.r.filter(x=
 function renderSheet(q,r){
   const sh=$("sheet"),v=scoreOf(Object.keys(r).length?r:null);let kind="info",title="",sub="";
   if(q.t==="m"){if(r.correct){kind="ok";title=PRAISE[cur%PRAISE.length];sub=combo>=2?`ถูกติดกัน ${combo} ข้อ`:""}else{kind="bad";title="ยังไม่ถูก";sub="คำตอบที่ถูก: "+q.o[q.a]}}
+  else if(q.t==="x"){if(r.correct){kind="ok";title=PRAISE[cur%PRAISE.length];sub=q.k[0]}else{kind="bad";title="ยังไม่ถูก";sub="คำตอบที่ถูก: "+q.k[0]}}
   else if(v==null){kind="info";title="เทียบกับเฉลย";sub="แล้วบอกตัวเองว่าตอบได้ไหม"}
   else if(v===1){kind="ok";title="ตอบได้";sub=combo>=2?`ถูกติดกัน ${combo} ข้อ`:""}else{kind="bad";title="ยังไม่ได้";sub="เก็บไว้ในข้อที่ต้องทวนแล้ว"}
   sh.className="sheet s-"+kind+(sheetOpen?" open":"");
@@ -1188,6 +1238,7 @@ function renderSheet(q,r){
   $("shHead").innerHTML=`${kind==="ok"?ICON_OK:kind==="mid"?ICON_MID:kind==="bad"?ICON_BAD:ICON_MID}<div><div class="sh-title">${esc(title)}</div>${sub?`<div class="sh-sub">${esc(sub)}</div>`:""}</div><button class="sh-toggle" id="shToggle">${sheetOpen?"ย่อ":"ดูคำอธิบาย"}</button>`;
   let b="";
   if(q.t==="m"){b+=`<section class="sbox"><h4>คำอธิบาย</h4><p>${esc(q.e)}</p>${q.n?`<p class="note">หมายเหตุ: ${esc(q.n)}</p>`:""}${q.ref?`<p class="refl">สไลด์: ${esc(q.ref)}</p>`:""}</section><button class="linkbtn" id="redo">ลองตอบข้อนี้ใหม่</button>`}
+  else if(q.t==="x"){b+=`<section class="sbox"><h4>${esc(q.k[0])}</h4>${r.correct?"":`<p>คุณพิมพ์: <b>${esc(r.text||"")}</b></p>`}<p>${esc(q.e)}</p>${q.k.length>1?`<p class="note">คำอื่นที่นับว่าถูก: ${esc(q.k.slice(1).join(" · "))}</p>`:""}${q.n?`<p class="note">หมายเหตุ: ${esc(q.n)}</p>`:""}${q.ref?`<p class="refl">สไลด์: ${esc(q.ref)}</p>`:""}</section><button class="linkbtn" id="redo">ลองพิมพ์ข้อนี้ใหม่</button>`}
   else{const hit=r.hits||[];
     b+=`<section class="sbox model"><h4>ตัวอย่างคำตอบที่ดี</h4><p>${esc(q.m)}</p>${q.n?`<p class="note">หมายเหตุ: ${esc(q.n)}</p>`:""}${q.ref?`<p class="refl">สไลด์: ${esc(q.ref)}</p>`:""}</section>`;
     b+=`<div class="selfrow selfw"><span>ข้อนี้ตอบได้ไหม</span><div class="selfb">${[[1,"ตอบได้","ok"],[0,"ยังไม่ได้","bad"]].map(([x,l,c])=>`<button data-s="${x}" class="sb-${c}" aria-pressed="${v===x}">${l}</button>`).join("")}</div></div>`;
@@ -1243,6 +1294,7 @@ $("qGrid").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(
   const o=e.target.closest("[data-only]");if(o){const g=groups().list.find(([n])=>n===o.dataset.only);if(g){filter=g[1].slice();filterName="เฉพาะ “"+g[0]+"”";cur=filter[0];pending=null;closeNav();render()}}});
 function doCheck(){const q=set.qs[cur];
   if(q.t==="m"){if(pending==null)return;st.ans[cur]={pick:pending,correct:pending===q.a};bumpCombo(pending===q.a);pending=null;sheetOpen=true;render();return}
+  if(q.t==="x"){const v=$("labTxt").value.trim();if(!v){$("labTxt").focus();toast("พิมพ์ชื่อโครงสร้างก่อน");return}const ok=labOk(q,v);$("labTxt").blur();st.ans[cur]={pick:0,text:v,correct:ok};bumpCombo(ok);sheetOpen=true;render();return}
   const text=$("txt").value.trim();if(!text){$("txt").focus();toast("พิมพ์คำตอบก่อน หรือกด “ดูเฉลยเลย”");return}
   const hits=q.k.map(p=>kwHit(text,p[1]));const prev=st.ans[cur]||{};st.ans[cur]={text,hits,kw:hits.filter(Boolean).length/q.k.length,peek:true,self:prev.text===text?prev.self:null};sheetOpen=true;render()}
 function qClick(e){
@@ -1252,8 +1304,8 @@ function qClick(e){
   if(e.target.closest("#xBack")){exitExtra();return}
   const q=set.qs[cur];const o=e.target.closest("[data-o]");
   if(o&&!o.disabled){pending=+o.dataset.o;render();return}
-  if(e.target.closest("[data-qimg]")){openLB([{src:q.img}],0);return}
-  if(e.target.closest("#redo")){delete st.ans[cur];st.order[cur]=ordFor(q);sheetOpen=false;render();return}
+  if(e.target.closest("[data-qimg]")){if(q.t==="x"){labZoom(q,answered(q,st.ans[cur]||{}));return}openLB([{src:q.img}],0);return}
+  if(e.target.closest("#redo")){delete st.ans[cur];if(q.t==="m")st.order[cur]=ordFor(q);sheetOpen=false;render();return}
   if(e.target.closest("#redoW")){const r=st.ans[cur]||{};st.ans[cur]={text:r.text};sheetOpen=false;render();setTimeout(()=>$("txt")&&$("txt").focus(),50);return}
   if(e.target.closest("#peek")){st.ans[cur]={...(st.ans[cur]||{}),text:$("txt").value,peek:true};sheetOpen=true;render();return}
   if(e.target.closest("#aiBtn")){aiGrade();return}
@@ -1263,6 +1315,7 @@ function qClick(e){
 ["qBox","sheet"].forEach(id=>$(id).addEventListener("click",qClick));
 $("qBox").addEventListener("input",e=>{if(e.target.id==="txt"){const r=st.ans[cur]||{};r.text=e.target.value;st.ans[cur]=r;save()}});
 $("checkBtn").onclick=doCheck;
+$("qBox").addEventListener("keydown",e=>{if(e.target.id==="labTxt"&&e.key==="Enter"&&!e.isComposing&&!e.target.readOnly){e.preventDefault();e.stopPropagation();doCheck()}});
 // ---------- คำถามเพิ่มเติมนอกโพย
 let xsave=null;
 const XK_NAME={dx:"วินิจฉัย + การรักษา",arti:"รุ่น articulator"};
@@ -1304,10 +1357,10 @@ ${q.k.map((p,i)=>`${i+1}. ${p[0]}`).join("\n")}
 // ---------- summary
 function summary(){
   $("quiz").hidden=true;$("sum").hidden=false;$("homeBtn").hidden=false;$("homeBtn").textContent="← หน้าวิชา";const t=totals(set,st);
-  $("sTitle").textContent="สรุปคะแนน · "+set.title;$("sFile").textContent=(set.lecture?"Lecture: ":"ไฟล์โพย: ")+set.file;
+  $("sTitle").textContent="สรุปคะแนน · "+set.title;$("sFile").textContent=(set.lecture?"Lecture: ":(set.fl||"ไฟล์โพย")+": ")+set.file;
   const useM=t.m>0,ok=useM?t.mOk:t.wOk,tot=useM?t.mDone:t.wOk+t.wNo,pct=tot?Math.round(ok/tot*100):0,wait=t.wDone-t.wOk-t.wNo;
-  $("sPct").textContent=tot?pct+"%":"–";$("sRing").style.setProperty("--p",pct);$("sRing").dataset.l=useM?"ปรนัย":"ข้อเขียน";try{leaveQuiz()}catch(e){};$("sum").hidden=false;if(t.done===t.n&&pct>=80)confetti();else if(XM&&t.done===t.n)xmRain(26);xmGreet(document.querySelector("#sum .big"));
-  $("sDetail").innerHTML=(t.m?`<p><b>ปรนัย</b> ถูก <b>${t.mOk}</b> จาก ${t.mDone} ข้อที่ทำ</p>`:"")+(t.w?`<p><b>ข้อเขียน</b> ตอบได้ <b>${t.wOk}</b> · ยังไม่ได้ ${t.wNo}${wait?` · ยังไม่ได้บอกผล ${wait}`:""}</p>`:"")+`<p>ทำแล้ว ${t.done}/${t.n} ข้อ</p>`;
+  $("sPct").textContent=tot?pct+"%":"–";$("sRing").style.setProperty("--p",pct);$("sRing").dataset.l=useM?mName(set):"ข้อเขียน";try{leaveQuiz()}catch(e){};$("sum").hidden=false;if(t.done===t.n&&pct>=80)confetti();else if(XM&&t.done===t.n)xmRain(26);xmGreet(document.querySelector("#sum .big"));
+  $("sDetail").innerHTML=(t.m?`<p><b>${mName(set)}</b> ถูก <b>${t.mOk}</b> จาก ${t.mDone} ข้อที่ทำ</p>`:"")+(t.w?`<p><b>ข้อเขียน</b> ตอบได้ <b>${t.wOk}</b> · ยังไม่ได้ ${t.wNo}${wait?` · ยังไม่ได้บอกผล ${wait}`:""}</p>`:"")+`<p>ทำแล้ว ${t.done}/${t.n} ข้อ</p>`;
   $("sum").dataset.uj=ujId(subjOf(set));$("ujWeak").innerHTML=ujWeakHtml(t.done);
   $("sBar").style.width=(t.done/t.n*100)+"%";
   const weak=set.qs.map((q,i)=>i).filter(i=>didOf(st.ans[i])&&scoreOf(st.ans[i])!==1);
@@ -1318,7 +1371,7 @@ function backToQuiz(){$("sum").hidden=true;$("quiz").hidden=false;document.body.
 $("sRows").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){filter=null;cur=+b.dataset.g;backToQuiz()}});
 $("sBack").onclick=backToQuiz;
 function retryWeak(only,name){const weak=Array.isArray(only)?only:set.qs.map((q,i)=>i).filter(i=>{const v=scoreOf(st.ans[i]);return v!=null&&v<0.7});if(!weak.length){toast("ยังไม่มีข้อที่ผิดในชุดนี้");return}
-  weak.forEach(i=>{const q=set.qs[i];if(q.t==="m"){delete st.ans[i];st.order[i]=ordFor(q)}else{const r=st.ans[i]||{};st.ans[i]={text:r.text}}});filter=weak;filterName=name?"ทวน: "+name:"ทวนข้อที่ผิด";cur=weak[0];backToQuiz()}
+  weak.forEach(i=>{const q=set.qs[i];if(q.t!=="w"){delete st.ans[i];if(q.t==="m")st.order[i]=ordFor(q)}else{const r=st.ans[i]||{};st.ans[i]={text:r.text}}});filter=weak;filterName=name?"ทวน: "+name:"ทวนข้อที่ผิด";cur=weak[0];backToQuiz()}
 $("sRetry").onclick=()=>retryWeak();$("ujWeak").addEventListener("click",e=>{const b=e.target.closest("[data-ujk]");if(!b)return;const x=ujTopics().L.find(y=>y.k===b.dataset.ujk);if(x)retryWeak(x.bad,x.k)});$("wrongBtn").onclick=()=>{if(filter){filter=null;filterName="";closeNav();render();return}retryWeak()};
 $("sumBtn").onclick=()=>{closeNav();summary()};
 function askReset(){$("dlgText").textContent=`ล้างคำตอบทั้งหมดของชุด “${set.title}” แล้วเริ่มใหม่?`;$("dlg").hidden=false;$("dlgYes").focus()}
@@ -1338,13 +1391,14 @@ function deeps(){return store.get("deep")||{}}
 function safeSrc(u){u=String(u||"");return /^(https:\/\/|data:image\/|img\/|img212\/|\.\/)/.test(u)?u:""}
 function slideList(q){const b=q.slideImage?(Array.isArray(q.slideImage)?q.slideImage:[q.slideImage]):[];const u=(atts()[qkey(set,q)]||[]);return[...b.map(s=>({src:s,own:false})),...u.map((s,i)=>({src:s,own:true,i}))].filter(x=>safeSrc(x.src))}
 function subjName(){const S=subjOf(set);return S?S.code+" "+S.name:""}
-function userAnsText(q,r){if(q.t==="m"){if(r.pick==null)return"(ยังไม่ได้เลือก)";return q.o[r.pick]+(r.correct?" (ถูก)":" (ผิด)")}return(r.text||"").trim()||"(ยังไม่ได้เขียน/ดูเฉลยเลย)"}
+function userAnsText(q,r){if(q.t==="x")return r.text?r.text+(r.correct?" (ถูก)":" (ผิด)"):"(ยังไม่ได้พิมพ์)";if(q.t==="m"){if(r.pick==null)return"(ยังไม่ได้เลือก)";return q.o[r.pick]+(r.correct?" (ถูก)":" (ผิด)")}return(r.text||"").trim()||"(ยังไม่ได้เขียน/ดูเฉลยเลย)"}
 const TONES={explain:["อธิบายเพิ่ม",q=>"ช่วยอธิบายข้อนี้เพิ่มเติมให้เข้าใจลึกขึ้นทีละขั้น สะกดตัวย่อเต็ม และบอกที่มา/บริบทของแต่ละประเด็น"],
  whywrong:[null,q=>q.t==="m"?"ช่วยอธิบายว่าทำไมตัวเลือกอื่นแต่ละข้อถึงผิด และทำไมเฉลยถึงถูก":"ช่วยบอกว่าคำตอบของฉันขาดหรือผิดตรงไหนเมื่อเทียบกับเฉลย และควรเขียนเพิ่มอะไร"],
  compare:["สงสัยว่าข้อนี้เฉลยผิด?",q=>"ฉันคาดว่าเฉลยข้อนี้ไม่ถูกต้อง และมั่นใจว่าคำตอบของฉันถูกตามที่อาจารย์สอน (กำลังตรวจเฉลยในเว็บโพยที่ทำเอง) ช่วยเช็คอีกรอบแบบเป็นกลาง ถ้าหลักฐานไม่สนับสนุนฉันก็บอกตรง ๆ: 1) เฉลยในเว็บ ถูก/ผิด/ก้ำกึ่ง 2) คำตอบของฉัน ถูก/ผิด 3) เหตุผล+แหล่งอ้างอิง (ชีท/สไลด์/ตำรา) 4) ถ้าเฉลยผิด ควรแก้เป็นอะไร"]};
 function buildPrompt(q,r){
   const lines=[`วิชา: ${subjName()}`,`ไฟล์โพย/ชุด: ${set.file} · ${set.title}`+(q.deck?` · สไลด์ ${q.deck}`:"")+(q.tag?` · หัวข้อ ${q.tag}`:""),"",`คำถาม: ${q.q}`];
   if(q.t==="m"){const ord=st.order[cur]||q.o.map((_,i)=>i);lines.push("ตัวเลือก:",...ord.map((oi,k)=>`${optMark(q,k)}. ${q.o[oi]}`));lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,`เฉลย: ${q.o[q.a]}`,`คำอธิบายสั้น: ${q.e}`)}
+  else if(q.t==="x")lines.push("(ข้อนี้เป็นรูป lab ปิดป้าย ให้พิมพ์ชื่อโครงสร้าง)",`คำตอบของฉัน: ${userAnsText(q,r)}`,`เฉลย: ${q.k[0]}`,`คำอธิบายสั้น: ${q.e}`);
   else{lines.push(`คำตอบของฉัน: ${userAnsText(q,r)}`,"จุดสำคัญในเฉลย:",...q.k.map((p,i)=>`${i+1}. ${p[0]}`),`ตัวอย่างคำตอบ: ${q.m}`)}
   if(q.n)lines.push((tone==="compare"?"โน้ต/หมายเหตุในโพย: ":"หมายเหตุ: ")+q.n);
   if(q.ref)lines.push("สไลด์ที่เกี่ยวข้อง: "+q.ref);
@@ -1356,7 +1410,7 @@ function aiLinks(p){const e=encodeURIComponent(p),short=e.length<16000;return{ch
 function copyText(t){let ok=false;try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>{},()=>{});ok=true}}catch(e){}
   try{const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";ta.contentEditable="true";ta.readOnly=false;document.body.appendChild(ta);const rg=document.createRange();rg.selectNodeContents(ta);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rg);ta.select();ta.setSelectionRange(0,t.length);if(document.execCommand("copy"))ok=true;ta.remove()}catch(e){}return ok}
 let toastT=null;function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
-function imgTerm(q){if(q.iq)return q.iq;
+function imgTerm(q){if(q.iq)return q.iq;if(q.t==="x")return q.k[0]+" neuroanatomy";
   if(q.bank)return q.o[q.a];
   let t=String(q.q||"").split("\n")[0];
   t=t.replace(/^\s*(จากรูป|จากภาพ)\s*[:：]?\s*/,"").replace(/\((เลือก|บอก|ตอบ|ใช้ร่วม)[^)]*\)/g,"").replace(/_{2,}/g," ").replace(/[“”"?？]/g," ").replace(/\s+/g," ").trim();
@@ -1370,7 +1424,7 @@ function afterBlock(q,r){
     h+=`<div class="more">`;
     if(q.d)h+=`<div class="blk"><h5>คำอธิบายเชิงลึก</h5><p>${esc(q.d)}</p></div>`;
     if(q.t==="m")h+=`<div class="blk"><h5>เฉลยทีละตัวเลือก</h5><ul class="olist">${q.o.map((o,i)=>`<li class="${i===q.a?"y":"n"}">${esc(o)}${i===q.a?" — คำตอบที่ถูก":""}</li>`).join("")}</ul><p>${esc(q.e)}</p></div>`;
-    else h+=`<div class="blk"><h5>จุดสำคัญที่อาจารย์น่าจะให้คะแนน</h5><ol>${q.k.map(p=>`<li>${esc(p[0])}</li>`).join("")}</ol></div>`;
+    else if(q.t==="w")h+=`<div class="blk"><h5>จุดสำคัญที่อาจารย์น่าจะให้คะแนน</h5><ol>${q.k.map(p=>`<li>${esc(p[0])}</li>`).join("")}</ol></div>`;
     if(q.n)h+=`<div class="blk note">หมายเหตุ: ${esc(q.n)}</div>`;
     if(dp)h+=`<div class="blk ai"><h5>Claude อธิบายเชิงลึก</h5><p class="ai">${esc(dp)}</p></div>`;
     else if(sample)h+=`<div class="blk"><button id="deepBtn">${deepBusy?"Claude กำลังเขียนคำอธิบาย…":"ให้ Claude อธิบายเชิงลึก"}</button></div>`;
@@ -1612,7 +1666,7 @@ const cmNote=()=>!FBC?"เก็บในเครื่องนี้":CM.stat
 const caMine=()=>cmView().me.map(x=>({...x,me:1})),caDone=()=>cmView().done,caRem=()=>+store.get("ca-rem")||0;
 const caId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const caSort=(a,b)=>(a.date+(a.time||"99")).localeCompare(b.date+(b.time||"99"));
-const caAll=()=>[...CA.items,...caMine(),...bnDemo()].sort(caSort);
+const caAll=()=>[...CA.items,...caMine(),...bnDemo()].filter(x=>!bnGone(x)).sort(caSort);
 // ที่เก็บ: โหมดไฟล์ใช้เครื่องนี้ · โหมดล็อกอินใช้ Firebase
 const caLocal={async doc(){return store.get("ca-doc")||{items:[]}},async put(d){store.set("ca-doc",d)},async list(){return store.get("ca-prop")||[]},async add(d){const id=caId();store.set("ca-prop",[...(store.get("ca-prop")||[]),{...d,id,at:Date.now()}]);return id},async remove(id){store.set("ca-prop",(store.get("ca-prop")||[]).filter(x=>x.id!==id))},async alive(id){return(store.get("ca-prop")||[]).some(x=>x.id===id)}};
 function caBack(){return FBC?(FB?{doc:()=>FB.get("calendar").then(d=>d||{items:[]}),put:d=>FB.put("calendar",d),...(FB.ca||{})}:null):caLocal}
@@ -1640,12 +1694,13 @@ function caMonth(L){const[y,m]=CA.ym,f=new Date(y,m,1),n=new Date(y,m+1,0).getDa
   for(let i=0;i<lead;i++)h+="<span></span>";
   for(let d=1;d<=n;d++){const s=y+"-"+caPad(m+1)+"-"+caPad(d),E=by[s]||[];h+=`<button data-cad="${s}" class="${s===T?"now":""}" aria-pressed="${CA.day===s}" aria-label="${esc(caDay(s,{day:"numeric",month:"long"}))}${E.length?` มี ${E.length} รายการ`:""}">${d}<i>${E.slice(0,3).map(x=>`<u class="k-${x.kind}"></u>`).join("")}</i></button>`}
   return `<section class="ca-m"><div class="ca-mh"><button data-cam="-1" aria-label="เดือนก่อน">‹</button><h3>${f.toLocaleDateString("th-TH",{month:"long",year:"numeric"})}</h3><button data-cam="1" aria-label="เดือนถัดไป">›</button></div><div class="ca-w" aria-hidden="true">${["อา","จ","อ","พ","พฤ","ศ","ส"].map(x=>`<span>${x}</span>`).join("")}</div><div class="ca-g">${h}</div></section>`}
-// ---------- v17.1 เผาอำลาท้ายปี (โค้ดขึ้นต้น bn/BN) เฉพาะ OB2 Final กับ ergo วันที่ 30 ธ.ค. 2026 · เอาออก = ลบบล็อกนี้กับจุดที่เรียก bn
-const BN={m:{},raf:0,last:0};
+// ---------- v17.1 เผาอำลาท้ายปี, v18.2 ไหม้จนดำแล้วปลิวหาย จำไว้ในบัญชีว่าไม่ต้องแสดงอีก (โค้ดขึ้นต้น bn/BN) เฉพาะ OB2 Final กับ ergo วันที่ 30 ธ.ค. 2026 · เอาออก = ลบบล็อกนี้กับจุดที่เรียก bn
+const BN={m:{},air:[],sky:null,raf:0,last:0};
+const bnKey=id=>"bn~"+id,bnGone=x=>bnHit(x)&&!(BN.m[x.id]&&BN.m[x.id].ash)&&caDone().includes(bnKey(x.id));
 const bnHit=x=>x.date==="2026-12-30"&&x.kind==="exam"&&(/^(660|675)-211$/.test(x.subj||"")||/\b(ob2|ergo)\b/i.test(x.title));
 // โหมดตัวอย่างไม่มีรายการของชั้น จึงใส่ 2 ใบให้ดูเอฟเฟกต์
 const bnDemo=()=>FBC?[]:[{id:"bnA",kind:"exam",title:"OB2 Final",date:"2026-12-30",time:"09:00",subj:"660-211",note:"OB2 Final"},{id:"bnB",kind:"exam",title:"ergo ท่านั่ง",date:"2026-12-30",time:"",subj:"",note:""}];
-const BN_FS=`precision highp float;uniform vec2 R,S,O;uniform float K,T,B,D,Q,M;
+const BN_FS=`precision highp float;uniform vec2 R,S,O;uniform float K,T,B,D,Q,W;
 vec4 ov(vec4 b,vec3 c,float a){return vec4(min(c,1.)*a+b.rgb*(1.-a),a+b.a*(1.-a));}
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -1658,7 +1713,6 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/K-O;
  vec2 c=abs(p-S*.5)-S*.5+18.;float sd=length(max(c,0.))+min(max(c.x,c.y),0.)-18.;
  float torn=sd+D*smoothstep(.05,.5,e)*(3.+15.*F(p/15.+Q*2.));
  float in_=1.-smoothstep(-1.,.6,torn);
- if(M>.5){gl_FragColor=vec4(in_);return;}
  vec4 X=vec4(0.);
  // กระดาษเหลืองเก่า ไหม้น้ำตาลใกล้แนวไฟ
  X=ov(X,vec3(.5,.25,.06),smoothstep(-.5,-.06,e)*in_*.62);
@@ -1681,33 +1735,46 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/K-O;
  X=ov(X,fire(clamp(fl*1.75,0.,1.)),smoothstep(.0,.16,fl)*.92);
  for(int i=0;i<2;i++){float z=float(i),cs=26.+z*15.;vec2 q=vec2(p.x+7.*sin(p.y/23.+T+z*2.),p.y+T*(38.+z*20.)),id=floor(q/cs),u=fract(q/cs)-.5;u+=(vec2(h(id+3.),h(id+9.))-.5)*.6;
   float sp=step(mix(.74,.86,D),h(id+Q+z*7.))*smoothstep(1.6/cs,.5/cs,length(u))*smoothstep(-.1,.2,B-fld(clamp(p+vec2(0.,30.),vec2(4.),S-4.)))*smoothstep(-O.y,-20.,p.y);X=ov(X,vec3(1.,.62,.2),sp);}
+ // ลมพัด: เถ้าหลุดจากขวาไปซ้าย ขอบที่กำลังหลุดแดงวาบ
+ if(W>0.){float r=W*1.95-.75*(1.-p.x/S.x)-F(p/24.+Q*4.)*.8-.3*g;X.rgb+=fire(.5)*smoothstep(-.09,-.01,r)*in_*.45*X.a;X*=1.-smoothstep(-.02,.05,r);}
  gl_FragColor=X*smoothstep(0.,14.,p.y+O.y);}`;
 function bnGL(q){const c=document.createElement("canvas");c.className="bn-c";c.setAttribute("aria-hidden","true");const g=c.getContext("webgl",{premultipliedAlpha:true,antialias:false,powerPreference:"low-power"});if(!g)return null;
   const P=g.createProgram();for(const[t,x]of[[g.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"],[g.FRAGMENT_SHADER,BN_FS]]){const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){console.warn(g.getShaderInfoLog(o));return null}g.attachShader(P,o)}
   g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return null;g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(P,"a");g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
-  const U={};for(const k of"RSOKTBDQM")U[k]=g.getUniformLocation(P,k);return{c,g,U,q}}
-const BN_T=5200,BN_END=1.42,BN_X=12,BN_Y=74,BN_Z=8; // เวลาไหม้ และขอบที่ให้ไฟเลยการ์ดออกไป
+  const U={};for(const k of"RSOKTBDQW")U[k]=g.getUniformLocation(P,k);return{c,g,U,q}}
+const BN_T=6900,BN_H=900,BN_W=2600,BN_L=2400,BN_X=12,BN_Y=74,BN_Z=8; // เวลาไหม้จนดำ, พักให้ไฟมอด, ลมพัด, อายุเถ้า และขอบที่ให้ไฟเลยการ์ดออกไป
 const bnCalm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function bnPaint(o,now){const el=o.el,w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;const t=o.t0?Math.min(1,(now-o.t0)/BN_T):0,z=Math.min(1,Math.max(0,o.t0?(now-o.t0-BN_T)/1300:0)),d=z*z*(3-2*z);
-  if(t>=1&&!el.classList.contains("bn-out")){el.classList.add("bn-out");bnLock(o)}
-  const V=o.gl;if(!V||V.g.isContextLost())return;const k=Math.min(devicePixelRatio||1,1.3),W=Math.round((w+2*BN_X)*k),H=Math.round((h+BN_Y+BN_Z)*k),g=V.g,U=V.U;if(V.c.width!==W||V.c.height!==H){V.c.width=W;V.c.height=H}
-  g.viewport(0,0,W,H);g.uniform2f(U.R,W,H);g.uniform2f(U.S,w,h);g.uniform2f(U.O,BN_X,BN_Y);g.uniform1f(U.K,k);g.uniform1f(U.T,(now/1000)%900);const ez=1-(1-t)*(1-t);let B=-.75+ez*BN_END+.02*Math.sin(now/1700)*d;g.uniform1f(U.D,d);g.uniform1f(U.Q,V.q);
-  // กระดาษด้านหลังต้องแหว่งตรงกับรอยไหม้: วาดหน้ากากครั้งเดียวต่อขนาดการ์ด
-  const pa=el.querySelector(".bn-p"),key=W+"x"+H;if(t>=1&&pa&&pa.dataset.k!==key){pa.dataset.k=key;g.uniform1f(U.B,-.75+BN_END);g.uniform1f(U.M,1);g.uniform1f(U.D,1);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLES,0,3);const u=`url(${V.c.toDataURL()})`;for(const p of["webkitMask","mask"]){pa.style[p+"Image"]=u;pa.style[p+"Size"]=`${w+2*BN_X}px ${h+BN_Y+BN_Z}px`;pa.style[p+"Position"]=`${-BN_X}px ${-BN_Y}px`;pa.style[p+"Repeat"]="no-repeat"}}
-  g.uniform1f(U.M,0);g.uniform1f(U.D,d);g.uniform1f(U.B,B);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLES,0,3)}
-function bnLoop(now){BN.raf=0;const L=Object.values(BN.m).filter(o=>o.el&&o.el.isConnected&&!o.peek&&o.vis);if(!L.length||document.hidden)return;if(now-BN.last>30){BN.last=now;L.forEach(o=>{if(!o.t0)o.t0=now+350;bnPaint(o,now)})}BN.raf=requestAnimationFrame(bnLoop)}
+function bnPaint(o,now){const el=o.el,w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;const e=o.t0?now-o.t0:0,t=Math.min(1,Math.max(0,e/BN_T)),z=Math.min(1,Math.max(0,(e-BN_T)/BN_H)),wd=Math.min(1,Math.max(0,(e-BN_T-BN_H)/BN_W)),V=o.gl;
+  if(t>=1&&!el.classList.contains("bn-char"))el.classList.add("bn-char");
+  if(e>BN_T+BN_H&&!o.ash)bnAsh(o,w,h);if(wd>=1)V.c.style.opacity=0;else if(!V.g.isContextLost()){
+  const k=Math.min(devicePixelRatio||1,1.3),W=Math.round((w+2*BN_X)*k),H=Math.round((h+BN_Y+BN_Z)*k),g=V.g,U=V.U;if(V.c.width!==W||V.c.height!==H){V.c.width=W;V.c.height=H}
+  // ปลายทางต้องเลยค่าที่ไหม้ช้าที่สุดบนการ์ด ไม่เหลือกระดาษสักจุด
+  const end=(Math.min(w*.443,h*.439+2)/80)+1.05;
+  g.viewport(0,0,W,H);g.uniform2f(U.R,W,H);g.uniform2f(U.S,w,h);g.uniform2f(U.O,BN_X,BN_Y);g.uniform1f(U.K,k);g.uniform1f(U.T,(now/1000)%900);g.uniform1f(U.Q,V.q);g.uniform1f(U.D,.55*z*z*(3-2*z));g.uniform1f(U.B,-.75+(1-Math.pow(1-t,1.35))*(end+.75));g.uniform1f(U.W,wd);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLES,0,3)}
+  if(e>BN_T+BN_H+BN_W+BN_L*.35)bnDrop(o)}
+// เถ้าที่ปลิวออกไปทั้งจอ วาดบนผืนผ้าใบลอยเหนือหน้า แตะทะลุได้
+function bnAsh(o,w,h){const N=Math.round(Math.min(900,Math.max(380,w*h/75))),R=Math.random;o.ash=true;BN.air.push({o,t0:o.t0+BN_T+BN_H,at:null,p:Array.from({length:N},()=>{const x=R()*w;return{x,y:R()*h,t:(.75*(1-x/w)+.2+.62*R())/1.95*BN_W,l:BN_L*(.5+.5*R()),v:60+R()*120,g:110+R()*190,r:14+R()*70,a:6+R()*20,f:1.5+R()*3,p:R()*6.3,s:R()<.12?2.6+R()*2.4:.9+R()*1.7,c:R()<.07?"#ff8f35":["#2b2521","#4c443e","#766c64","#978c83"][R()*4|0]}})});cmDo([{t:"done",id:bnKey(o.id),on:true}])}
+function bnSky(now){let c=BN.sky;BN.air=BN.air.filter(A=>now-A.t0<BN_W+BN_L+200&&!(A.o.el.isConnected&&!A.o.el.offsetWidth));if(!BN.air.length){if(c){c.remove();BN.sky=null}return false}
+  if(!c){c=BN.sky=document.createElement("canvas");c.className="bn-sky";c.setAttribute("aria-hidden","true");document.body.append(c)}
+  const k=Math.min(devicePixelRatio||1,2),W=Math.round(innerWidth*k),H=Math.round(innerHeight*k),g=c.getContext("2d");if(c.width!==W||c.height!==H){c.width=W;c.height=H}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+  for(const A of BN.air){const e=now-A.t0;if(A.o.el.isConnected&&!A.o.drop){const b=A.o.el.getBoundingClientRect();A.at=[b.left,b.top+scrollY]}if(!A.at)continue;const X=A.at[0],Y=A.at[1]-scrollY;
+    for(const q of A.p){const a=(e-q.t)/1000;if(a<0||a*1000>q.l)continue;const m=a*1000/q.l,s=q.s*(1-.55*m),r=q.p+a*q.f;g.globalAlpha=Math.min(1,a*9)*(1-m*m);g.fillStyle=q.c;g.setTransform(k*Math.cos(r),k*Math.sin(r),-k*Math.sin(r),k*Math.cos(r),k*(X+q.x+q.v*a+q.g*a*a*.5+Math.sin(a*q.f+q.p)*q.a*a),k*(Y+q.y-q.r*a-26*a*a+Math.cos(a*q.f*1.3+q.p)*q.a*a));g.fillRect(-s,-s*.55,s*2,s*1.1)}}
+  return true}
+// การ์ดว่างแล้ว พับช่องลงแล้วเอาออก วาดปฏิทินใหม่เมื่อไม่มีใบไหนกำลังไหม้
+function bnDrop(o){if(o.drop)return;o.drop=true;const el=o.el;el.style.height=el.offsetHeight+"px";el.style.overflow="hidden";el.offsetHeight;el.classList.add("bn-fold");setTimeout(()=>bnEnd(o),480)}
+function bnEnd(o){o.el.remove();delete BN.m[o.id];if(!Object.values(BN.m).some(x=>x.t0&&x.el.isConnected)&&zone==="cal"&&!set)caDraw()}
+function bnLoop(now){BN.raf=0;if(document.hidden)return;const L=Object.values(BN.m).filter(o=>!o.flat&&!o.drop&&o.el.isConnected&&o.el.offsetWidth&&(o.vis||o.ash));if(now-BN.last>30){BN.last=now;L.forEach(o=>{if(!o.t0)o.t0=now+350;bnPaint(o,now)})}if(bnSky(now)||L.length)BN.raf=requestAnimationFrame(bnLoop)}
 const bnGo=()=>{if(!BN.raf&&!bnCalm())BN.raf=requestAnimationFrame(bnLoop)};
-const BN_IO="IntersectionObserver"in window?new IntersectionObserver(E=>{E.forEach(e=>{const o=BN.m[e.target.dataset.bn];if(o&&o.el===e.target)o.vis=o.t0?e.isIntersecting:e.intersectionRatio>=.5});bnGo()},{threshold:[0,.5]}):null;
-function bnLock(o){const b=o.el.querySelector(".ca-b"),on=!o.peek&&o.el.classList.contains("bn-out");b.inert=on;o.el.querySelector(".bn-t").hidden=!on;o.el.classList.toggle("bn-peek",!!o.peek)}
-function bnMount(){if(BN_IO)BN_IO.disconnect();let i=0;$("cal").querySelectorAll("[data-bn]").forEach(el=>{const id=el.dataset.bn,o=BN.m[id]||(BN.m[id]={t0:0,peek:false,gl:bnGL(1.7+3.1*i)});i++;o.el=el;o.vis=!BN_IO;if(o.gl)el.append(o.gl.c);el.classList.toggle("bn-flat",!o.gl);
-    if(bnCalm()){o.t0=1;el.classList.add("bn-out");bnPaint(o,BN_T+9999)}else if(o.t0&&performance.now()-o.t0>=BN_T)el.classList.add("bn-out");bnLock(o);if(BN_IO)BN_IO.observe(el)});bnGo()}
-function bnReset(){for(const o of Object.values(BN.m)){o.t0=0;o.peek=false}}
-function bnPeek(id,on){const o=BN.m[id];if(!o)return;o.peek=on;if(!on){o.t0=bnCalm()?1:0;o.el.classList.toggle("bn-out",bnCalm());o.vis=true}bnLock(o);bnGo();const n=o.el.querySelector(on?".bn-re":".bn-t:not([hidden])");if(n)n.focus({preventScroll:true})}
+const BN_IO="IntersectionObserver"in window?new IntersectionObserver(E=>{E.forEach(e=>{const o=BN.m[e.target.dataset.bn];if(!o||o.el!==e.target)return;o.vis=o.t0?e.isIntersecting:e.intersectionRatio>=.5;if(o.vis&&o.flat)bnFlat(o)});bnGo()},{threshold:[0,.5]}):null;
+// ไม่มี WebGL หรือปิดภาพเคลื่อนไหวไว้: การ์ดไหม้ดำนิ่ง ๆ แล้วหายไป
+function bnFlat(o){if(o.t0)return;o.t0=1;o.ash=true;cmDo([{t:"done",id:bnKey(o.id),on:true}]);setTimeout(()=>o.el.classList.add("bn-char"),900);setTimeout(()=>bnEnd(o),2800)}
+function bnMount(){if(BN_IO)BN_IO.disconnect();let i=0;$("cal").querySelectorAll("[data-bn]").forEach(el=>{const id=el.dataset.bn,o=BN.m[id]||(BN.m[id]={id,t0:0,gl:bnCalm()?null:bnGL(1.7+3.1*i)});i++;o.el=el;o.vis=!BN_IO;o.flat=!o.gl;if(o.gl)el.append(o.gl.c);el.classList.toggle("bn-flat",o.flat);if(BN_IO)BN_IO.observe(el);else if(o.flat)bnFlat(o)});bnGo()}
+function bnReset(){for(const[k,o]of Object.entries(BN.m)){if(o.ash)delete BN.m[k];else o.t0=0}BN.air=[];if(BN.sky){BN.sky.remove();BN.sky=null}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)bnGo()});
 // ---------- จบ v17.1
 function caRow(x){const bn=bnHit(x);const l=caLeft(x.date),done=caDone().includes(x.id),S=DATA&&DATA.subjects.find(s=>s.id===x.subj),cs=S?S.code:x.subj,can=x.me||caAdmin();
   return `<li class="ca-i${done?" done":""}${bn?" bn":""}"${bn?` data-bn="${esc(x.id)}"`:""}>${bn?'<i class="bn-p" aria-hidden="true"></i>':""}<div class="ca-d k-${x.kind}"><b>${caDate(x.date).getDate()}</b><span>${caDay(x.date,{month:"short"})}</span></div><div class="ca-b"><div class="ca-t"><span class="ca-k k-${x.kind}">${CA_KIND[x.kind]}</span>${x.me?'<span class="ca-me">เฉพาะฉัน</span>':""}<span class="ca-l${l>=0&&l<=3&&!done?" near":""}">${done?"เสร็จแล้ว":caWhen(l)}</span></div><h4>${esc(x.title)}</h4><p>${caDay(x.date,{weekday:"long"})}${x.time?` ${esc(x.time)} น.`:""}${cs?` · ${esc(cs)}`:""}</p>${x.note?`<p class="ca-n">${esc(x.note)}</p>`:""}
-  <div class="ca-a">${S?`<button data-cago="${esc(S.id)}">ทำโพยวิชานี้</button>`:""}<button data-cadone="${esc(x.id)}" aria-pressed="${done}">${done?"ยังไม่เสร็จ":"เสร็จแล้ว"}</button>${l>=0?`<button data-caics="${esc(x.id)}">ใส่ปฏิทินเครื่อง</button>`:""}${can?`<button data-caedit="${esc(x.id)}">แก้ไข</button><button class="ca-del" data-cadel="${esc(x.id)}">${CA.arm===x.id?"ยืนยันลบ":"ลบ"}</button>`:""}${bn?`<button class="bn-re" data-bnre="${esc(x.id)}">เผาอีกรอบ</button>`:""}</div></div>${bn?`<button class="bn-t" data-bnpk="${esc(x.id)}" aria-label="${esc(x.title)} ทิ้งไว้กับปีเก่า แตะเพื่อดูรายการเดิม" hidden>ทิ้งไว้กับปีเก่า</button>`:""}</li>`}
+  <div class="ca-a">${S?`<button data-cago="${esc(S.id)}">ทำโพยวิชานี้</button>`:""}<button data-cadone="${esc(x.id)}" aria-pressed="${done}">${done?"ยังไม่เสร็จ":"เสร็จแล้ว"}</button>${l>=0?`<button data-caics="${esc(x.id)}">ใส่ปฏิทินเครื่อง</button>`:""}${can?`<button data-caedit="${esc(x.id)}">แก้ไข</button><button class="ca-del" data-cadel="${esc(x.id)}">${CA.arm===x.id?"ยืนยันลบ":"ลบ"}</button>`:""}</div></div></li>`}
 function caDraw(){if(zone!=="cal"||set)return;caZone("cal");const now=new Date();if(!CA.ym)CA.ym=[now.getFullYear(),now.getMonth()];
   $("heroH").textContent="ปฏิทินสอบและงาน";$("heroP").textContent="";$("topTitle").textContent="ปฏิทินสอบและงาน";$("homeBtn").hidden=false;$("homeBtn").textContent="← หน้าแรก";if(XM)$("wsOpen").hidden=true;
   const A=caAll(),L=A.filter(x=>!CA.kind||(CA.kind==="me"?x.me:x.kind===CA.kind)),T=caToday(),N=CA.day?L.filter(x=>x.date===CA.day):L.filter(x=>x.date>=T),O=CA.day?[]:L.filter(x=>x.date<T).reverse(),own=store.get("ca-own")||[],r=caRem();
@@ -1865,7 +1932,6 @@ $("cal").addEventListener("click",async e=>{const g=s=>e.target.closest(s);let b
   if(b=g("[data-cak]")){CA.kind=b.dataset.cak;caDraw();focus(`[data-cak="${CA.kind}"]`);return}
   if(b=g("[data-carem]")){store.set("ca-rem",+b.dataset.carem);store.del("ca-hide");caDraw();focus(`[data-carem="${b.dataset.carem}"]`);return}
   if(b=g("[data-cago]")){zone="phoy";subj=b.dataset.cago;home();return}
-  if(b=g("[data-bnpk]")){bnPeek(b.dataset.bnpk,true);return}if(b=g("[data-bnre]")){bnPeek(b.dataset.bnre,false);return}
   if(b=g("[data-cadone]")){const id=b.dataset.cadone;cmDo([{t:"done",id,on:!caDone().includes(id)}]);caDraw();return}
   if(b=g("[data-caics]")){caIcsShow(caFind(b.dataset.caics));return}
   if(b=g("[data-caedit]")){const x=caFind(b.dataset.caedit);caShow("edit",x,CA.prop.includes(x)?"prop":"");return}
@@ -1943,7 +2009,7 @@ async function fbJSON(u){
 const SF={plan:[],arm:"",busy:false,list:[]},SF_KEEP=5;
 async function sfRaw(id,soft){const m=await FB.get(id);if(!m)return null;let s="";for(let i=0;i<m.parts;i++){const c=await FB.get(id+"__"+i);if(!c&&!soft)throw new Error("ข้อมูลไม่ครบ");s+=c?c.s:""}return s}
 function sfParts(id,text,extra){const n=Math.max(1,Math.ceil(text.length/CHUNK)),W=[];for(let i=0;i<n;i++)W.push([id+"__"+i,{s:text.slice(i*CHUNK,(i+1)*CHUNK)}]);W.push([id,{parts:n,updated:new Date().toISOString(),size:text.length,...extra}]);return W}
-const sfSets=d=>[...(d.recall||[]),...(d.lectures||[])],sfAns=q=>q.t==="m"?String((q.o||[])[q.a]):String(q.m||""),sfCut=(t,n)=>{t=String(t||"").replace(/\s+/g," ");return t.length>n?t.slice(0,n)+"…":t};
+const sfSets=d=>[...(d.recall||[]),...(d.lectures||[])],sfAns=q=>q.t==="m"?String((q.o||[])[q.a]):q.t==="x"?(q.k||[]).join(" / "):String(q.m||""),sfCut=(t,n)=>{t=String(t||"").replace(/\s+/g," ");return t.length>n?t.slice(0,n)+"…":t};
 // คืน {stop:[] ห้ามอัป, risk:[] ต้องยืนยัน, diff:[] ข้อที่เปลี่ยน, same}
 function sfCheck(id,old,text){const R={stop:[],risk:[],diff:[],same:old===text,fresh:old==null,n:0};let d,o=null;
   try{d=JSON.parse(text)}catch(e){R.stop.push("ไฟล์เสียหรือไม่ครบ เปิดอ่านไม่ได้");return R}
@@ -1953,7 +2019,7 @@ function sfCheck(id,old,text){const R={stop:[],risk:[],diff:[],same:old===text,f
     R.n=d.subjects.length;if(o)(o.subjects||[]).forEach(x=>{const y=d.subjects.find(z=>z.id===x.id);if(!y)R.risk.push(`วิชา ${x.code} ${x.name} จะหายไปจากเว็บ`);else if(y.name!==x.name)R.diff.push([x.code,x.name,y.name])});return R}
   if(d.id!==id){R.stop.push(`ชื่อไฟล์คือ ${id} แต่ข้างในเป็นวิชา ${d.id||"อื่น"}`);return R}
   const S=sfSets(d);if(!S.length){R.stop.push("ไม่มีชุดข้อสอบในไฟล์");return R}
-  const seen=new Set();S.forEach(x=>{if(!x||!x.id||seen.has(x.id)||!Array.isArray(x.qs)||!x.qs.length){R.stop.push(`ชุด ${x&&x.title||"ไม่มีชื่อ"} ว่างหรือซ้ำ`);return}seen.add(x.id);R.n+=x.qs.length;x.qs.forEach((q,i)=>{if(!q||!String(q.q||"").trim()||(q.t==="m"?!Array.isArray(q.o)||!(q.a>=0&&q.a<q.o.length):!Array.isArray(q.k)||!q.m))R.stop.push(`${x.title} ข้อ ${i+1} ข้อมูลไม่ครบ`)})});
+  const seen=new Set();S.forEach(x=>{if(!x||!x.id||seen.has(x.id)||!Array.isArray(x.qs)||!x.qs.length){R.stop.push(`ชุด ${x&&x.title||"ไม่มีชื่อ"} ว่างหรือซ้ำ`);return}seen.add(x.id);R.n+=x.qs.length;x.qs.forEach((q,i)=>{if(!q||!String(q.q||"").trim()||(q.t==="m"?!Array.isArray(q.o)||!(q.a>=0&&q.a<q.o.length):q.t==="x"?!Array.isArray(q.k)||!q.k.length||!q.img||!Array.isArray(q.occ)||q.occ.length!==4:!Array.isArray(q.k)||!q.m))R.stop.push(`${x.title} ข้อ ${i+1} ข้อมูลไม่ครบ`)})});
   if(R.stop.length||!o)return R;
   sfSets(o).forEach(x=>{const y=S.find(z=>z.id===x.id);if(!y){R.risk.push(`ชุด “${x.title}” ${x.qs.length} ข้อ จะหายไป`);return}
     if(y.qs.length!==x.qs.length)R.risk.push(`“${x.title}” จาก ${x.qs.length} เป็น ${y.qs.length} ข้อ คะแนนที่เพื่อนทำไว้ในชุดนี้จะเริ่มใหม่`);
